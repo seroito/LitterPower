@@ -14,11 +14,20 @@
 	</metadatalist>
 
 	<objarglist>
-		<objarg name='options' optional='1' type='symbol'>
-			<digest>Algorithm and rel or abs</digest>
+		<objarg name='type' optional='1' type='symbol'>
+			<digest>Mutation type: usim (default), isim, uuim, iuim, wcm or lcm</digest>
+		</objarg>
+		<objarg name='size' optional='1' type='int'>
+			<digest>History size (the FFT size of the enclosing pfft~), needed for relative intervals</digest>
 		</objarg>
 		<objarg name='omega' optional='1' type='float'>
 			<digest>Mutation index 0-1 (default 0)</digest>
+		</objarg>
+		<objarg name='pi' optional='1' type='float'>
+			<digest>Clumping factor 0-1 for the irregular types (default 0)</digest>
+		</objarg>
+		<objarg name='delta' optional='1' type='float'>
+			<digest>Delta emphasis -1 to 1; giving it switches to relative intervals (rel), otherwise abs</digest>
 		</objarg>
 	</objarglist>
 

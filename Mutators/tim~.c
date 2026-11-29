@@ -207,6 +207,7 @@ NewMutator(
 	// Parse arguments
 	while (iArgCount-- > 0) {
 		switch (atom_gettype(iArgVector)) {
+			case A_LONG:				// 2026: Max types "1" as an int (was "spurious argument")
 			case A_FLOAT:
 				if (!gotInitOmega) {
 					gotInitOmega = true;
@@ -217,7 +218,7 @@ NewMutator(
 				else if (!gotInitDelta) {
 					gotInitDelta = true;
 					initDelta = atom_getfloat(iArgVector);
-					if		(initDelta < -1.0)	initDelta = 0.0;
+					if		(initDelta < -1.0)	initDelta = -1.0;		// 2026: was 0
 					else if	(1.0 < initDelta)	initDelta = 1.0;
 					}
 				else if (!gotInitPi) {
@@ -735,13 +736,15 @@ CalcAbsIrregCR(
 	tMutate1Func
 			mutateFunc	= me->params.function.irregularFunc;
 	
-	if (iOmega == 0.0) do {
+	// 2026: <= and >= (an omega signal is not clamped; a negative one gave a negative
+	// mutant count converted to unsigned)
+	if (iOmega <= 0.0) do {
 		double curMutant = *iSource++;
 		
 		*oMutant++ = curMutant;
 		} while (--iVectorSize > 0);
 	
-	else if (iOmega == 1.0) do {
+	else if (iOmega >= 1.0) do {
 		double curMutant = mutateFunc(*iSource++, *iTarget++);
 		
 		*oMutant++ = curMutant;
@@ -911,7 +914,7 @@ CalcRelIrregCR(
 	tMutate1Func
 			mutateFunc	= me->params.function.irregularFunc;
 	
-	if (iOmega == 0.0) {
+	if (iOmega <= 0.0) {
 		// We won't use the Target vector, but we must update prevTarget in case
 		// the next call to this method needs the value. We need to do this now,
 		// before we abuse iVectorSize as an index...
@@ -927,7 +930,7 @@ CalcRelIrregCR(
 			} while (--iVectorSize > 0);
 		}
 	
-	else if (iOmega == 1.0) do {
+	else if (iOmega >= 1.0) do {
 		double	curSource = *iSource++,
 				curTarget = *iTarget++,
 				curMutant;

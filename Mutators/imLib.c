@@ -191,8 +191,10 @@ CalcSourceToMutantThresh(
 		double	iOmega,
 		double	iOmegaPrime)
 	{
+	// 2026: 0 for omega <= 0 (was -1, the largest value: lp.vim's irregular mutations
+	// mutated every second value at omega 0)
 	return (iOmega <= 0.0)
-				? -1
+				? 0
 				: (iOmega >= 1.0)
 					? kULongMax
 					: CalcSourceToMutantThreshCore(iOmega, iOmegaPrime);
@@ -208,7 +210,8 @@ CalcMutantThreshholds(
 	{
 	
 	if (iOmega <= 0.0) {
-		return *oSourceToMutant = *oMutantToMutant = -1;
+		// 2026: never mutate (was -1, the largest value: always)
+		return *oSourceToMutant = *oMutantToMutant = 0;
 		}
 	else if (iOmega >= 1.0) {
 		return *oSourceToMutant = *oMutantToMutant = kULongMax;

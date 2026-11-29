@@ -513,9 +513,11 @@ OBJ = {
                    desc='lp.vim computes a mutant between a source (left inlet) and a target '
                         'value with one of several interval mutation algorithms. The mutation '
                         'index omega sets how far the result is from source towards target.',
-                   args=[('options', 'symbol', 'Algorithm (usim, isim, uuim, iuim, wcm, lcm) '
-                                               'and rel or abs'),
-                         ('omega', 'float', 'Mutation index 0-1 (default 0)')],
+                   args=[('type', 'symbol', 'Mutation type: usim (default), isim, uuim, iuim, wcm or lcm'),
+                         ('omega', 'number', 'Mutation index 0-1 (default 0)'),
+                         ('pi', 'number', 'Clumping factor 0-1 for the irregular types (default 0)'),
+                         ('delta', 'number', 'Delta emphasis -1 to 1; giving it switches to '
+                                             'relative intervals (rel), otherwise abs')],
                    msgs=dict(MUT_MSGS, set='Set the target value',
                              bang='Output the current mutant'),
                    see=['lp.tim~', 'lp.frim~']),
@@ -525,15 +527,30 @@ OBJ = {
                          'of intervals and can drift away from zero over time; a negative delta '
                          'emphasis keeps it close. If it runs away (beyond +/- 1e6, e.g. with a '
                          'mutation index far outside 0-1), it starts again at the source (since '
-                         '2026; before, the signal became inf).',
-                    args=[('options', 'symbol', 'Algorithm and rel or abs'),
-                          ('omega', 'float', 'Mutation index 0-1 (default 0)')],
+                         '2026; before, the signal became inf). Signals in the omega, delta and '
+                         'clumping inlets are read once per signal vector (first sample). A float '
+                         'mutation index is limited to 0-1, a signal is not: the uniform types '
+                         '(usim, uuim, wcm) then extrapolate beyond the target (above 1) or away '
+                         'from it (below 0); the irregular types treat values above 1 as 1 and '
+                         'below 0 as 0.',
+                    args=[('type', 'symbol', 'Mutation type: usim (default), isim, uuim, iuim, wcm or lcm'),
+                          ('omega', 'number', 'Mutation index 0-1 (default 0)'),
+                          ('delta', 'number', 'Delta emphasis -1 to 1; giving it switches to '
+                                              'relative intervals (rel), otherwise abs'),
+                          ('pi', 'number', 'Clumping factor 0-1 for the irregular types '
+                                           '(default 0)')],
                     msgs=MUT_MSGS, see=['lp.frim~', 'lp.vim', 'lp.emeric~']),
     'lp.frim~': dict(cat=MUTATION, digest='Mutate spectra by intervals',
                      desc='lp.frim~ performs interval mutation between two spectra (inside '
                           'pfft~).',
-                     args=[('options', 'symbol', 'Algorithm and rel or abs'),
-                           ('omega', 'float', 'Mutation index 0-1 (default 0)')],
+                     args=[('type', 'symbol', 'Mutation type: usim (default), isim, uuim, iuim, wcm or lcm'),
+                           ('size', 'int', 'History size (the FFT size of the enclosing '
+                                           'pfft~), needed for relative intervals'),
+                           ('omega', 'float', 'Mutation index 0-1 (default 0)'),
+                           ('pi', 'float', 'Clumping factor 0-1 for the irregular types '
+                                           '(default 0)'),
+                           ('delta', 'float', 'Delta emphasis -1 to 1; giving it switches to '
+                                              'relative intervals (rel), otherwise abs')],
                      msgs=dict(MUT_MSGS, obands='Set the number of bands per octave (0-15)'),
                      see=['lp.tim~', 'lp.vim', 'lp.emeric~']),
     'lp.emeric~': dict(cat=MUTATION, digest='Cross-synthesize two signals',
@@ -770,9 +787,10 @@ OBJ['lp.chichi']['msgs'].update(
     scale='Set the scale (for the scaled inverse variant)',
     var='Choose the variant: chi2 (chi-square, default), chi, inv (inverse) or scaleinv (scaled inverse)')
 OBJ['lp.vim']['msgs'].update(
-    strict='No clumping: decide for every value whether it is mutated',
-    tight='Clumping: keep the mutation state for runs of the given length',
-    hard='Clumping with a fixed run length')
+    strict='Accepted, but has no effect: the irregular types always use the clumping factor '
+           '(right inlet), as in the original code',
+    tight='Accepted, but has no effect (an unfinished clumping mode of the original code)',
+    hard='Accepted, but has no effect (an unfinished clumping mode of the original code)')
 for _n in ('lp.lana', 'lp.fiana~'):
     OBJ[_n]['msgs'].update(
         float='In the left inlet: set a, b, c and d together. In inlets 2 to 5: set a, b, c or d',

@@ -174,6 +174,7 @@ NewMutator(
 	// Parse arguments
 	while (iArgCount-- > 0) {
 		switch (iArgVector->a_type) {
+			case A_LONG:				// 2026: Max types "1" as an int (was "spurious argument")
 			case A_FLOAT:
 				if (!gotInitOmega) {
 					gotInitOmega = true;
@@ -190,7 +191,7 @@ NewMutator(
 				else if (!gotInitDelta) {
 					gotInitDelta = true;
 					initDelta = atom_getfloat(iArgVector);
-					if		(initDelta < -1.0)	initDelta = 0.0;
+					if		(initDelta < -1.0)	initDelta = -1.0;		// 2026: was 0
 					else if	(1.0 < initDelta)	initDelta = 1.0;
 					}
 				else goto punt_argument;					// don't need this argument
