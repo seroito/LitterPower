@@ -1,7 +1,7 @@
 # LitterPower modernization notes
 
 What has been done to bring Litter Power to Max 9, where things stand, and how to
-continue. Last updated 2026-11-26.
+continue. Last updated 2026-11-29.
 
 ## Working rules (user's, keep them)
 
@@ -20,10 +20,13 @@ continue. Last updated 2026-11-26.
   `commit-msg`, `pre-push`, patterns in `.git/hooks/private-patterns`; not in the
   repository) reject the old identity and private paths. See item 28.
 
-## Resume here (2026-11-26)
+## Resume here (2026-11-29)
 
 Item 25's three open points were done on 2026-11-27 (item 26), the defaults check in item
-27. Open now: the user's test (test point 18 and the older ones).
+27; on 2026-11-29 the history was rewritten for privacy (item 28: new commit hashes, local
+guard hooks in .git/hooks, placeholders <DATA>/<WINDOWS>/<user> for local paths; the real
+paths are in Claude's local memory, never in the repository). Open now: the user's test
+(test point 18 and the older ones).
 Latest package, Windows AND macOS (2026-11-27): run 45973710721 (commit 74ab344, all of
 items 1-27), https://github.com/seroito/LitterPower/actions/runs/45973710721, artifact
 `LitterPower-package`: 104 .mxe64 + 104 .mxo (universal x86_64 + arm64), check_package
