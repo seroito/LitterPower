@@ -5,14 +5,14 @@
 			100.0,
 			80.0,
 			771,
-			790
+			838
 		],
 		"bglocked": 0,
 		"defrect": [
 			100.0,
 			80.0,
 			771,
-			790
+			838
 		],
 		"openrect": [
 			0.0,
@@ -438,7 +438,7 @@
 					"numinlets": 1,
 					"patching_rect": [
 						467.0,
-						728.5,
+						777.181,
 						250.0,
 						21.0
 					],
@@ -1157,7 +1157,7 @@
 					"numinlets": 1,
 					"patching_rect": [
 						97.5,
-						563.5,
+						612.181,
 						611.25,
 						97.5
 					],
@@ -1176,15 +1176,15 @@
 						1.0
 					],
 					"maxclass": "comment",
-					"text": "Litter Power RNGs support the seed message for setting a \"seed\" value, allowing you to generate a repeatable sequence of pseudo-random numbers. The message has a single integer parameter, the value of the seed. Sending a seed value of zero causes the object to generate an unpredictable seed, giving truly random numbers.\rNote that, by default, objects of the same class share random numbers, taking turns drawing random values from a single pool. So a seed message to one object will effect all objects of the same class. However, if you initialize an object with an explicit seed, it will generate random values from a private pool and subsequent seed message will only effect the one object.",
-					"linecount": 8,
+					"text": "Litter Power RNGs support the seed message for setting a \"seed\" value, allowing you to generate a repeatable sequence of pseudo-random numbers. The message has a single integer parameter, the value of the seed. Sending a seed value of zero causes the object to generate an unpredictable seed, giving truly random numbers.\rNote that, by default, objects of the same class share random numbers, taking turns drawing random values from a single pool. So a seed message to one object will affect all objects of the same class. However, if you initialize an object with an explicit seed, it will generate random values from a private pool and subsequent seed message will only affect the one object.\rSignal objects (lp.sss~, lp.pfff~, lp.qvvv~ and the other noise objects ending in ~) always use a private random generator of their own; they have no seed message.",
+					"linecount": 11,
 					"background": 1,
 					"numinlets": 1,
 					"patching_rect": [
 						97.5,
 						433.5,
 						611.25,
-						127.5
+						176.181
 					],
 					"fontname": "Arial",
 					"id": "obj-15",
@@ -1460,7 +1460,7 @@
 					"numinlets": 1,
 					"patching_rect": [
 						5.0,
-						559.75,
+						608.431,
 						712.5,
 						158.75
 					],
