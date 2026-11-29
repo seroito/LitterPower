@@ -420,7 +420,7 @@
 															{
 																"box": {
 																	"maxclass": "newobj",
-																	"text": "pcontrol",
+																	"text": "lp.mrsnorris",
 																	"numoutlets": 1,
 																	"outlettype": [
 																		""
@@ -428,7 +428,7 @@
 																	"patching_rect": [
 																		14.249,
 																		135.367,
-																		66.971,
+																		110.0,
 																		24.224
 																	],
 																	"id": "obj-2",
@@ -441,7 +441,7 @@
 															{
 																"box": {
 																	"maxclass": "message",
-																	"text": "load \"Litter Pro Overview\"",
+																	"text": "lpo",
 																	"numoutlets": 1,
 																	"outlettype": [
 																		""
@@ -603,6 +603,27 @@
 													"rounded": 0,
 													"numinlets": 1
 												}
+											},
+											{
+												"box": {
+													"id": "obj-9",
+													"maxclass": "newobj",
+													"text": "lp.mrsnorris",
+													"hidden": 1,
+													"numinlets": 1,
+													"numoutlets": 1,
+													"outlettype": [
+														""
+													],
+													"fontname": "Arial",
+													"fontsize": 13.052,
+													"patching_rect": [
+														-128.575,
+														25.648,
+														110.0,
+														24.224
+													]
+												}
 											}
 										],
 										"lines": [
@@ -646,6 +667,19 @@
 													],
 													"hidden": 1,
 													"midpoints": []
+												}
+											},
+											{
+												"patchline": {
+													"source": [
+														"obj-5",
+														0
+													],
+													"destination": [
+														"obj-9",
+														0
+													],
+													"hidden": 1
 												}
 											}
 										],
@@ -980,7 +1014,7 @@
 															{
 																"box": {
 																	"maxclass": "newobj",
-																	"text": "pcontrol",
+																	"text": "lp.mrsnorris",
 																	"numoutlets": 1,
 																	"outlettype": [
 																		""
@@ -988,7 +1022,7 @@
 																	"patching_rect": [
 																		14.249,
 																		135.367,
-																		66.971,
+																		110.0,
 																		24.224
 																	],
 																	"id": "obj-2",
@@ -1001,7 +1035,7 @@
 															{
 																"box": {
 																	"maxclass": "message",
-																	"text": "load \"Litter Pro Overview\"",
+																	"text": "lpo",
 																	"numoutlets": 1,
 																	"outlettype": [
 																		""
@@ -1184,6 +1218,27 @@
 													"rounded": 0,
 													"numinlets": 1
 												}
+											},
+											{
+												"box": {
+													"id": "obj-11",
+													"maxclass": "newobj",
+													"text": "lp.mrsnorris",
+													"hidden": 1,
+													"numinlets": 1,
+													"numoutlets": 1,
+													"outlettype": [
+														""
+													],
+													"fontname": "Arial",
+													"fontsize": 13.052,
+													"patching_rect": [
+														-128.575,
+														25.648,
+														110.0,
+														24.224
+													]
+												}
 											}
 										],
 										"lines": [
@@ -1227,6 +1282,19 @@
 													],
 													"hidden": 1,
 													"midpoints": []
+												}
+											},
+											{
+												"patchline": {
+													"source": [
+														"obj-6",
+														0
+													],
+													"destination": [
+														"obj-11",
+														0
+													],
+													"hidden": 1
 												}
 											}
 										],
@@ -2040,7 +2108,7 @@
 											{
 												"box": {
 													"maxclass": "newobj",
-													"text": "pcontrol",
+													"text": "lp.mrsnorris",
 													"numoutlets": 1,
 													"outlettype": [
 														""
@@ -2048,7 +2116,7 @@
 													"patching_rect": [
 														71.245,
 														95.469,
-														66.971,
+														110.0,
 														24.224
 													],
 													"id": "obj-1",

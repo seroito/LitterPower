@@ -387,15 +387,18 @@
 																	"patching_rect": [
 																		14.444,
 																		137.223,
-																		67.889,
+																		110.0,
 																		28.889
 																	],
 																	"fontname": "Arial",
 																	"fontsize": 13.0,
-																	"text": "pcontrol",
+																	"text": "lp.mrsnorris",
 																	"hidden": 1,
 																	"numinlets": 1,
-																	"numoutlets": 0
+																	"numoutlets": 1,
+																	"outlettype": [
+																		""
+																	]
 																}
 															},
 															{
@@ -410,7 +413,7 @@
 																	],
 																	"fontname": "Arial",
 																	"fontsize": 13.0,
-																	"text": "load \"Litter Pro Overview\"",
+																	"text": "lpo",
 																	"hidden": 1
 																}
 															},
@@ -544,6 +547,27 @@
 													"border": 0,
 													"rounded": 0
 												}
+											},
+											{
+												"box": {
+													"id": "obj-18",
+													"maxclass": "newobj",
+													"text": "lp.mrsnorris",
+													"hidden": 1,
+													"numinlets": 1,
+													"numoutlets": 1,
+													"outlettype": [
+														""
+													],
+													"fontname": "Arial",
+													"fontsize": 13.0,
+													"patching_rect": [
+														-128.556,
+														26.0,
+														110.0,
+														28.889
+													]
+												}
 											}
 										],
 										"lines": [
@@ -582,6 +606,19 @@
 													"destination": [
 														"obj-16",
 														1
+													],
+													"hidden": 1
+												}
+											},
+											{
+												"patchline": {
+													"source": [
+														"obj-9",
+														0
+													],
+													"destination": [
+														"obj-18",
+														0
 													],
 													"hidden": 1
 												}
@@ -866,15 +903,18 @@
 																	"patching_rect": [
 																		14.444,
 																		137.223,
-																		67.889,
+																		110.0,
 																		28.889
 																	],
 																	"fontname": "Arial",
 																	"fontsize": 13.0,
-																	"text": "pcontrol",
+																	"text": "lp.mrsnorris",
 																	"hidden": 1,
 																	"numinlets": 1,
-																	"numoutlets": 0
+																	"numoutlets": 1,
+																	"outlettype": [
+																		""
+																	]
 																}
 															},
 															{
@@ -889,7 +929,7 @@
 																	],
 																	"fontname": "Arial",
 																	"fontsize": 13.0,
-																	"text": "load \"Litter Pro Overview\"",
+																	"text": "lpo",
 																	"hidden": 1
 																}
 															},
@@ -1050,6 +1090,27 @@
 													"border": 0,
 													"rounded": 0
 												}
+											},
+											{
+												"box": {
+													"id": "obj-35",
+													"maxclass": "newobj",
+													"text": "lp.mrsnorris",
+													"hidden": 1,
+													"numinlets": 1,
+													"numoutlets": 1,
+													"outlettype": [
+														""
+													],
+													"fontname": "Arial",
+													"fontsize": 13.0,
+													"patching_rect": [
+														-128.556,
+														26.0,
+														110.0,
+														28.889
+													]
+												}
 											}
 										],
 										"lines": [
@@ -1088,6 +1149,19 @@
 													"destination": [
 														"obj-32",
 														1
+													],
+													"hidden": 1
+												}
+											},
+											{
+												"patchline": {
+													"source": [
+														"obj-25",
+														0
+													],
+													"destination": [
+														"obj-35",
+														0
 													],
 													"hidden": 1
 												}

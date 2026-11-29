@@ -4,7 +4,7 @@
 			100.0,
 			80.0,
 			894,
-			864
+			927
 		],
 		"bgcolor": [
 			0.337254901960784,
@@ -17,7 +17,7 @@
 			100.0,
 			80.0,
 			894,
-			864
+			927
 		],
 		"openrect": [
 			0.0,
@@ -135,15 +135,15 @@
 						1.0
 					],
 					"maxclass": "comment",
-					"text": "Special case: the argument lpo will intialize Mrs. Norris to look for the appropriate Overview patcher for your Litter Power installation",
-					"linecount": 2,
+					"text": "Special case: the argument lpo will intialize Mrs. Norris to look for the appropriate Overview patcher for your Litter Power installation Since 2026 every window opened by lp.mrsnorris appears on the display of the window you clicked in (two or three monitors). In a subpatcher that opens as a window of its own, the message front (or place) moves that window to the display of its parent window.",
+					"linecount": 5,
 					"numoutlets": 0,
 					"fontsize": 13.0,
 					"patching_rect": [
 						233.671,
 						693.5319999999999,
 						607.215,
-						46.076
+						109.19
 					],
 					"fontname": "Arial",
 					"id": "obj-2",
@@ -1107,7 +1107,7 @@
 					"fontsize": 13.0,
 					"patching_rect": [
 						190.887,
-						780.747,
+						843.861,
 						77.341,
 						27.975
 					],
@@ -1299,6 +1299,27 @@
 													"numinlets": 0,
 													"comment": ""
 												}
+											},
+											{
+												"box": {
+													"id": "obj-5",
+													"maxclass": "newobj",
+													"text": "lp.mrsnorris",
+													"hidden": 1,
+													"numinlets": 1,
+													"numoutlets": 1,
+													"outlettype": [
+														""
+													],
+													"fontname": "Arial",
+													"fontsize": 16.456,
+													"patching_rect": [
+														-125.063,
+														51.013,
+														110.0,
+														32.912
+													]
+												}
 											}
 										],
 										"lines": [
@@ -1310,6 +1331,19 @@
 													],
 													"destination": [
 														"obj-4",
+														0
+													],
+													"hidden": 1
+												}
+											},
+											{
+												"patchline": {
+													"source": [
+														"obj-1",
+														0
+													],
+													"destination": [
+														"obj-5",
 														0
 													],
 													"hidden": 1
@@ -1625,13 +1659,13 @@
 															{
 																"box": {
 																	"maxclass": "newobj",
-																	"text": "pcontrol",
+																	"text": "lp.mrsnorris",
 																	"numoutlets": 1,
 																	"fontsize": 13.0,
 																	"patching_rect": [
 																		16.456,
 																		156.329,
-																		77.341,
+																		110.0,
 																		27.975
 																	],
 																	"outlettype": [
@@ -1646,7 +1680,7 @@
 															{
 																"box": {
 																	"maxclass": "message",
-																	"text": "load \"Litter Pro Overview\"",
+																	"text": "lpo",
 																	"numoutlets": 1,
 																	"fontsize": 13.0,
 																	"patching_rect": [
@@ -1799,6 +1833,27 @@
 														1.0
 													]
 												}
+											},
+											{
+												"box": {
+													"id": "obj-9",
+													"maxclass": "newobj",
+													"text": "lp.mrsnorris",
+													"hidden": 1,
+													"numinlets": 1,
+													"numoutlets": 1,
+													"outlettype": [
+														""
+													],
+													"fontname": "Arial",
+													"fontsize": 13.0,
+													"patching_rect": [
+														-128.354,
+														29.62,
+														110.0,
+														27.975
+													]
+												}
 											}
 										],
 										"lines": [
@@ -1836,6 +1891,19 @@
 													],
 													"destination": [
 														"obj-4",
+														0
+													],
+													"hidden": 1
+												}
+											},
+											{
+												"patchline": {
+													"source": [
+														"obj-5",
+														0
+													],
+													"destination": [
+														"obj-9",
 														0
 													],
 													"hidden": 1
@@ -2179,13 +2247,13 @@
 															{
 																"box": {
 																	"maxclass": "newobj",
-																	"text": "pcontrol",
+																	"text": "lp.mrsnorris",
 																	"numoutlets": 1,
 																	"fontsize": 13.0,
 																	"patching_rect": [
 																		16.456,
 																		156.329,
-																		77.341,
+																		110.0,
 																		27.975
 																	],
 																	"outlettype": [
@@ -2200,7 +2268,7 @@
 															{
 																"box": {
 																	"maxclass": "message",
-																	"text": "load \"Litter Pro Overview\"",
+																	"text": "lpo",
 																	"numoutlets": 1,
 																	"fontsize": 13.0,
 																	"patching_rect": [
@@ -2353,6 +2421,27 @@
 														1.0
 													]
 												}
+											},
+											{
+												"box": {
+													"id": "obj-9",
+													"maxclass": "newobj",
+													"text": "lp.mrsnorris",
+													"hidden": 1,
+													"numinlets": 1,
+													"numoutlets": 1,
+													"outlettype": [
+														""
+													],
+													"fontname": "Arial",
+													"fontsize": 13.0,
+													"patching_rect": [
+														-128.354,
+														29.62,
+														110.0,
+														27.975
+													]
+												}
 											}
 										],
 										"lines": [
@@ -2391,6 +2480,19 @@
 													"destination": [
 														"obj-7",
 														1
+													],
+													"hidden": 1
+												}
+											},
+											{
+												"patchline": {
+													"source": [
+														"obj-5",
+														0
+													],
+													"destination": [
+														"obj-9",
+														0
 													],
 													"hidden": 1
 												}
@@ -2968,7 +3070,7 @@
 					"types": [],
 					"patching_rect": [
 						8.228,
-						749.482,
+						812.596,
 						398.228,
 						27.975
 					],
@@ -3154,7 +3256,7 @@
 					"fontsize": 13.0,
 					"patching_rect": [
 						705.95,
-						795.557,
+						858.671,
 						143.165,
 						27.975
 					],

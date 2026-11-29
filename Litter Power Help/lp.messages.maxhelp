@@ -151,7 +151,7 @@
 							{
 								"box": {
 									"maxclass": "message",
-									"text": "load \"Litter Pro Overview\"",
+									"text": "lpo",
 									"numinlets": 2,
 									"patching_rect": [
 										14.254,
@@ -1440,7 +1440,7 @@
 						5.0,
 						429.75,
 						712.5,
-						127.5
+						176.431
 					],
 					"id": "obj-26",
 					"numoutlets": 0,

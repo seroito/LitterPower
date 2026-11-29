@@ -361,15 +361,18 @@
 																	"patching_rect": [
 																		14.444,
 																		137.223,
-																		67.889,
+																		110.0,
 																		28.889
 																	],
 																	"fontname": "Arial",
 																	"fontsize": 13.0,
-																	"text": "pcontrol",
+																	"text": "lp.mrsnorris",
 																	"hidden": 1,
 																	"numinlets": 1,
-																	"numoutlets": 0
+																	"numoutlets": 1,
+																	"outlettype": [
+																		""
+																	]
 																}
 															},
 															{
@@ -384,7 +387,7 @@
 																	],
 																	"fontname": "Arial",
 																	"fontsize": 13.0,
-																	"text": "load \"Litter Pro Overview\"",
+																	"text": "lpo",
 																	"hidden": 1
 																}
 															},
@@ -518,6 +521,27 @@
 													"border": 0,
 													"rounded": 0
 												}
+											},
+											{
+												"box": {
+													"id": "obj-17",
+													"maxclass": "newobj",
+													"text": "lp.mrsnorris",
+													"hidden": 1,
+													"numinlets": 1,
+													"numoutlets": 1,
+													"outlettype": [
+														""
+													],
+													"fontname": "Arial",
+													"fontsize": 13.0,
+													"patching_rect": [
+														-128.556,
+														26.0,
+														110.0,
+														28.889
+													]
+												}
 											}
 										],
 										"lines": [
@@ -556,6 +580,19 @@
 													"destination": [
 														"obj-15",
 														1
+													],
+													"hidden": 1
+												}
+											},
+											{
+												"patchline": {
+													"source": [
+														"obj-8",
+														0
+													],
+													"destination": [
+														"obj-17",
+														0
 													],
 													"hidden": 1
 												}
@@ -840,15 +877,18 @@
 																	"patching_rect": [
 																		14.444,
 																		137.223,
-																		67.889,
+																		110.0,
 																		28.889
 																	],
 																	"fontname": "Arial",
 																	"fontsize": 13.0,
-																	"text": "pcontrol",
+																	"text": "lp.mrsnorris",
 																	"hidden": 1,
 																	"numinlets": 1,
-																	"numoutlets": 0
+																	"numoutlets": 1,
+																	"outlettype": [
+																		""
+																	]
 																}
 															},
 															{
@@ -863,7 +903,7 @@
 																	],
 																	"fontname": "Arial",
 																	"fontsize": 13.0,
-																	"text": "load \"Litter Pro Overview\"",
+																	"text": "lpo",
 																	"hidden": 1
 																}
 															},
@@ -1024,6 +1064,27 @@
 													"border": 0,
 													"rounded": 0
 												}
+											},
+											{
+												"box": {
+													"id": "obj-34",
+													"maxclass": "newobj",
+													"text": "lp.mrsnorris",
+													"hidden": 1,
+													"numinlets": 1,
+													"numoutlets": 1,
+													"outlettype": [
+														""
+													],
+													"fontname": "Arial",
+													"fontsize": 13.0,
+													"patching_rect": [
+														-128.556,
+														26.0,
+														110.0,
+														28.889
+													]
+												}
 											}
 										],
 										"lines": [
@@ -1062,6 +1123,19 @@
 													"destination": [
 														"obj-31",
 														1
+													],
+													"hidden": 1
+												}
+											},
+											{
+												"patchline": {
+													"source": [
+														"obj-24",
+														0
+													],
+													"destination": [
+														"obj-34",
+														0
 													],
 													"hidden": 1
 												}
@@ -4606,7 +4680,7 @@
 										98.223,
 										294.667,
 										504.111,
-										132.889
+										146.111
 									],
 									"mode": 0,
 									"bgcolor": [

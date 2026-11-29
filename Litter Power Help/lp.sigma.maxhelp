@@ -440,7 +440,7 @@
 															{
 																"box": {
 																	"maxclass": "newobj",
-																	"text": "pcontrol",
+																	"text": "lp.mrsnorris",
 																	"fontsize": 13.0,
 																	"outlettype": [
 																		""
@@ -448,7 +448,7 @@
 																	"patching_rect": [
 																		16.456,
 																		156.329,
-																		77.341,
+																		110.0,
 																		27.975
 																	],
 																	"fontname": "Arial",
@@ -461,7 +461,7 @@
 															{
 																"box": {
 																	"maxclass": "message",
-																	"text": "load \"Litter Pro Overview\"",
+																	"text": "lpo",
 																	"fontsize": 13.0,
 																	"outlettype": [
 																		""
@@ -614,6 +614,27 @@
 													"id": "obj-8",
 													"numoutlets": 0
 												}
+											},
+											{
+												"box": {
+													"id": "obj-9",
+													"maxclass": "newobj",
+													"text": "lp.mrsnorris",
+													"hidden": 1,
+													"numinlets": 1,
+													"numoutlets": 1,
+													"outlettype": [
+														""
+													],
+													"fontname": "Arial",
+													"fontsize": 13.0,
+													"patching_rect": [
+														-128.354,
+														29.62,
+														110.0,
+														27.975
+													]
+												}
 											}
 										],
 										"lines": [
@@ -651,6 +672,19 @@
 													],
 													"destination": [
 														"obj-4",
+														0
+													],
+													"hidden": 1
+												}
+											},
+											{
+												"patchline": {
+													"source": [
+														"obj-5",
+														0
+													],
+													"destination": [
+														"obj-9",
 														0
 													],
 													"hidden": 1
@@ -990,7 +1024,7 @@
 															{
 																"box": {
 																	"maxclass": "newobj",
-																	"text": "pcontrol",
+																	"text": "lp.mrsnorris",
 																	"fontsize": 13.0,
 																	"outlettype": [
 																		""
@@ -998,7 +1032,7 @@
 																	"patching_rect": [
 																		16.456,
 																		156.329,
-																		77.341,
+																		110.0,
 																		27.975
 																	],
 																	"fontname": "Arial",
@@ -1011,7 +1045,7 @@
 															{
 																"box": {
 																	"maxclass": "message",
-																	"text": "load \"Litter Pro Overview\"",
+																	"text": "lpo",
 																	"fontsize": 13.0,
 																	"outlettype": [
 																		""
@@ -1185,6 +1219,27 @@
 													"id": "obj-10",
 													"numoutlets": 0
 												}
+											},
+											{
+												"box": {
+													"id": "obj-11",
+													"maxclass": "newobj",
+													"text": "lp.mrsnorris",
+													"hidden": 1,
+													"numinlets": 1,
+													"numoutlets": 1,
+													"outlettype": [
+														""
+													],
+													"fontname": "Arial",
+													"fontsize": 13.0,
+													"patching_rect": [
+														-128.354,
+														29.62,
+														110.0,
+														27.975
+													]
+												}
 											}
 										],
 										"lines": [
@@ -1222,6 +1277,19 @@
 													],
 													"destination": [
 														"obj-5",
+														0
+													],
+													"hidden": 1
+												}
+											},
+											{
+												"patchline": {
+													"source": [
+														"obj-6",
+														0
+													],
+													"destination": [
+														"obj-11",
 														0
 													],
 													"hidden": 1

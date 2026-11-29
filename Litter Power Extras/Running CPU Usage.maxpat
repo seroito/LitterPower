@@ -1306,6 +1306,27 @@
 									"border": 0,
 									"rounded": 0
 								}
+							},
+							{
+								"box": {
+									"id": "obj-67",
+									"maxclass": "newobj",
+									"text": "lp.mrsnorris",
+									"hidden": 1,
+									"numinlets": 1,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
+									"fontname": "Arial",
+									"fontsize": 13.0,
+									"patching_rect": [
+										-108.333,
+										-156.0,
+										110.0,
+										28.889
+									]
+								}
 							}
 						],
 						"lines": [
@@ -1858,6 +1879,19 @@
 										856.556,
 										-105.444
 									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-23",
+										0
+									],
+									"destination": [
+										"obj-67",
+										0
+									],
+									"hidden": 1
 								}
 							}
 						],

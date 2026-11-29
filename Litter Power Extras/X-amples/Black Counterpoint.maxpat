@@ -204,7 +204,7 @@
 							{
 								"box": {
 									"maxclass": "message",
-									"text": "load \"Litter Pro Overview\"",
+									"text": "lpo",
 									"fontsize": 13.0,
 									"numinlets": 2,
 									"patching_rect": [

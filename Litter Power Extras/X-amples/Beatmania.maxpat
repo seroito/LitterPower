@@ -3099,7 +3099,7 @@
 							{
 								"box": {
 									"maxclass": "newobj",
-									"text": "pcontrol",
+									"text": "lp.mrsnorris",
 									"fontsize": 13.0,
 									"numoutlets": 1,
 									"fontname": "Arial",
@@ -3112,7 +3112,7 @@
 									"patching_rect": [
 										16.456,
 										156.329,
-										77.342,
+										110.0,
 										27.975
 									]
 								}
@@ -3120,7 +3120,7 @@
 							{
 								"box": {
 									"maxclass": "message",
-									"text": "load \"Litter Pro Overview\"",
+									"text": "lpo",
 									"fontsize": 13.0,
 									"numoutlets": 1,
 									"fontname": "Arial",

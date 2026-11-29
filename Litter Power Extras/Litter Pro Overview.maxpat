@@ -2025,6 +2025,27 @@
 										38.0
 									]
 								}
+							},
+							{
+								"box": {
+									"id": "obj-61",
+									"maxclass": "newobj",
+									"text": "lp.mrsnorris",
+									"hidden": 1,
+									"numinlets": 1,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
+									"fontname": "Arial",
+									"fontsize": 10.533,
+									"patching_rect": [
+										730.0,
+										66.667,
+										110.0,
+										22.667
+									]
+								}
 							}
 						],
 						"lines": [
@@ -2062,6 +2083,19 @@
 									],
 									"destination": [
 										"obj-60",
+										0
+									],
+									"hidden": 1
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-11",
+										0
+									],
+									"destination": [
+										"obj-61",
 										0
 									],
 									"hidden": 1

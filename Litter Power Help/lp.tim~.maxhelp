@@ -4,7 +4,7 @@
 			100.0,
 			80.0,
 			1057,
-			773
+			858
 		],
 		"bgcolor": [
 			0.337254901960784,
@@ -17,7 +17,7 @@
 			100.0,
 			80.0,
 			1057,
-			773
+			858
 		],
 		"openrect": [
 			0.0,
@@ -440,13 +440,13 @@
 															{
 																"box": {
 																	"maxclass": "newobj",
-																	"text": "pcontrol",
+																	"text": "lp.mrsnorris",
 																	"numoutlets": 1,
 																	"fontsize": 13.0,
 																	"patching_rect": [
 																		16.456,
 																		156.329,
-																		77.341,
+																		110.0,
 																		27.975
 																	],
 																	"outlettype": [
@@ -461,7 +461,7 @@
 															{
 																"box": {
 																	"maxclass": "message",
-																	"text": "load \"Litter Pro Overview\"",
+																	"text": "lpo",
 																	"numoutlets": 1,
 																	"fontsize": 13.0,
 																	"patching_rect": [
@@ -614,6 +614,27 @@
 														1.0
 													]
 												}
+											},
+											{
+												"box": {
+													"id": "obj-9",
+													"maxclass": "newobj",
+													"text": "lp.mrsnorris",
+													"hidden": 1,
+													"numinlets": 1,
+													"numoutlets": 1,
+													"outlettype": [
+														""
+													],
+													"fontname": "Arial",
+													"fontsize": 13.0,
+													"patching_rect": [
+														-128.354,
+														29.62,
+														110.0,
+														27.975
+													]
+												}
 											}
 										],
 										"lines": [
@@ -651,6 +672,19 @@
 													],
 													"destination": [
 														"obj-4",
+														0
+													],
+													"hidden": 1
+												}
+											},
+											{
+												"patchline": {
+													"source": [
+														"obj-5",
+														0
+													],
+													"destination": [
+														"obj-9",
 														0
 													],
 													"hidden": 1
@@ -1036,13 +1070,13 @@
 															{
 																"box": {
 																	"maxclass": "newobj",
-																	"text": "pcontrol",
+																	"text": "lp.mrsnorris",
 																	"numoutlets": 1,
 																	"fontsize": 13.0,
 																	"patching_rect": [
 																		16.456,
 																		156.329,
-																		77.341,
+																		110.0,
 																		27.975
 																	],
 																	"outlettype": [
@@ -1057,7 +1091,7 @@
 															{
 																"box": {
 																	"maxclass": "message",
-																	"text": "load \"Litter Pro Overview\"",
+																	"text": "lpo",
 																	"numoutlets": 1,
 																	"fontsize": 13.0,
 																	"patching_rect": [
@@ -1231,6 +1265,27 @@
 														1.0
 													]
 												}
+											},
+											{
+												"box": {
+													"id": "obj-13",
+													"maxclass": "newobj",
+													"text": "lp.mrsnorris",
+													"hidden": 1,
+													"numinlets": 1,
+													"numoutlets": 1,
+													"outlettype": [
+														""
+													],
+													"fontname": "Arial",
+													"fontsize": 13.0,
+													"patching_rect": [
+														-128.354,
+														29.62,
+														110.0,
+														27.975
+													]
+												}
 											}
 										],
 										"lines": [
@@ -1268,6 +1323,19 @@
 													],
 													"destination": [
 														"obj-7",
+														0
+													],
+													"hidden": 1
+												}
+											},
+											{
+												"patchline": {
+													"source": [
+														"obj-8",
+														0
+													],
+													"destination": [
+														"obj-13",
 														0
 													],
 													"hidden": 1
@@ -3623,7 +3691,7 @@
 				"box": {
 					"id": "obj-47",
 					"maxclass": "comment",
-					"text": "Absolute intervals (abs) are the default; a delta emphasis argument in the object box switches to relative intervals. Relative intervals (rel) add up, so the output can drift. If it runs away (beyond +/- 1e6, for example with a mutation index far outside 0..1), lp.tim~ starts again at the source (since 2026; before, the signal became inf).",
+					"text": "Absolute intervals (abs) are the default; a delta emphasis argument in the object box switches to relative intervals. Relative intervals (rel) add up, so the output can drift. If it runs away (beyond +/- 1e6, for example with a mutation index far outside 0..1), lp.tim~ starts again at the source (since 2026; before, the signal became inf). Signals in the mutation index, clumping and delta inlets are read once per signal vector (the first sample). A float mutation index is limited to 0..1, a signal is not: the uniform types (usim, uuim, wcm) then extrapolate beyond the target (above 1) or away from it (below 0); the irregular types (isim, iuim, lcm) treat values above 1 as 1 and below 0 as 0. Arguments: mutation type, mutation index, delta emphasis, clumping factor (whole numbers work too since 2026).",
 					"fontname": "Arial",
 					"fontsize": 13.0,
 					"textcolor": [
@@ -3634,12 +3702,12 @@
 					],
 					"numinlets": 1,
 					"numoutlets": 0,
-					"linecount": 3,
+					"linecount": 8,
 					"patching_rect": [
 						10.0,
 						677.557,
 						830.0,
-						55.0
+						140.0
 					]
 				}
 			}
