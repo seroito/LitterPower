@@ -134,12 +134,86 @@ def fit_windows(d):
     subs(root)
 
 
+FRONT = ('front', 't front', 'trigger front')
+
+
+def display_aware_opening(p, parent_feeds=None):
+    """2026 (user's request): open windows on the display of the window they are opened from.
+    lp.mrsnorris (C) does the positioning; pcontrol cannot. Replaces pcontrol (load/help) by
+    lp.mrsnorris, the overview load message by lpo, and puts a hidden lp.mrsnorris next to every
+    thispatcher that gets "front" (it moves the subpatcher's window to its parent's display).
+    parent_feeds: for each inlet index of this subpatcher, the texts of the boxes that feed it in
+    the parent. Safe to rerun. Returns the number of changes."""
+    n = 0
+    boxes = {e['box']['id']: e['box'] for e in p.get('boxes', [])}
+    lines = p.setdefault('lines', [])
+    into = {}
+    for l in lines:
+        into.setdefault(l['patchline']['destination'][0], []).append(l['patchline']['source'][0])
+    for b in boxes.values():
+        if b.get('maxclass') == 'message' and b.get('text') == 'load "Litter Pro Overview"':
+            b['text'] = 'lpo'
+            n += 1
+        if b.get('maxclass') == 'newobj' and (b.get('text') or '').strip() == 'pcontrol':
+            b['text'] = 'lp.mrsnorris'
+            b['patching_rect'][2] = max(b['patching_rect'][2], 110.0)
+            b['numoutlets'], b['outlettype'] = 1, ['']
+            n += 1
+    inlets = sorted((b for b in boxes.values() if b.get('maxclass') == 'inlet'),
+                    key=lambda b: b['patching_rect'][0])
+    for b in list(boxes.values()):
+        if b.get('maxclass') != 'newobj' or (b.get('text') or '').split()[:1] != ['thispatcher']:
+            continue
+        srcs = []
+        for sid in into.get(b['id'], []):
+            sb = boxes[sid]
+            if sb.get('maxclass') == 'inlet' and parent_feeds is not None and sb in inlets:
+                feeds = parent_feeds.get(inlets.index(sb), [])
+                if feeds and all(f in FRONT for f in feeds):
+                    srcs.append(sid)
+            elif (sb.get('text') or '').strip() in FRONT:
+                srcs.append(sid)
+        x, y, w, h = b['patching_rect']
+        for sid in srcs:
+            # Max sends to the rightmost destination first: lp.mrsnorris sits left of
+            # thispatcher, so it moves the window after "front" has opened it
+            done = [boxes[l['patchline']['destination'][0]] for l in lines
+                    if l['patchline']['source'][0] == sid and
+                    (boxes[l['patchline']['destination'][0]].get('text') or '').strip() == 'lp.mrsnorris']
+            if done:
+                for db in done:
+                    if db['patching_rect'][0] != x - 130.0:
+                        db['patching_rect'][0] = x - 130.0
+                        n += 1
+                continue
+            nid = 'obj-%d' % (max([int(i[4:]) for i in boxes if i.startswith('obj-') and i[4:].isdigit()] or [0]) + 1)
+            nb = {'id': nid, 'maxclass': 'newobj', 'text': 'lp.mrsnorris', 'hidden': 1,
+                  'numinlets': 1, 'numoutlets': 1, 'outlettype': [''],
+                  'fontname': b.get('fontname', 'Arial'), 'fontsize': b.get('fontsize', 13.0),
+                  'patching_rect': [x - 130.0, y, 110.0, h]}
+            p['boxes'].append({'box': nb})
+            boxes[nid] = nb
+            lines.append({'patchline': {'source': [sid, 0], 'destination': [nid, 0], 'hidden': 1}})
+            n += 1
+    for b in boxes.values():
+        sub = b.get('patcher')
+        if isinstance(sub, dict):
+            feeds = {}
+            for l in lines:
+                if l['patchline']['destination'][0] == b['id']:
+                    feeds.setdefault(l['patchline']['destination'][1], []).append(
+                        (boxes[l['patchline']['source'][0]].get('text') or '').strip())
+            n += display_aware_opening(sub, feeds)
+    return n
+
+
 def fix(d, is_abstraction=False):
     """All fixes on a loaded patcher dict; returns a short report."""
     p = d['patcher']
     report = dict(saved_window=remove_saved_window_state(p),
                   menus=add_menu_separators(p),
-                  doom=0 if is_abstraction else remove_window_positioning(p))
+                  doom=0 if is_abstraction else remove_window_positioning(p),
+                  opening=display_aware_opening(p))
     if not is_abstraction:
         fit_windows(d)
     return report
@@ -166,10 +240,10 @@ def all_patchers():
 
 
 if __name__ == '__main__':
-    total = dict(saved_window=0, menus=0, doom=0)
+    total = dict(saved_window=0, menus=0, doom=0, opening=0)
     for path in sys.argv[1:] or all_patchers():
         rep = fix_file(path)
         for k in total:
             total[k] += rep[k]
     print('saved window states removed: %(saved_window)d, menus fixed: %(menus)d, '
-          'lp.doom removed: %(doom)d' % total)
+          'lp.doom removed: %(doom)d, window opening (lp.mrsnorris): %(opening)d' % total)

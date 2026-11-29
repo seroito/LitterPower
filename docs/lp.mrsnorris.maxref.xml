@@ -5,7 +5,7 @@
 <c74object name='lp.mrsnorris' category='Litter Power, Utilities'>
 
 	<digest>Open patchers only once</digest>
-	<description>lp.mrsnorris opens a patcher or help file by name, and brings it to the front if it is already open.</description>
+	<description>lp.mrsnorris opens a patcher or help file by name, and brings it to the front if it is already open. Since 2026 the window opens on the display of the window lp.mrsnorris was clicked in (with two or three monitors), at its usual distance from that display's top left corner, made smaller if it does not fit.</description>
 
 	<metadatalist>
 		<metadata name='author'>Peter Castine</metadata>
@@ -27,6 +27,10 @@
 			<digest>Open the patcher</digest>
 			<description>Open the patcher.</description>
 		</method>
+		<method name='front'>
+			<digest>Function depends on inlet</digest>
+			<description>Move the window of the patcher lp.mrsnorris is in to the display of its parent window (use it next to thispatcher front; it does not bring the window to the front).</description>
+		</method>
 		<method name='help'>
 			<arglist>
 				<arg name='value' optional='0' type='symbol' />
@@ -44,6 +48,10 @@
 		<method name='lpo'>
 			<digest>Open the Litter Power overview</digest>
 			<description>Open the Litter Power overview.</description>
+		</method>
+		<method name='place'>
+			<digest>Same as front</digest>
+			<description>Same as front.</description>
 		</method>
 		<method name='set'>
 			<arglist>

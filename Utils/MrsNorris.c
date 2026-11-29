@@ -23,6 +23,7 @@
 #pragma mark Include Files
 
 #include "LitterLib.h"			// Also #includes MaxUtils.h, ext.h
+#include "jpatcher_api.h"		// 2026: window rectangles and displays
 //#include "TrialPeriodUtils.h"
 #include <string.h>		// We use strncmp()
 
@@ -55,6 +56,7 @@ enum {
 
 typedef struct {
 	t_object		coreObject;
+	t_object*		patcher;			// 2026: the patcher we live in
 	t_symbol*		filename;
 	short		searchDir;
 	Boolean		helpSuffix,
@@ -84,6 +86,7 @@ static void MrsNorrisSet	(objMrsNorris*, t_symbol*, long);
 static void MrsNorrisLoad	(objMrsNorris*, t_symbol*);
 static void MrsNorrisHelp	(objMrsNorris*, t_symbol*);
 static void MrsNorrisLPO	(objMrsNorris*);
+static void MrsNorrisFront	(objMrsNorris*);
 
 static void	MrsNorrisTattle	(objMrsNorris*);
 static void MrsNorrisAssist	(objMrsNorris*, void*, long, long, char*);
@@ -165,6 +168,8 @@ void ext_main(void* r)
 	class_addmethod(c, (method) MrsNorrisHelp,	"help",		A_SYM, 0);
 	class_addmethod(c, (method) MrsNorrisLPO,		"lpo",		A_NOTHING);
 	class_addmethod(c, (method) MrsNorrisSet,		"set",		A_SYM, A_DEFLONG, 0);
+	class_addmethod(c, (method) MrsNorrisFront,	"front",	A_NOTHING);
+	class_addmethod(c, (method) MrsNorrisFront,	"place",	A_NOTHING);
 	class_addmethod(c, (method) MrsNorrisTattle,	"dblclick",	A_CANT, 0);
 	class_addmethod(c, (method) MrsNorrisTattle,	"tattle",	A_NOTHING);
 	class_addmethod(c, (method) MrsNorrisAssist,	"assist",	A_CANT, 0);
@@ -201,6 +206,8 @@ MrsNorrisNew(
 	objMrsNorris*	me	= object_alloc(gObjectClass);
 	
 	if (me != NIL) {
+		me->patcher = NIL;
+		object_obex_lookup(me, gensym("#P"), &me->patcher);
 		MrsNorrisSet(me, iName, iHelp);
 			// Currently only need  outlet for vers message
 			// Access through me->coreObject.o_outlet
@@ -220,12 +227,70 @@ MrsNorrisNew(
  *	
  ******************************************************************************************/
 
+	// 2026 (user's request): a window opened by lp.mrsnorris goes to the display of the
+	// window it was opened from (overview, See-also menus, title link), also with two or
+	// three monitors. Max itself opens every patcher at the position saved in its file,
+	// which is on the main display.
+	
+	// The patcher that owns the window p is shown in: p itself if it has a view, else the
+	// nearest parent with one (a closed subpatcher such as p confer has none); for a tab,
+	// the patcher of the window's top view.
+	static t_object* WindowPatcher(t_object* p)
+		{
+		while (p != NIL) {
+			t_object* view = jpatcher_get_firstview(p);
+			if (view != NIL) {
+				t_object*	top = patcherview_get_topview(view);
+				t_object*	tp	= (top != NIL) ? patcherview_get_patcher(top) : NIL;
+				return (tp != NIL) ? tp : p;
+				}
+			p = jpatcher_get_parentpatcher(p);
+			}
+		return NIL;
+		}
+	
+	static Boolean SameRect(const t_rect* a, const t_rect* b)
+		{ return a->x == b->x && a->y == b->y && a->width == b->width && a->height == b->height; }
+	
+	// Move the window of patcher iWin to the display that holds the middle of iFrom's title
+	// area, keeping its offset from the display's top left corner (as saved in the file) and
+	// making it smaller if it does not fit. Nothing happens if both are on the same display.
+	static void MoveToDisplayOf(t_object* iWin, const t_rect* iFrom)
+		{
+		const double	kMargin = 40.0;
+		t_rect	r, src, dst;
+		t_pt	pt;
+		
+		if (iWin == NIL || jpatcher_get_rect(iWin, &r) != MAX_ERR_NONE)
+			return;
+		pt.x = iFrom->x + 0.5 * iFrom->width;
+		pt.y = iFrom->y + 10.0;
+		jmonitor_getdisplayrect_forpoint(1, pt, &dst);
+		pt.x = r.x + 10.0;
+		pt.y = r.y + 10.0;
+		jmonitor_getdisplayrect_forpoint(1, pt, &src);
+		if (SameRect(&src, &dst) || dst.width < kMargin || dst.height < kMargin)
+			return;
+		
+		r.x = dst.x + (r.x - src.x);
+		r.y = dst.y + (r.y - src.y);
+		if (r.width  > dst.width  - kMargin) r.width  = dst.width  - kMargin;
+		if (r.height > dst.height - kMargin) r.height = dst.height - kMargin;
+		if (r.x + r.width  > dst.x + dst.width)  r.x = dst.x + dst.width  - r.width;
+		if (r.y + r.height > dst.y + dst.height) r.y = dst.y + dst.height - r.height;
+		if (r.x < dst.x) r.x = dst.x;
+		if (r.y < dst.y) r.y = dst.y;
+		jpatcher_set_rect(iWin, &r);
+		}
+	
 	// 2026: opening a patcher (and changing the default search path) must happen in the
 	// main thread. A bang can come from the scheduler thread (Overdrive) or the audio
 	// thread (Scheduler in Audio Interrupt), so MrsNorrisBang() hands the work to
 	// MrsNorrisOpen() with defer_low(). The file name and search settings travel with
 	// the deferred call, so two quick load messages open both files.
-	enum { openArgSearchDir = 0, openArgHelpSuffix, openArgRecurse, openArgCount };
+	// The rectangle of the calling window travels with it too (openArgHasRect = 0: unknown).
+	enum { openArgSearchDir = 0, openArgHelpSuffix, openArgRecurse,
+		   openArgHasRect, openArgX, openArgY, openArgW, openArgH, openArgCount };
 
 void
 MrsNorrisBang(
@@ -244,6 +309,19 @@ MrsNorrisBang(
 	atom_setlong(&args[openArgSearchDir],	me->searchDir);
 	atom_setlong(&args[openArgHelpSuffix],	me->helpSuffix);
 	atom_setlong(&args[openArgRecurse],		me->recurse);
+	atom_setlong(&args[openArgHasRect],		0);
+	atom_setfloat(&args[openArgX], 0.0); atom_setfloat(&args[openArgY], 0.0);
+	atom_setfloat(&args[openArgW], 0.0); atom_setfloat(&args[openArgH], 0.0);
+	if (systhread_ismainthread()) {
+		// Clicks arrive in the main thread; from other threads we do not touch patchers
+		t_object*	win = WindowPatcher(me->patcher);
+		t_rect		r;
+		if (win != NIL && jpatcher_get_rect(win, &r) == MAX_ERR_NONE) {
+			atom_setlong(&args[openArgHasRect], 1);
+			atom_setfloat(&args[openArgX], r.x); atom_setfloat(&args[openArgY], r.y);
+			atom_setfloat(&args[openArgW], r.width); atom_setfloat(&args[openArgH], r.height);
+			}
+		}
 	defer_low(me, (method) MrsNorrisOpen, me->filename, openArgCount, args);
 	}
 
@@ -314,6 +392,16 @@ MrsNorrisOpen(
 	
 	if (searchDir != 0) path_setdefault(oldPath, false);
 	
+	if (loadResult != NIL && atom_getlong(&iArgV[openArgHasRect]) != 0
+			&& object_classname(loadResult) == gensym("jpatcher")) {
+		t_rect from;
+		from.x		= atom_getfloat(&iArgV[openArgX]);
+		from.y		= atom_getfloat(&iArgV[openArgY]);
+		from.width	= atom_getfloat(&iArgV[openArgW]);
+		from.height	= atom_getfloat(&iArgV[openArgH]);
+		MoveToDisplayOf((t_object*) loadResult, &from);
+		}
+	
 	}
 
 void MrsNorrisSet(objMrsNorris* me, t_symbol* iName, long iHelp)
@@ -354,6 +442,26 @@ void MrsNorrisHelp(objMrsNorris* me, t_symbol* iName)
 
 void MrsNorrisLPO(objMrsNorris* me)
 	{ MrsNorrisSet(me, gSymLPO, 0); MrsNorrisBang(me); }
+
+	// 2026: "front" (or "place") puts the window of the patcher lp.mrsnorris sits in on the
+	// display of the window it belongs to (its parent's). Used next to thispatcher in the
+	// subpatchers that open as windows of their own ("What's in a Name?", bibliographies,
+	// License); it does not bring the window to the front itself.
+void MrsNorrisFront(objMrsNorris* me)
+	{
+	t_object*	parentWin;
+	t_rect		from;
+	
+	if (!systhread_ismainthread()) {
+		defer_low(me, (method) MrsNorrisFront, NIL, 0, NIL);
+		return;
+		}
+	if (me->patcher == NIL)
+		return;
+	parentWin = WindowPatcher(jpatcher_get_parentpatcher(me->patcher));
+	if (parentWin != NIL && jpatcher_get_rect(parentWin, &from) == MAX_ERR_NONE)
+		MoveToDisplayOf(me->patcher, &from);
+	}
 
 
 /******************************************************************************************

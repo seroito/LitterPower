@@ -670,11 +670,18 @@ OBJ = {
                                'float': 'Output a constant'}, see=['lookup~']),
     'lp.mrsnorris': dict(cat=UTIL, digest='Open patchers only once',
                          desc='lp.mrsnorris opens a patcher or help file by name, and brings it '
-                              'to the front if it is already open.',
+                              'to the front if it is already open. Since 2026 the window opens on '
+                              'the display of the window lp.mrsnorris was clicked in (with two or '
+                              'three monitors), at its usual distance from that display\'s top left '
+                              'corner, made smaller if it does not fit.',
                          args=[('name', 'symbol', 'Patcher name'), ('help', 'int', '1: open as help file')],
                          msgs={'load': 'Open a patcher by name', 'help': 'Open the help file of an object',
                                'lpo': 'Open the Litter Power overview', 'set': 'Set the name without opening',
-                               'bang': 'Open the patcher'}, see=['lp.argus']),
+                               'bang': 'Open the patcher',
+                               'front': 'Move the window of the patcher lp.mrsnorris is in to the '
+                                        'display of its parent window (use it next to thispatcher '
+                                        'front; it does not bring the window to the front)',
+                               'place': 'Same as front'}, see=['lp.argus']),
     'lp.argus': dict(cat=UTIL, digest='Open a patcher only once',
                      desc='lp.argus was meant to keep its patcher from being opened twice. '
                           'Under Max 5 and later it has no effect.', see=['lp.mrsnorris']),
