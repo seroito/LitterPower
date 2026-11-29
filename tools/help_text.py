@@ -40,7 +40,7 @@ def set_comment_text(p, box, text, widen_to=None):
             continue
         bx, by, bw, bh = b['patching_rect']
         overlaps_x = bx < x + w and bx + bw > x
-        if b['maxclass'] == 'panel' and bx <= x and by <= y and bx + bw >= x + w and by + bh >= bottom - 2:
+        if b['maxclass'] == 'panel' and bx <= x and by <= y and bx + bw >= x + w and by + bh >= bottom - 8:
             b['patching_rect'] = [bx, by, bw, bh + delta]          # enclosing panel grows
         elif overlaps_x and by >= bottom - 2:
             b['patching_rect'] = [bx, by + delta, bw, bh]
