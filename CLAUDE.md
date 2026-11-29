@@ -31,7 +31,9 @@ items 29-32 (seed text in lp.messages, leftover subtitle panels in 17 help files
 mutation types of lp.vim/lp.tim~/lp.frim~, windows opening on the caller's display through
 lp.mrsnorris). Open now: the user's test of the package built from these commits (test
 point 18 incl. items 29-32, and the older ones); item 32 needs two or three monitors.
-Commit and push only on the user's word (working rules).
+Commit and push only on the user's word (working rules). Package to test: push build
+46313759765 (commit 68376a0, Windows only, green), artifact `LitterPower-package`
+(download into the scratchpad, check sha256, How to continue 5).
 Latest package, Windows AND macOS (2026-11-27): run 45973710721 (commit 74ab344, all of
 items 1-27), https://github.com/seroito/LitterPower/actions/runs/45973710721, artifact
 `LitterPower-package`: 104 .mxe64 + 104 .mxo (universal x86_64 + arm64), check_package
