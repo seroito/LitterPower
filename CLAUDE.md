@@ -11,7 +11,8 @@ continue. Last updated 2026-11-29.
   refit its windows (`tools/fix_patchers.fit_windows`) where advisable.
 - If GitHub pushes, uploads or runs are slow or hang: keep working locally (commits,
   local checks) and push only when the user says so.
-- One commit per change; `tools/check.py`, `tests/run_tests.py` and
+- Commit and push only when the user says "commit and push" (user's rule, 2026-11-29);
+  until then changes stay in the working tree. Then one commit per change; `tools/check.py`, `tests/run_tests.py` and
   `tools/check_package.py` before every push (check their exit codes, not a piped tail).
 - No private data in the repository or in commits (user's rule, 2026-11-29): identity
   `seroito <potiores@proton.me>` (set in the repository's config); local paths only as
@@ -25,8 +26,12 @@ continue. Last updated 2026-11-29.
 Item 25's three open points were done on 2026-11-27 (item 26), the defaults check in item
 27; on 2026-11-29 the history was rewritten for privacy (item 28: new commit hashes, local
 guard hooks in .git/hooks, placeholders <DATA>/<WINDOWS>/<user> for local paths; the real
-paths are in Claude's local memory, never in the repository). Open now: the user's test
-(test point 18 and the older ones).
+paths are in Claude's local memory, never in the repository). Later on 2026-11-29:
+items 29-32 (seed text in lp.messages, leftover subtitle panels in 17 help files, the
+mutation types of lp.vim/lp.tim~/lp.frim~, windows opening on the caller's display through
+lp.mrsnorris). Open now: the user's test of the package built from these commits (test
+point 18 incl. items 29-32, and the older ones); item 32 needs two or three monitors.
+Commit and push only on the user's word (working rules).
 Latest package, Windows AND macOS (2026-11-27): run 45973710721 (commit 74ab344, all of
 items 1-27), https://github.com/seroito/LitterPower/actions/runs/45973710721, artifact
 `LitterPower-package`: 104 .mxe64 + 104 .mxo (universal x86_64 + arm64), check_package
@@ -246,6 +251,21 @@ Added for the `rng-fixes` package (2026-11-17):
    (before, always triangular); lp.scamp~ help text names +-0.707 as the default range.
    Item 29: lp.messages help, seed paragraph: "affect" spelled right, new last sentence on
    signal objects (private generator, no seed message); nothing cut off, window fits.
+   Item 30: no empty blue bar under the title line any more; in lp.mama, lp.poppy~,
+   lp.hyppie, lp.stu, lp.vilfrie, lp.zippie, lp.ernie the intro text sits on the panel (as
+   in lp.lili); lp.crabelms, ginger, grl~, grrr, lll~, pfff, phhh, pvvv, shhh, vim start
+   higher; the lp.messages seed panel covers its text; windows fit.
+   Item 31: `lp.vim isim 0.` (or iuim/lcm) with mutation index 0 passes every value
+   unchanged (before, every second one was mutated); `lp.vim isim 1` and `lp.tim~ usim 1`
+   (integer arguments) work without "spurious argument"; help bottom notes of lp.vim and
+   lp.tim~ readable, windows fit; Help > Reference of lp.vim/tim~/frim~ lists the arguments.
+   Item 32 (two or three monitors): move a help file or the overview to the second display,
+   then open from there: overview menus, See-also menus, the title (overview link), "Tell
+   me about..." (lp.messages), and the subpatcher windows ("What's in a Name?",
+   bibliographies, the overview's License, Running CPU Usage's Confidence Intervals): each
+   opens on that display at its usual offset, smaller if it does not fit; on the main
+   display nothing changes. Also with different display scaling (Windows), and a window
+   opened by Max itself (Help menu, Alt-click) still opens on the main display (B not done).
 16. Help-file check script (item 23): with Max closed, in PowerShell from the repository
    folder `powershell -ExecutionPolicy Bypass -File tools\windows\check-help.ps1`
    (about 10-15 min for 105 files; `-Only "lp.p*"` for a short first try). Report:
@@ -279,8 +299,8 @@ removed (see `README.md`).
    - `tools/restyle_help.py`: text size and colours of all help files and the overview;
      safe to rerun (does not scale twice). Do not run it on redesigned files (it would
      set the light colours again).
-   - `tools/fix_patchers.py`: window state, window position, menu separators, lp.doom;
-     safe to rerun on any patcher.
+   - `tools/fix_patchers.py`: window state, window position, menu separators, lp.doom,
+     window opening through lp.mrsnorris (item 32); safe to rerun on any patcher.
    - `tools/redesign_help.py`: the redesign (items 16-18); help files, extras (`.maxpat`)
      and `overview` as arguments. Safe to rerun (no second scaling or title area).
    - `tools/make_refpages.py`: reference pages; rerun after changing an object's
@@ -846,6 +866,60 @@ workflow builds pushes to both branches. One commit per change:
     pool. Item 3 changed only signal objects and a few others without a `seed` message
     (always private now). Help: "effect" -> "affect", one sentence on signal objects added
     (help_text.set_comment_text, no new overlaps, window refitted, 48 px taller).
+
+30. Leftover subtitle bands (2026-11-29, user's finding in lp.mama/lp.poppy~): the 1.8
+    layout had the subtitle on a coloured panel; the redesign (item 16) moved the subtitle
+    into the title area and left the panel empty at y 111 in 17 help files. Fixed by a
+    one-off script (scratchpad): where an intro text follows (lp.mama, lp.poppy~,
+    lp.hyppie, lp.stu, lp.vilfrie, lp.zippie, lp.ernie) it moves up to y 111 and the panel
+    fits behind it as in lp.lili (x 0 to the title line's end; lp.ernie only behind the text
+    column, ending above the next comment); elsewhere (lp.crabelms, ginger, grl~, grrr,
+    lll~, pfff, phhh, pvvv, shhh, vim) the panel is removed. Everything below moved up by
+    the freed space (cord midpoints too), windows refitted, no new overlaps. Also: the
+    lp.messages seed panel had not grown with item 29's text (help_text.py's enclosing-panel
+    test was 3 px too strict, tolerance now 8 px); lp.vilfrie and lp.abbie MoreInfo panels
+    enlarged a few px to cover their labels. Panel scan (all levels, help + extras): no
+    empty panels left; lp.abbie/lp.bibi intro boxes still taller than their panel (text
+    fits, item 24).
+
+31. Mutation types usim, isim, uuim, iuim, wcm, lcm (2026-11-29, user's request to check
+    them in lp.vim, lp.tim~, lp.frim~): names, type mapping, tattle names and the
+    formulas are right (tests/test_vim.c: every type as argument and message, values for
+    source 3 / target -5, share of mutants). Fixed: CalcSourceToMutantThresh and
+    CalcMutantThreshholds (imLib.c) returned -1 (= largest value, always mutate) for
+    omega <= 0, so lp.vim's irregular types mutated every second value at omega 0 (also
+    lp.tim~'s per-sample paths, which are unused); lp.vim and lp.tim~ rejected integer
+    arguments ("spurious argument"; Max types 1 as an int); a delta argument below -1
+    became 0 instead of -1; lp.tim~'s irregular per-vector loops use <= 0 / >= 1 (an
+    unclamped omega signal below 0 gave a negative mutant count converted to unsigned).
+    Kept on the user's decision: a signal mutation index in lp.tim~ is not limited to 0-1
+    (uniform types extrapolate; documented). Documented, not changed: lp.vim's strict,
+    tight and hard messages have no effect (unfinished in the original); lp.tim~ reads
+    omega/pi/delta signals once per vector (DoSampleRate/DoControlRate exist in imLib.c
+    but no sr/cr message is registered). Reference pages (refpage_data.py): real argument
+    lists (lp.vim type omega pi delta; lp.tim~ type omega delta pi; lp.frim~ type size
+    omega pi delta; "rel or abs" are messages, not arguments). Help: bottom notes of lp.vim
+    and lp.tim~ extended (help_text.set_comment_text, windows refitted). Tests: test_vim.c
+    (fails 5 checks on the old code), test_tim~.c (integer argument, negative omega).
+
+32. Windows on the caller's display (2026-11-29, user's request; proposal A, not B): Max
+    opens every patcher at the position saved in its file (100/80, main display). Now
+    lp.mrsnorris records, at the click (main thread only), the window it sits in
+    (WindowPatcher: own patcher with a view, else the nearest parent with one; tabs via the
+    top view) and moves the window it opened to the display holding that window
+    (jmonitor_getdisplayrect_forpoint, work area), at the same offset from the display's
+    top left, smaller if it does not fit, nothing if already on that display. The rect
+    travels with the deferred call. New messages front / place: move the window of the
+    patcher lp.mrsnorris is in to its parent window's display. Patchers
+    (fix_patchers.display_aware_opening, part of fix(); generators get it through
+    redesign_help; safe to rerun): all 172 pcontrol -> lp.mrsnorris (pcontrol cannot
+    position windows; it only got load/help), `load "Litter Pro Overview"` -> lpo, and a
+    hidden lp.mrsnorris left of every thispatcher that gets "front" (162: subpatcher
+    windows; left so that it runs after thispatcher, Max sends right to left). Not covered
+    (proposal B, declined): windows Max opens itself (Help menu, Alt-click). Untested in
+    Max; risks: whether jpatcher_get_rect gives screen coordinates of the window as
+    assumed, and mixed display scaling on Windows. Reference page and lp.mrsnorris help
+    note updated.
 
 ## Method signatures (postponed, 2026-11-26)
 
