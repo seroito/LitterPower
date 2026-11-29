@@ -3,7 +3,7 @@
 picture of the old overview patcher (user's choice, 2026-11-25).
 
 The picture (640 x 462 PNG: a Gaussian bell curve on grey paper, by Peter Castine) was
-embedded in the overview's fpic box until the redesign (commit 597136d) and is taken
+embedded in the overview's fpic box until the redesign (commit c1e2924) and is taken
 from the commit before it. Max stores embedded data as text: a 64-character alphabet
 ('.', A-Z, a-z, 0-9, '+'; '.' = 0), packed little-endian, 4 characters per 3 bytes.
 
@@ -18,7 +18,7 @@ import io, json, os, string, subprocess
 from PIL import Image, ImageEnhance
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SOURCE = '597136d^:Litter Power Extras/Litter Pro Overview.maxpat'
+SOURCE = 'c1e2924^:Litter Power Extras/Litter Pro Overview.maxpat'
 OUT = os.path.join(ROOT, 'Resources', 'package-icon.png')
 CROP = (119, 40, 541, 462)
 ALPHABET = '.' + string.ascii_uppercase + string.ascii_lowercase + string.digits + '+'

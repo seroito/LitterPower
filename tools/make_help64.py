@@ -103,7 +103,7 @@ def next_id(patcher):
     return n + 1
 
 
-UNSCALED = 'be8f44b'          # last commit with the unscaled original help files
+UNSCALED = '37af614'          # last commit with the unscaled original help files
 
 
 def make(old):

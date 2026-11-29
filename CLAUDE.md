@@ -13,12 +13,18 @@ continue. Last updated 2026-11-26.
   local checks) and push only when the user says so.
 - One commit per change; `tools/check.py`, `tests/run_tests.py` and
   `tools/check_package.py` before every push (check their exit codes, not a piped tail).
+- No private data in the repository or in commits (user's rule, 2026-11-29): identity
+  `seroito <potiores@proton.me>` (set in the repository's config); local paths only as
+  placeholders: `<DATA>` (the data drive with the repository and the packages),
+  `<WINDOWS>` (the mounted Windows drive), `<user>`. Local hooks (`.git/hooks/pre-commit`,
+  `commit-msg`, `pre-push`, patterns in `.git/hooks/private-patterns`; not in the
+  repository) reject the old identity and private paths. See item 28.
 
 ## Resume here (2026-11-26)
 
 Item 25's three open points were done on 2026-11-27 (item 26), the defaults check in item
 27. Open now: the user's test (test point 18 and the older ones).
-Latest package, Windows AND macOS (2026-11-27): run 45973710721 (commit 5417e40, all of
+Latest package, Windows AND macOS (2026-11-27): run 45973710721 (commit 74ab344, all of
 items 1-27), https://github.com/seroito/LitterPower/actions/runs/45973710721, artifact
 `LitterPower-package`: 104 .mxe64 + 104 .mxo (universal x86_64 + arm64), check_package
 0 problems, sha256 checked against GitHub's digest, both zips tested. Copied (identical)
@@ -26,7 +32,7 @@ to `<DATA>/DATA/DEV/MAX/LitterPower/rng-fixes/LitterPower-package-45973710721-ma
 (`LitterPower/` unpacked for Windows, `LitterPower.zip` for the Mac: keeps the bundles'
 permissions). Older package folders next to it can go.
 Otherwise the package to test is that of the latest green push build (`gh run list --repo
-seroito/LitterPower --branch rng-fixes`; 712c86c was green, 2026-11-26): download it into
+seroito/LitterPower --branch rng-fixes`; 40514c2 was green, 2026-11-26): download it into
 the scratchpad, check sha256 (How to continue, 5). The folder 45811604177 named below is
 older (without the item-25 fixes). Checks before every push: `python3 tools/check.py`,
 `python3 tests/run_tests.py` (19 programs), `python3 tools/check_package.py`.
@@ -71,11 +77,11 @@ State at the end of 2026-11-25 (after the user's second test, item 21):
   the push build was unpacked to
   `<DATA>/DATA/DEV/MAX/LitterPower/rng-fixes/LitterPower-package/LitterPower`
   for the user to install (delete the old Max 9 package folder first): push build
-  45697975751 (commit 72f6211, Windows; checked: 104 externals, 107 help files, the
+  45697975751 (commit 453f3b1, Windows; checked: 104 externals, 107 help files, the
   item-21 help files and overview identical to the repository, icon, readme, copyright
   1992-2026).
 - macOS: run 45698579601 (started by hand with `-f macos=true` after cancelling the push
-  build of d4d0678) succeeded: its `LitterPower-package` holds 104 Windows and 104
+  build of ee47774) succeeded: its `LitterPower-package` holds 104 Windows and 104
   macOS externals (universal x86_64 + arm64) with all of item 21. It is the latest
   package for both platforms; the user's test folder has the Windows-only one of
   45697975751 (same Windows externals and help files).
@@ -95,7 +101,7 @@ State at the end of 2026-11-25 (after the user's second test, item 21):
   and that was removed later. Not added to the repository; at most a historical
   reference (needs macOS 10.14 or older to run).
 
-- Package (older, with macOS): run 45031210288 (commit 3b6389e), artifact `LitterPower-package`. The user deletes the old
+- Package (older, with macOS): run 45031210288 (commit 964b115), artifact `LitterPower-package`. The user deletes the old
   Documents/Max 9/Packages/LitterPower folder before installing. Screenshots of findings
   go to `Findings/` (git-ignored).
 - User to check: windows open fully (old-format files too) and at 100/80; every help
@@ -140,7 +146,7 @@ Decisions made by the user:
 | Source port | Done. `python3 tools/check.py` (gcc syntax check on Linux): 0 of 118 units failing |
 | Windows build | Succeeds: 104 externals (`.mxe64`) |
 | macOS build | Succeeds: 104 externals (`.mxo`, universal x86_64 + arm64, ad-hoc signed), last at run 45973710721 (2026-11-27). Only built when started by hand |
-| Package | Latest with macOS: run 45973710721 on `rng-fixes` (commit 5417e40, items 1-27), artifact `LitterPower-package`, Windows and macOS externals (208 files). Push builds make Windows-only packages |
+| Package | Latest with macOS: run 45973710721 on `rng-fixes` (commit 74ab344, items 1-27), artifact `LitterPower-package`, Windows and macOS externals (208 files). Push builds make Windows-only packages |
 | Help files | Every built object has one (15 new ones written in 2026) |
 | Reference pages | `docs/*.maxref.xml` for all 104 objects |
 | Test in Max 9 | Under way since 2026-11-22 with run 44967061395 (user). No results reported yet |
@@ -275,7 +281,7 @@ removed (see `README.md`).
    - `tools/make_refpages.py`: reference pages; rerun after changing an object's
      messages, inlets or attributes; texts are in `tools/refpage_data.py`.
    - `tools/make_icon.py`: `Resources/package-icon.png` from the old overview's
-     embedded background picture (commit 597136d^); needs git history and Pillow.
+     embedded background picture (commit c1e2924^); needs git history and Pillow.
    - Not generated: `Resources/package-readme.md` (copied to the package as
      `readme.md`).
 5. Downloading artifacts: `gh api repos/seroito/LitterPower/actions/artifacts/<id>/zip`
@@ -410,7 +416,7 @@ workflow builds pushes to both branches. One commit per change:
     (name ends in ~), green for all others (the old colours meant Pro/Starter bundle).
     Texts unchanged. The help generators run it after writing (it replaces
     `fix_comment_colors.py` there); `tools/make_help64.py` now reads the unscaled
-    originals from commit `be8f44b`. Not yet checked in Max.
+    originals from commit `37af614`. Not yet checked in Max.
 
 13. Overflow modes of `lp.pfff~`, `lp.phhh~`, `lp.pvvv~` (2026-11-18, checked against
     the 64 variants sample by sample): a 2016 workaround at the top of `pfff~.c` declared
@@ -616,12 +622,12 @@ workflow builds pushes to both branches. One commit per change:
     here); the findings below still apply to the current files.
     - Windows too large (empty space right and bottom): Max 9 reads "rect" as left, top,
       width, height in every file format (lp.frrr~ saved 1174/766 opened 1176 px wide
-      with 766 px inside; overview and lp.expo likewise). Commit 9996d5e (item 18) had
+      with 766 px inside; overview and lp.expo likewise). Commit bc0b4c8 (item 18) had
       written right/bottom edges into the old-format files, so every window was 100 px
       too wide and 80 px too tall (the window position). `set_window()` now always
       writes width and height; windows with tabs are sized to the root page (user's
       choice), wider tabs scroll. Rerun on all patchers (only rect/defrect changed).
-    - Overview: the "Jitter Objects" menu (added in 9c1e837, item 10) had its p DoHelp
+    - Overview: the "Jitter Objects" menu (added in 2f0b8c8, item 10) had its p DoHelp
       but no cords, so lbj.* help never opened. Added the two hidden cords as the other
       six menus have them; all nine entries have a help file and an external.
     - lp.poppy~ "growth rate leads to silence": old and new code behaved the same; a
@@ -715,7 +721,7 @@ workflow builds pushes to both branches. One commit per change:
       with NN), lp.fiana~ (restart at 1e6/NaN, item 14) in help files and reference
       pages. `tools/help_text.py`: change a comment's text, move only the boxes below it
       in the same column, enclosing panel grows. lp.qvvvl~'s sentence comes from
-      make_help64.py (it reads the original lp.qvvv~ help from be8f44b).
+      make_help64.py (it reads the original lp.qvvv~ help from 37af614).
     - lp.lana (done, user's go-ahead): 29 % of function/parameter combinations ran to
       inf/NaN (mathematically right: unbounded functions, log/sqrt of negatives, poles);
       now restart at x0 y0 and a third outlet with inf/-inf/nan, as lp.vera*; null test
@@ -807,6 +813,25 @@ workflow builds pushes to both branches. One commit per change:
     parameters around 1e-9 is the true overflow of extremely heavy-tailed distributions
     (Pareto, Weibull), proposed to keep in the fuzz evaluation and agreed ("alle Punkte
     wie vorgeschlagen"); a clamp to the largest finite value would be easy if wanted.
+
+28. Privacy (2026-11-29, user's request): no private data on GitHub, history rewritten.
+    - 181 commits on rng-fixes (24 also on 64-bit-version) had author/committer
+      the old account name and a private e-mail; now `seroito <potiores@proton.me>`. CLAUDE.md
+      (all versions) had the old name once and local paths (user name, drive labels,
+      the Windows drive's ID) in 10 places; now placeholders. Commit messages that named
+      rewritten commits point to the new hashes. Done with `git filter-branch`
+      (env, index and msg filters) in a separate clone (git filter-repo could not be
+      installed); the other authors' commits (Peter Castine, v7b1, J.-M. Celerier) keep
+      their hashes and contents; master and upload-1 were not affected.
+    - Every commit hash changed from the first own commit on: tools/make_help64.py now
+      reads the originals from 37af614 (was be8f44b), tools/make_icon.py from c1e2924^
+      (was 597136d^); both checked (same help files, same icon source); CLAUDE.md's
+      hashes mapped. Run IDs and artifacts on GitHub stay valid; their pages still
+      show the old commit hashes.
+    - Backup of all refs before the rewrite: a git bundle next to the repository
+      (`LitterPower-backup-2026-11-29.bundle`), local only.
+    - GitHub keeps unreferenced old commits reachable by hash for a while; only GitHub
+      support can purge them for good.
 
 ## Method signatures (postponed, 2026-11-26)
 
