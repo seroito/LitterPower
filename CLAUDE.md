@@ -244,6 +244,8 @@ Added for the `rng-fixes` package (2026-11-17):
    lp.ksks~ 440, lp.scampi/lp.scampf scale; nothing is sent on open (outputs unchanged).
    Item 27: `lp.linnie pos` / `lp.linnie neg` give increasing / decreasing distributions
    (before, always triangular); lp.scamp~ help text names +-0.707 as the default range.
+   Item 29: lp.messages help, seed paragraph: "affect" spelled right, new last sentence on
+   signal objects (private generator, no seed message); nothing cut off, window fits.
 16. Help-file check script (item 23): with Max closed, in PowerShell from the repository
    folder `powershell -ExecutionPolicy Bypass -File tools\windows\check-help.ps1`
    (about 10-15 min for 105 files; `-Only "lp.p*"` for a short first try). Report:
@@ -835,6 +837,15 @@ workflow builds pushes to both branches. One commit per change:
       (`LitterPower-backup-2026-11-29.bundle`), local only.
     - GitHub keeps unreferenced old commits reachable by hash for a while; only GitHub
       support can purge them for good.
+
+29. Seed behaviour (2026-11-29, user's question about the lp.messages seed paragraph): the
+    text is still right for the ~35 message objects with a `seed` message (Continuous/,
+    Discrete/; lp.titi with TT800): without a seed argument (or with 0) they draw from the
+    pool shared by all objects of the class (one pool per external file, LitterLib is
+    linked into each), `seed` reseeds that pool; with an explicit seed they get a private
+    pool. Item 3 changed only signal objects and a few others without a `seed` message
+    (always private now). Help: "effect" -> "affect", one sentence on signal objects added
+    (help_text.set_comment_text, no new overlaps, window refitted, 48 px taller).
 
 ## Method signatures (postponed, 2026-11-26)
 
