@@ -558,7 +558,8 @@ ExpoFloatVector(
 	
 	Taus88Load(ioTaus, &s1, &s2, &s3);
 	
-	CLAMP(iLoc, 0.0, 1.0);					// No rounding worries, just CLAMP
+	// 2026: "CLAMP(iLoc, 0.0, 1.0);" stood here without any effect (CLAMP only returns a value), so
+	// loc was never limited, as in ExpoDoubleVector(). Line removed, behaviour unchanged.
 	
 	if (iTau > 0.0) switch (iSym) {
 		UInt32 x;

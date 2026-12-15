@@ -425,7 +425,8 @@ static jcobPfishie* PfishieJitNew()
 		
 		me->alg[i]				= algDirect;
 		me->flipped[i]			= false;
-		me->params[i].lambda	= 1.0;
+		me->params[i].invParams.lambda	= 1.0;
+		me->params[i].invParams.thresh	= CalcPoisDirThresh(1.0);	// 2026: was 0 (values 0-255)
 		}
 	
 	return me;
