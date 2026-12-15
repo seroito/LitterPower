@@ -1,7 +1,7 @@
 # LitterPower modernization notes
 
 What has been done to bring Litter Power to Max 9, where things stand, and how to
-continue. Last updated 2026-11-29.
+continue. Last updated 2026-12-15.
 
 ## Working rules (user's, keep them)
 
@@ -14,14 +14,45 @@ continue. Last updated 2026-11-29.
 - Commit and push only when the user says "commit and push" (user's rule, 2026-11-29);
   until then changes stay in the working tree. Then one commit per change; `tools/check.py`, `tests/run_tests.py` and
   `tools/check_package.py` before every push (check their exit codes, not a piped tail).
+- Tell the findings first, then fix every failure before calling it done (user's global rule,
+  2026-12-15); what stays open is named as open.
+- C code: use the LSP tool (clangd, `build/compile_commands.json`) for definitions and callers,
+  but always search as text too before changing or removing something. Checked 2026-12-15: for
+  a source built into several objects (DEFS in CMakeLists.txt, e.g. `Continuous/pfff.c`, `Chaos/vera.c`)
+  clangd sees only one variant, so callers inside the others' `#ifdef` are missing
+  (`LitterClampHurst`: 3 of 4 places found); right after a start the index is incomplete
+  (1 of 4); messages and patchers call by name and never show up.
 - No private data in the repository or in commits (user's rule, 2026-11-29): identity
   `seroito <potiores@proton.me>` (set in the repository's config); local paths only as
   placeholders: `<DATA>` (the data drive with the repository and the packages),
   `<WINDOWS>` (the mounted Windows drive), `<user>`. Local hooks (`.git/hooks/pre-commit`,
   `commit-msg`, `pre-push`, patterns in `.git/hooks/private-patterns`; not in the
   repository) reject the old identity and private paths. See item 28.
+- **"prepare for restart"** (user, 2026-12-15, as in the Jamoma and ag.granular workspaces):
+  1. Tools: useful scripts from the scratchpad go into `tools/` or `tests/` (local-only ones
+     into `build/local/`); every solved problem has a check.
+  2. Knowledge: problems and solutions into the numbered items below, lasting facts into their
+     sections; the current state only into `notes/restart-prompt.md`, "State now" (at most 12
+     lines; mid-task: the last step done and the exact next step). Memory updated.
+  3. `python3 tools/check_restart_prompt.py` (exit code 0).
+  4. Git: list what is not committed or pushed. Commit and push only if the user says so (e.g.
+     "prepare for restart, commit and push"); otherwise the changes stay in the working tree,
+     which survives a reboot, and "State now" names them.
+  5. List running CI runs and background tasks (a reboot ends the local ones; start no long
+     ones now) and downloads the user still needs. Move what is needed out of the scratchpad.
+  6. Print the content of `notes/restart-prompt.md`, ready to paste.
+- **"save state"**: steps 1-3 only, nothing printed. Claude also does it on its own when the
+  conversation gets long or before a risky step.
 
-## Resume here (2026-11-29)
+## Resume here
+
+The current state (waiting for what, which build, next step) is only in
+`notes/restart-prompt.md`, section "State now". Test cases and results: the local table
+`build/local/testcases/test-cases-litterpower.ods` (gitignored, never commit; T4-nn = test 4,
+TU-nn = the user's findings, BL-nn = backlog). The .ods is the master once the user has
+edited it; `make_test_cases.py` beside it adds cases with `--merge`.
+
+### Earlier states (history up to 2026-12-15, not current)
 
 Item 25's three open points were done on 2026-11-27 (item 26), the defaults check in item
 27; on 2026-11-29 the history was rewritten for privacy (item 28: new commit hashes, local
@@ -275,7 +306,7 @@ Added for the `rng-fixes` package (2026-11-17):
 
 Other things to watch: converted Max 4 patchers (clippings, `lp.doom`,
 `lp.pfft.frimWrap`, `lp.bibi`/`lp.ernie`/`lp.abbie` help, "Running CPU Usage") look and
-work right; `lp.titi`/`lbj.titi` give a different sequence per seed than the old
+work right; `lp.titi` gives a different sequence per seed than the old
 binaries (TT800 fix); on macOS, ad-hoc signed `.mxo` files may need the quarantine flag
 removed (see `README.md`).
 
@@ -340,6 +371,8 @@ removed (see `README.md`).
      `tests/maxstubs.c` and generated aborting stubs. Put every new DSP check here
      instead of the scratchpad; check that it fails on the code before the fix. CI job
      "Checks and tests (Linux)" runs check.py and the tests.
+   - `python3 tools/check_restart_prompt.py [--self-test]`: the restart prompt (one short "State
+     now", named files exist, no local paths). Also on CI.
    - The user's Max console log: `<WINDOWS>/Users/<user>/AppData/
      Roaming/Cycling '74/Max 9/Logs/Max.log` (older: Max.1.log, ...). Read it after the
      user tests instead of asking for console text.
@@ -922,6 +955,39 @@ workflow builds pushes to both branches. One commit per change:
     Max; risks: whether jpatcher_get_rect gives screen coordinates of the window as
     assumed, and mixed display scaling on Windows. Reference page and lp.mrsnorris help
     note updated.
+
+33. Jitter generators (2026-12-15; found through MSVC warning C4700 in the build log; user's go-ahead):
+    - lbj.tata, lbj.titi: without min/max the counts were 0 and `i % minCount` divided by 0
+      (crash with two or more planes: exactly the box in their help files; one plane: black).
+      Now `DefaultLimits()`: full range, also after `min`/`max` without a value. A single limit
+      was ignored (long; min also for floats); negative long minima were never reached
+      (rounding towards 0, now floor()). lbj.titi: float64 maximum never set, limits not
+      clamped (`CLIP()` as a statement). Results that were right are bit-identical.
+      tests/jitbounds.h, test_lbj.tata.c, test_lbj.titi.c (15 and 34 failed checks before).
+    - lbj.titi uses Tausworthe 88 (since 2003), not TT800: help, reference, overview menu
+      corrected (the texts of 2026 were wrong).
+    - lbj.pfishie: a new object had no threshold (values 0-255 instead of mean 1), also with
+      `@lambda 1`; tests/test_lbj.pfishie.c. lbj.expo: a CLAMP without effect removed (same
+      machine code; loc is not limited, as before).
+    - Checks: tools/check.py compiles with -O1 and fails on statements without effect and on
+      uninitialized variables; MSVC C4700 is an error; run_tests.py names the signal of a crash.
+    - Beta and gamma generators corrected (2026-12-15, user's go-ahead): `continue` in `do ...
+      while (cond)` jumps to cond, so rejected draws were tested with stale or unset variables
+      (no such loop is left in the sources).
+      Gamma GD (RNGGamma.c; lp.gammer, non-integer order above 1): was slightly off (order 1.5:
+      mean 1.46 instead of 1.5). Cheng BC (RNGDistBeta.c, lbj.abbie.c; lp.abbie, lp.bibi,
+      lbj.abbie): clearly wrong, already in the 2017 sources (a 0.5, b 2: spread 0.126 instead
+      of 0.214), with two more errors: the test needs exp(v) = w/a instead of v, and the larger
+      parameter belongs in a (mirror = a < b). Used for every pair with a parameter <= 1
+      except both <= 0.5 (so the default 0.5/0.5 was right) or both exactly 1, also e.g.
+      0.7/0.7. Now one shared acceptance test, `BCAccept()` in RNGDistBeta.h. The same seed
+      gives other values at these settings; the other algorithms are unchanged.
+      Tests against the exact distributions (Kolmogorov-Smirnov, tests/distcheck.h):
+      test_beta.c, test_gammer.c, test_lbj.abbie.c (28, 8 and 6 failed checks on the old code).
+      Notes in the four help files and reference pages, windows refitted.
+    - Texts of 2026 had alpha and beta the wrong way round (reference of lp.abbie, help of
+      lbj.abbie, its "alpha 1, beta 4" example): a large alpha moves values towards 1, a small
+      one crowds them near 0. Peter Castine's hover texts ("a: tendency towards 0") are kept.
 
 ## Method signatures (postponed, 2026-11-26)
 
