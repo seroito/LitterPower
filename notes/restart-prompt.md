@@ -10,13 +10,12 @@ Continue the LitterPower port (Peter Castine's Max externals for 64-bit Max 9, W
 <!-- STATE NOW: the only place for the current state. Rewrite it on "prepare for restart" and "save state"; history goes to
 the numbered items in CLAUDE.md, never here. At most 12 lines. -->
 State now (2026-12-15):
-- TEST 4 IS WITH ME: build 46313759765 (68376a0, Windows, green) is installed in my Max 9. No results yet.
-- DO NOT START the lbj.tata and lbj.titi helps in this build (opening is fine): the first bang crashes Max (fixed in the
-  next build; T5 cases).
-- NEXT: my results (table, Max.log, Findings/help-check-*.txt). Order: T4-16 (help-check script, only opens the helps), T4-01 to
-  T4-04 (second display), then the rest.
-- PUSHED 2026-12-15: item 33 (Jitter fixes, beta/gamma generators, tests, checks, texts) and the restart routine. Its push build
-  (`gh run list`) is the package for TEST 5; give it to me when I ask or when test 4 is done. Commit and push only when I say so.
+- PACKAGE FOR TESTS 4 AND 5: build 49583566379 (d65f59b, items 1-33, Windows, green), checked, in my rng-fixes test folder
+  (`LitterPower-package-49583566379`). Ask me whether I have installed it; before it I had 46313759765 (68376a0).
+- ONLY WITH THE OLD BUILD: do not start the lbj.tata and lbj.titi helps (crash Max; fixed in the new one, T5-01).
+- NEXT: my results (table, Max.log, Findings/help-check-*.txt); none yet. Order: T4-16 (help-check script), T4-01 to T4-04 (second
+  display), T5-01 to T5-05, then the rest.
+- ALL COMMITTED AND PUSHED. Builds after d65f59b change only tools and notes, not the package. Commit and push only when I say so.
 - AFTER TEST 4/5: merge rng-fixes into 64-bit-version (ask me first). Backlog: BL rows of the table.
 <!-- /STATE NOW -->
 

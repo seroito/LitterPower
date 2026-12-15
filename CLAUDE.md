@@ -187,10 +187,10 @@ Decisions made by the user:
 | Source port | Done. `python3 tools/check.py` (gcc syntax check on Linux): 0 of 118 units failing |
 | Windows build | Succeeds: 104 externals (`.mxe64`) |
 | macOS build | Succeeds: 104 externals (`.mxo`, universal x86_64 + arm64, ad-hoc signed), last at run 45973710721 (2026-11-27). Only built when started by hand |
-| Package | Latest with macOS: run 45973710721 on `rng-fixes` (commit 74ab344, items 1-27), artifact `LitterPower-package`, Windows and macOS externals (208 files). Push builds make Windows-only packages |
+| Package | Latest with macOS: run 45973710721 on `rng-fixes` (commit 74ab344, items 1-27), artifact `LitterPower-package`, Windows and macOS externals (208 files). Push builds make Windows-only packages; latest: 49583566379 (d65f59b, items 1-33) |
 | Help files | Every built object has one (15 new ones written in 2026) |
 | Reference pages | `docs/*.maxref.xml` for all 104 objects |
-| Test in Max 9 | Under way since 2026-11-22 with run 44967061395 (user). No results reported yet |
+| Test in Max 9 | Under way since 2026-11-22 with run 44967061395 (user); results: items 20-22, 30 and the test table |
 
 "Builds" does not mean "works": nothing has been loaded in Max by Claude, and only the
 user can test.
@@ -342,7 +342,10 @@ removed (see `README.md`).
      embedded background picture (commit c1e2924^); needs git history and Pillow.
    - Not generated: `Resources/package-readme.md` (copied to the package as
      `readme.md`).
-5. Downloading artifacts: `gh api repos/seroito/LitterPower/actions/artifacts/<id>/zip`
+5. Package for the user: `python3 tools/get_package.py <run> <folder>` (since 2026-12-15; folder:
+   `<DATA>/DATA/DEV/MAX/LitterPower/rng-fixes`). It checks sha256, contents and commit, works in
+   an empty folder (before, a left-over older LitterPower.zip was unpacked by mistake) and
+   never overwrites. Other artifacts by hand: `gh api repos/seroito/LitterPower/actions/artifacts/<id>/zip`
    into the scratchpad first, compare `sha256sum` with the artifact's `digest`
    (`gh api .../actions/runs/<run>/artifacts`), then unpack/copy to <DATA>. On 2026-11-26
    two downloads streamed straight onto <DATA> (NTFS, ntfs3) had the right size but a
@@ -988,6 +991,9 @@ workflow builds pushes to both branches. One commit per change:
     - Texts of 2026 had alpha and beta the wrong way round (reference of lp.abbie, help of
       lbj.abbie, its "alpha 1, beta 4" example): a large alpha moves values towards 1, a small
       one crowds them near 0. Peter Castine's hover texts ("a: tendency towards 0") are kept.
+    - Before writing a new test file, look whether the name exists (`git ls-files tests`): the new
+      beta test first overwrote the older test_abbie.c (restored; now test_beta.c). Read
+      `git diff` of every test file before a commit: a test that gets replaced still passes.
 
 ## Method signatures (postponed, 2026-11-26)
 
