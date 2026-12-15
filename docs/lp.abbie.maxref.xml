@@ -5,7 +5,7 @@
 <c74object name='lp.abbie' category='Litter Power, Continuous Distributions'>
 
 	<digest>Generate beta and arc sine random numbers</digest>
-	<description>lp.abbie generates random numbers between 0 and 1 from a beta distribution. a pulls values towards 0, b towards 1; a = b = 0.5 (the default) gives the arc sine distribution.</description>
+	<description>lp.abbie generates random numbers between 0 and 1 from a beta distribution. A large a moves the values towards 1, a large b towards 0; below 1, a crowds them near 0 and b near 1. a = b = 0.5 (the default) gives the arc sine distribution. Since 2026 the values are also right when a or b is 1 or less (before, most of these settings were clearly off).</description>
 
 	<metadatalist>
 		<metadata name='author'>Peter Castine</metadata>

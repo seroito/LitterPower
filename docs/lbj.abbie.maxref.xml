@@ -5,7 +5,7 @@
 <c74object name='lbj.abbie' category='Litter Power, Jitter'>
 
 	<digest>Fill a matrix with beta noise</digest>
-	<description>lbj.abbie fills a matrix with values from a beta distribution (arc sine with alpha = beta = 0.5).</description>
+	<description>lbj.abbie fills a matrix with values from a beta distribution (arc sine with alpha = beta = 0.5). Since 2026 the values are also right when alpha or beta is 1 or less.</description>
 
 	<metadatalist>
 		<metadata name='author'>Peter Castine</metadata>

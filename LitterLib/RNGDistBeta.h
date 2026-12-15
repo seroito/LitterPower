@@ -21,7 +21,8 @@
 #pragma mark Include Files
 
 #ifndef __LITTERLIB_H__
-	#include "LitterLib.h"
+	#include <float.h>
+#include "LitterLib.h"
 #endif
 
 #ifndef __MISCUTILS_H__
@@ -111,6 +112,42 @@ double	GenBetaJKTaus88	(const tJKParams*, tTaus88Data*);
 void	CalcBBParams	(tBBParams*, double, double);
 double	GenBetaBB		(const tBBParams*, tRandomFunc, void*);
 double	GenBetaBBTaus88	(const tBBParams*, tTaus88Data*);
+
+	// One step of Cheng's algorithm BC: true if the pair of uniform deviates (0 < u < 1) is
+	// accepted, with the result in oBeta; otherwise the caller draws a new pair.
+	// 2026 (wrong before, checked against the exact distribution in tests/test_abbie.c):
+	//	- "continue" in do { } while (cond) jumps to cond, so rejected pairs were tested again
+	//	  with stale variables (the reason for this function);
+	//	- the test needs exp(v) = w/a where the code had v;
+	//	- a must be the larger parameter (CalcBCParams).
+	// r = w / (b + w); it stays finite when w = a * exp(v) overflows (tiny b).
+	// Used by RNGDistBeta.c and lbj.abbie.
+static inline int BCAccept(const tBCParams* iParams, double u1, double u2, double* oBeta)
+	{
+	const double	a = iParams->a,
+					b = iParams->b;
+	double			v, w, z, r;
+	int				quick = 0;
+
+	if (u1 < 0.5) {
+		double y = u1 * u2;
+		z = u1 * y;
+		if (0.25 * u2 + z - y >= iParams->k1) return 0;
+		}
+	else {
+		z = u1 * u1 * u2;
+		if (z <= 0.25)				quick = 1;			// Accepted without the test below
+		else if (z >= iParams->k2)	return 0;
+		}
+
+	v = iParams->beta * log(u1 / (1.0 - u1));
+	w = (v > iParams->maxExp) ? DBL_MAX : a * exp(v);
+	r = w / (b + w);
+	if (!quick && iParams->alpha * log(iParams->alpha / a * r) < log(4.0 * z)) return 0;
+
+	*oBeta = iParams->mirror ? b / (b + w) : r;
+	return 1;
+	}
 
 	// Cheng BC algorithm
 void	CalcBCParams	(tBCParams*, double, double);

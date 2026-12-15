@@ -13,7 +13,7 @@
 			100.0,
 			80.0,
 			744,
-			547
+			566
 		],
 		"bglocked": 0,
 		"openinpresentation": 0,
@@ -64,7 +64,7 @@
 					"maxclass": "flonum",
 					"patching_rect": [
 						268.667,
-						238.11200000000002,
+						257.82300000000004,
 						50.556,
 						28.889
 					],
@@ -81,7 +81,7 @@
 					"maxclass": "comment",
 					"patching_rect": [
 						268.667,
-						216.445,
+						236.156,
 						47.667,
 						28.889
 					],
@@ -102,7 +102,7 @@
 					"maxclass": "newobj",
 					"patching_rect": [
 						314.889,
-						446.11199999999997,
+						465.823,
 						67.889,
 						28.889
 					],
@@ -1598,7 +1598,7 @@
 					"maxclass": "umenu",
 					"patching_rect": [
 						8.667,
-						418.667,
+						438.378,
 						320.667,
 						28.889
 					],
@@ -1652,7 +1652,7 @@
 					"maxclass": "comment",
 					"patching_rect": [
 						570.556,
-						451.889,
+						471.6,
 						125.667,
 						28.889
 					],
@@ -1674,7 +1674,7 @@
 					"maxclass": "newobj",
 					"patching_rect": [
 						456.444,
-						310.33299999999997,
+						330.044,
 						40.444,
 						28.889
 					],
@@ -1692,7 +1692,7 @@
 					"maxclass": "newobj",
 					"patching_rect": [
 						456.444,
-						278.556,
+						298.267,
 						92.444,
 						28.889
 					],
@@ -2207,7 +2207,7 @@
 					"maxclass": "newobj",
 					"patching_rect": [
 						534.444,
-						310.33299999999997,
+						330.044,
 						85.223,
 						28.889
 					],
@@ -2248,7 +2248,7 @@
 					"maxclass": "button",
 					"patching_rect": [
 						13.0,
-						236.66699999999997,
+						256.378,
 						21.667,
 						21.667
 					],
@@ -2261,7 +2261,7 @@
 					"maxclass": "comment",
 					"patching_rect": [
 						330.777,
-						216.445,
+						236.156,
 						300.444,
 						53.444
 					],
@@ -2282,7 +2282,7 @@
 					"maxclass": "newobj",
 					"patching_rect": [
 						13.0,
-						337.779,
+						357.49,
 						52.0,
 						28.889
 					],
@@ -2299,7 +2299,7 @@
 					"maxclass": "newobj",
 					"patching_rect": [
 						13.0,
-						376.779,
+						396.49,
 						52.0,
 						28.889
 					],
@@ -2316,7 +2316,7 @@
 					"maxclass": "newobj",
 					"patching_rect": [
 						13.0,
-						269.889,
+						289.6,
 						73.667,
 						28.889
 					],
@@ -2333,7 +2333,7 @@
 					"maxclass": "newobj",
 					"patching_rect": [
 						13.0,
-						301.667,
+						321.378,
 						273.0,
 						28.889
 					],
@@ -2358,11 +2358,12 @@
 						13.0,
 						111.0,
 						670.223,
-						102.556
+						122.267
 					],
 					"fontname": "Arial",
 					"fontsize": 13.0,
-					"text": "A binomial distribution is generated from a series of n Bernoulli trials with the probability p. In the Beta Binomial model, p is itself a random variable with a beta distribution, controlled by parameters alpha and beta. Check out lp.abbie for background on the beta distribution. Use this object to generate discrete random variables with U-shaped distributions like the beta distribution."
+					"text": "A binomial distribution is generated from a series of n Bernoulli trials with the probability p. In the Beta Binomial model, p is itself a random variable with a beta distribution, controlled by parameters alpha and beta. Check out lp.abbie for background on the beta distribution. Use this object to generate discrete random variables with U-shaped distributions like the beta distribution. (Since 2026 the values are also right when alpha or beta is 1 or less.)",
+					"linecount": 6
 				}
 			},
 			{
@@ -2371,7 +2372,7 @@
 					"maxclass": "newobj",
 					"patching_rect": [
 						108.333,
-						339.22299999999996,
+						358.93399999999997,
 						125.667,
 						28.889
 					],
@@ -2392,7 +2393,7 @@
 							100.0,
 							106.0,
 							744,
-							521
+							540
 						],
 						"bglocked": 0,
 						"openinpresentation": 0,
@@ -2946,7 +2947,7 @@
 					"maxclass": "comment",
 					"patching_rect": [
 						108.333,
-						366.667,
+						386.378,
 						180.556,
 						53.444
 					],
@@ -3017,7 +3018,7 @@
 					"maxclass": "comment",
 					"patching_rect": [
 						98.223,
-						216.445,
+						236.156,
 						34.667,
 						28.889
 					],
@@ -3038,7 +3039,7 @@
 					"maxclass": "flonum",
 					"patching_rect": [
 						183.444,
-						238.11200000000002,
+						257.82300000000004,
 						50.556,
 						28.889
 					],
@@ -3055,7 +3056,7 @@
 					"maxclass": "comment",
 					"patching_rect": [
 						183.444,
-						216.445,
+						236.156,
 						47.667,
 						28.889
 					],
@@ -3076,7 +3077,7 @@
 					"maxclass": "number",
 					"patching_rect": [
 						98.223,
-						236.66699999999997,
+						256.378,
 						62.111,
 						28.889
 					],
@@ -3094,7 +3095,7 @@
 						0.0,
 						111.0,
 						702.0,
-						70.777
+						122.267
 					],
 					"mode": 0,
 					"bgcolor": [

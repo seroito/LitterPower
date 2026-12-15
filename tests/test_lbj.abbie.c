@@ -6,6 +6,32 @@
 #include "lptest.h"
 #include "Jitter/lbj.abbie.c"
 #include "jitcheck.h"
+#include "distcheck.h"
+
+	// The fill functions against the exact beta distribution (Cheng BC was wrong until 2026-12-15)
+static void Distribution(void)
+	{
+	static const double ps[][2] = { { 0.5, 2 }, { 2, 0.5 }, { 0.3, 5 }, { 1, 3 }, { 0.7, 0.7 }, { 0.3, 0.9 },
+									{ 0.3, 0.4 }, { 1.5, 2 }, { 5, 3 } };
+	static double	v[20 * kN];
+	unsigned		i, k, n;
+	OPS; (void) oc; (void) ol; (void) of;
+	for (i = 0; i < sizeof ps / sizeof *ps; i += 1) {
+		jcobAbbie* me = (jcobAbbie*) calloc(1, sizeof(jcobAbbie));
+		t_atom	a, b;
+		double	ks;
+		Taus88Seed(&me->tausData, 5);
+		atom_setfloat(&a, ps[i][0]);	atom_setfloat(&b, ps[i][1]);
+		AbbieSetAlpha(me, NULL, 1, &a);	AbbieSetBeta(me, NULL, 1, &b);
+		for (k = n = 0; k < 20; k += 1) {
+			AbbieDoubleVector(&me->tausData, me->alg[0], &me->params[0], kN, &od);
+			memcpy(v + k * kN, dBuf, sizeof dBuf);
+			}
+		ks = KS(v, 20 * kN, BetaP, ps[i]);
+		CHECK(ks < 1.95, "float64, alpha %g beta %g: distance %g", ps[i][0], ps[i][1], ks);
+		free(me);
+		}
+	}
 
 int main(void)
 	{
@@ -32,5 +58,7 @@ int main(void)
 		free(me);
 		}
 	CHECK(gBad == 0, "%ld combinations not finite", gBad);
+	alarm(60);
+	Distribution();
 	return lptest_result();
 	}

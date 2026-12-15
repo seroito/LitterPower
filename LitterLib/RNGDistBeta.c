@@ -308,20 +308,16 @@ CalcBCParams(
 			k2,
 			maxExp;
 	
-	oParams->mirror = (a > b);
+	// 2026: a must be the larger parameter here (was the smaller one, as in algorithm BB)
+	oParams->mirror = (a < b);
 	if (oParams->mirror)		// swap
 		{ alpha = a; a = b; b = alpha; }
+	if (b < 1e-300) b = 1e-300;	// keeps 1/b finite
 	
 	alpha	= a + b;
 	beta	= 1.0 / b;
 	delta	= 1.0 + a - b;
-#if 1
-	// There may be a typo here
 	k1		= delta * (kBCMagic1 + kBCMagic2 * b) / (a * beta - kBCMagic3);
-#else
-	k1		= delta * (kBCMagic1 + kBCMagic2 - 2 * b) / (a * beta - kBCMagic3);
-
-#endif
 	k2		= 0.25 + (0.5 + 0.25 / delta) * b;
 	
 	maxExp	= DBL_MAX_EXP * M_LN2 - 1.0;
@@ -344,71 +340,14 @@ GenBetaBC(
 	void*				iData)
 	
 	{
-	const double	kAlmostInfinity	= DBL_MAX, 
-					a				= iParams->a,
-					b				= iParams->b,
-					alpha			= iParams->alpha,
-					beta			= iParams->beta,
-					k1				= iParams->k1,
-					k2				= iParams->k2,
-					maxExp			= iParams->maxExp;
-					
-	double v, w, z, bw1;
+	double	u1, u2, result;
 	
 	do	{ 
-        double	u1 = ULong2Unit_zo( iFunc(iData) ),
-        		u2 = ULong2Unit_zo( iFunc(iData) );
-
-        if (u1 < 0.5) {
-		    v = u1 * u2;			// Temporarily misuse register v for the following test
-		    z = u1 * v;
-		    if (0.25 * u2 + z >= k1 + v) continue;
-		    // ...otherwise fall through to the tests at the end of the loop
-			}
-		else {
-		    z = u1 * u1 * u2;
-		    if (z <= 0.25) {
-				// We can skip the more complex loop test condition below. We still need to
-				// calculate w and bw1, however.
-#if 0
-				// FORTRAN implementations add extra code to trap potential
-				// overflow/underflow conditions. Given that our parameters have, at most,
-				// data from the float/integer domain, whereas the following is calculated
-				// with 64-bit precision, overflow is almost impossible.
-				w = a * pow(u1/(1.0-u1), beta);
-#else
-				v = beta * log(u1/(1.0-u1));
-				w = (v > maxExp) ? DBL_MAX: a * exp(v);
-#endif
-				bw1 = 1.0 / (b + w);
-				break;
-			    }
-		    if (z >= k2) continue;
-		    // ...otherwise fall through to the tests at the end of the loop
-			}
-        
-        v = beta * log(u1/(1.0-u1));
-#if 0
-        // We still don't need to worry about overflow/underflow in calculating w, but the
-        // intermediate result stored in the variable v is needed for the test condition
-        w = a * exp(v);
-#else
-        w = (v > maxExp) ? DBL_MAX : a * exp(v);
-#endif
-        bw1 = 1.0 / (b + w);
-#if 0
-		} while (pow(v * alpha * bw1, alpha) < 4.0 * z);
-#else
-		} while (alpha * (log(alpha/(b+w))+v) - 1.3862944 < log(z));
-#endif
-	        // Some implementations formulate the test as follows (or equivalent):
-	        //
-	        //		alpha * (log(alpha/(b+w) + v) + v) < log(z) + 1.3862943611
-	        //
-	        // The expression used needs one transcendental math function less, which
-	        // is generally a Good Idea.
+		u1 = ULong2Unit_zo( iFunc(iData) );
+		u2 = ULong2Unit_zo( iFunc(iData) );
+		} while ( !BCAccept(iParams, u1, u2, &result) );
 	
-    return bw1 * (iParams->mirror ? b : w);   
+	return result;
 	}
 
 double
@@ -417,14 +356,7 @@ GenBetaBCTaus88(
 	tTaus88Data*		iData)
 	
 	{
-	double	a		= iParams->a,
-			b		= iParams->b,
-			alpha	= iParams->alpha,
-			beta	= iParams->beta,
-//			delta	= iParams->delta,		// ?? Unused !!
-			k1		= iParams->k1,
-			k2		= iParams->k2,
-			v, w, z, bw1;
+	double	u1, u2, result;
 	UInt32	s1, s2, s3;
 	
 	if (iData == NIL)
@@ -433,47 +365,12 @@ GenBetaBCTaus88(
 	Taus88Load(iData, &s1, &s2, &s3);
 	
 	do	{ 
-        double	u1 = ULong2Unit_zo( Taus88Process(&s1, &s2, &s3) ),
-        		u2 = ULong2Unit_zo( Taus88Process(&s1, &s2, &s3) );
-
-        if (u1 < 0.5) {
-		    v = u1 * u2;			// Temporarily misuse register v for the following test
-		    z = u1 * v;
-		    if (0.25 * u2 + z >= k1 + v) continue;
-		    // ...otherwise fall through to the tests at the end of the loop
-			}
-		else {
-		    z = u1 * u1 * u2;
-		    if (z <= 0.25) {
-				// We can skip the more complex loop test condition below. We still need to
-				// calculate w and bw1, however.
-				// FORTRAN implementations add extra code to trap potential
-				// overflow/underflow conditions. Given that our parameters have, at most,
-				// data from the float/integer domain, whereas the following is calculated
-				// with 64-bit precision, overflow is almost impossible.
-				w = a * pow(u1/(1.0-u1), beta);
-				bw1 = 1.0 / (b + w);
-				break;
-			    }
-		    if (z >= k2) continue;
-		    // ...otherwise fall through to the tests at the end of the loop
-			}
-        
-        // We still don't need to worry about overflow/underflow in calculating w, but the
-        // intermediate result stored in the variable v is needed for the test condition
-        v = beta * log(u1/(1.0-u1));
-        w = a * exp(v);
-        bw1 = 1.0 / (b + w);
-		} while (pow(v * alpha * bw1, alpha) < 4.0 * z);
-	        // Some implementations formulate the test as follows (or equivalent):
-	        //
-	        //		alpha * (log(alpha/(b+w) + v) + v) < log(z) + 1.3862943611
-	        //
-	        // The expression used needs one transcendental math function less, which
-	        // is generally a Good Idea.
+		u1 = ULong2Unit_zo( Taus88Process(&s1, &s2, &s3) );
+		u2 = ULong2Unit_zo( Taus88Process(&s1, &s2, &s3) );
+		} while ( !BCAccept(iParams, u1, u2, &result) );
 	
 	Taus88Store(iData, s1, s2, s3);
 	
-    return bw1 * (iParams->mirror ? b : w);   
+	return result;
 	}
 

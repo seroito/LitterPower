@@ -75,16 +75,17 @@ OBJECTS = {
               ('tau 10 30 60 90', 'per-plane scales')]),
     'lbj.abbie': dict(
         title='Beta and arc sine noise',
-        intro='lbj.abbie fills a matrix with random values from the beta distribution. alpha '
-              'pulls the values towards 0, beta towards 1; with alpha = beta = 0.5 (the '
+        intro='lbj.abbie fills a matrix with random values from the beta distribution. A large '
+              'alpha moves the values towards 1, a large beta towards 0; with alpha = beta = 0.5 (the '
               'default) this is the arc sine distribution. Both take one value per plane. '
-              'The values cover the full range of the matrix type.',
+              'The values cover the full range of the matrix type. Since 2026 they are also '
+              'right when alpha or beta is 1 or less.',
         box='lbj.abbie @type char @dim 320 240 @planecount 4',
         msgs=[('alpha 0.5 0.5 0.5 0.5', 'arc sine (default)'),
               ('beta 0.5 0.5 0.5 0.5', ''),
               ('alpha 5 5 5 5', 'clustered in the middle'),
               ('beta 5 5 5 5', ''),
-              ('alpha 1 1 1 1', 'towards 1'),
+              ('alpha 1 1 1 1', 'towards 0'),
               ('beta 4 4 4 4', '')]),
     'lbj.pfishie': dict(
         title='Poisson noise',

@@ -1673,7 +1673,7 @@
 									"maxclass": "comment",
 									"patching_rect": [
 										5.777,
-										108.333,
+										161.44400000000002,
 										301.889,
 										28.889
 									],
@@ -1717,17 +1717,18 @@
 										5.777,
 										31.777,
 										654.333,
-										28.889
+										82.0
 									],
 									"fontname": "Arial",
 									"fontsize": 13.0,
-									"text": "The original version of lp.abbie would get sluggish with large parameter values, to the point that it was unusable for extreme parameter values. Thanks to new, more intelligent algorithms, this is no longer a limitation. You want a beta(10000, 10000) distribution? No problem!",
+									"text": "The original version of lp.abbie would get sluggish with large parameter values, to the point that it was unusable for extreme parameter values. Thanks to new, more intelligent algorithms, this is no longer a limitation. You want a beta(10000, 10000) distribution? No problem! Since 2026 the distribution is also right when a or b is 1 or less; before, most of these settings gave clearly wrong values.",
 									"textcolor": [
 										0.870588235294118,
 										0.870588235294118,
 										0.870588235294118,
 										1.0
-									]
+									],
+									"linecount": 5
 								}
 							},
 							{
@@ -1736,7 +1737,7 @@
 									"maxclass": "comment",
 									"patching_rect": [
 										5.777,
-										137.223,
+										190.334,
 										654.333,
 										28.889
 									],
@@ -1763,7 +1764,7 @@
 									"maxclass": "comment",
 									"patching_rect": [
 										251.333,
-										183.444,
+										236.555,
 										210.889,
 										28.889
 									],
@@ -1778,7 +1779,7 @@
 									"maxclass": "newobj",
 									"patching_rect": [
 										374.111,
-										182.0,
+										235.111,
 										43.333,
 										28.889
 									],
@@ -1921,7 +1922,7 @@
 									"maxclass": "panel",
 									"patching_rect": [
 										236.889,
-										179.111,
+										232.22199999999998,
 										247.0,
 										30.333
 									],
@@ -1948,7 +1949,7 @@
 									"maxclass": "ubutton",
 									"patching_rect": [
 										236.889,
-										179.111,
+										232.22199999999998,
 										247.0,
 										30.333
 									],

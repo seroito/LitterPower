@@ -5,7 +5,7 @@
 <c74object name='lp.bibi' category='Litter Power, Discrete Distributions'>
 
 	<digest>Generate beta-binomial random numbers</digest>
-	<description>lp.bibi counts successes in n trials whose probability is itself drawn from a beta distribution with parameters alpha and beta.</description>
+	<description>lp.bibi counts successes in n trials whose probability is itself drawn from a beta distribution with parameters alpha and beta. Since 2026 the values are also right when alpha or beta is 1 or less.</description>
 
 	<metadatalist>
 		<metadata name='author'>Peter Castine</metadata>

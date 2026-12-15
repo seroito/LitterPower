@@ -5,14 +5,14 @@
 			100.0,
 			80.0,
 			888,
-			654
+			670
 		],
 		"bglocked": 0,
 		"defrect": [
 			100.0,
 			80.0,
 			888,
-			654
+			670
 		],
 		"openrect": [
 			0.0,
@@ -66,7 +66,7 @@
 					],
 					"patching_rect": [
 						146.767,
-						551.957,
+						568.673,
 						66.971,
 						24.224
 					],
@@ -1868,7 +1868,7 @@
 					],
 					"patching_rect": [
 						11.4,
-						524.884,
+						541.6,
 						299.233,
 						24.224
 					],
@@ -1939,7 +1939,7 @@
 					],
 					"patching_rect": [
 						619.839,
-						289.772,
+						306.488,
 						206.613,
 						29.923
 					],
@@ -1953,14 +1953,14 @@
 							100.0,
 							106.0,
 							888,
-							628
+							644
 						],
 						"bglocked": 0,
 						"defrect": [
 							100.0,
 							106.0,
 							888,
-							628
+							644
 						],
 						"openrect": [
 							0.0,
@@ -2321,7 +2321,7 @@
 					],
 					"patching_rect": [
 						283.558,
-						479.287,
+						496.003,
 						49.872,
 						21.374
 					],
@@ -2348,7 +2348,7 @@
 					],
 					"patching_rect": [
 						283.558,
-						446.514,
+						463.23,
 						49.872,
 						24.224
 					],
@@ -2374,7 +2374,7 @@
 					"numoutlets": 0,
 					"patching_rect": [
 						340.555,
-						446.514,
+						463.23,
 						483.047,
 						54.147
 					],
@@ -2398,7 +2398,7 @@
 					"numoutlets": 0,
 					"patching_rect": [
 						11.4,
-						325.39599999999996,
+						342.11199999999997,
 						205.188,
 						39.898
 					],
@@ -2422,7 +2422,7 @@
 					"numoutlets": 0,
 					"patching_rect": [
 						11.4,
-						231.35100000000003,
+						248.067,
 						246.511,
 						84.071
 					],
@@ -2454,7 +2454,7 @@
 					],
 					"patching_rect": [
 						471.648,
-						231.35100000000003,
+						248.067,
 						49.872,
 						24.224
 					],
@@ -2479,7 +2479,7 @@
 					"numoutlets": 0,
 					"patching_rect": [
 						712.459,
-						563.357,
+						580.073,
 						123.968,
 						24.224
 					],
@@ -2512,7 +2512,7 @@
 					],
 					"patching_rect": [
 						665.436,
-						239.9,
+						256.616,
 						39.898,
 						24.224
 					],
@@ -2535,7 +2535,7 @@
 					],
 					"patching_rect": [
 						665.436,
-						208.55300000000003,
+						225.269,
 						91.194,
 						24.224
 					],
@@ -3126,7 +3126,7 @@
 					],
 					"patching_rect": [
 						729.558,
-						239.9,
+						256.616,
 						84.071,
 						24.224
 					],
@@ -3187,7 +3187,7 @@
 					"numoutlets": 0,
 					"patching_rect": [
 						498.722,
-						386.667,
+						403.383,
 						283.558,
 						39.898
 					],
@@ -3213,7 +3213,7 @@
 					],
 					"patching_rect": [
 						500.146,
-						359.594,
+						376.31,
 						123.968,
 						24.224
 					],
@@ -3227,14 +3227,14 @@
 							100.0,
 							106.0,
 							888,
-							628
+							644
 						],
 						"bglocked": 0,
 						"defrect": [
 							100.0,
 							106.0,
 							888,
-							628
+							644
 						],
 						"openrect": [
 							0.0,
@@ -4605,7 +4605,7 @@
 					],
 					"patching_rect": [
 						283.558,
-						395.217,
+						411.933,
 						51.298,
 						24.224
 					],
@@ -4641,7 +4641,7 @@
 					],
 					"patching_rect": [
 						283.558,
-						359.594,
+						376.31,
 						51.298,
 						24.224
 					],
@@ -4662,7 +4662,7 @@
 					],
 					"patching_rect": [
 						283.558,
-						325.39599999999996,
+						342.11199999999997,
 						139.642,
 						24.224
 					],
@@ -4679,7 +4679,7 @@
 					"numoutlets": 0,
 					"patching_rect": [
 						471.648,
-						207.12699999999998,
+						223.84299999999996,
 						69.821,
 						24.224
 					],
@@ -4706,7 +4706,7 @@
 					],
 					"patching_rect": [
 						239.386,
-						204.278,
+						220.99399999999997,
 						122.543,
 						24.224
 					],
@@ -4727,7 +4727,7 @@
 					],
 					"patching_rect": [
 						283.558,
-						294.048,
+						310.764,
 						215.163,
 						24.224
 					],
@@ -4749,7 +4749,7 @@
 					],
 					"patching_rect": [
 						283.558,
-						259.849,
+						276.565,
 						69.821,
 						24.224
 					],
@@ -4768,7 +4768,7 @@
 					],
 					"patching_rect": [
 						283.558,
-						231.35100000000003,
+						248.067,
 						21.374,
 						21.374
 					],
@@ -4792,7 +4792,7 @@
 					],
 					"patching_rect": [
 						377.603,
-						231.35100000000003,
+						248.067,
 						49.872,
 						24.224
 					],
@@ -4817,7 +4817,7 @@
 					"numoutlets": 0,
 					"patching_rect": [
 						377.603,
-						207.12699999999998,
+						223.84299999999996,
 						88.345,
 						24.224
 					],
@@ -4842,14 +4842,14 @@
 						1.0
 					],
 					"maxclass": "comment",
-					"text": "The gamma distribution has two parameters, referred to here as alpha and beta. The second parameter is a scaling factor. Sometimes it is called location, but then it specifies 1/beta. Alpha is defined to be a positive value, but you can set it to zero and get a degenerate distribution (always 0). A negative alpha is refused and the current one kept (since 2026; before, 0 and negative values froze Max). Beta is defined for positive values, but the entire real range is supported by this object.",
-					"linecount": 5,
+					"text": "The gamma distribution has two parameters, referred to here as alpha and beta. The second parameter is a scaling factor. Sometimes it is called location, but then it specifies 1/beta. Alpha is defined to be a positive value, but you can set it to zero and get a degenerate distribution (always 0). A negative alpha is refused and the current one kept (since 2026; before, 0 and negative values froze Max). Values of alpha above 1 that are not integers were slightly off before 2026. Beta is defined for positive values, but the entire real range is supported by this object.",
+					"linecount": 6,
 					"numoutlets": 0,
 					"patching_rect": [
 						11.4,
 						111.0,
 						813.628,
-						87.578
+						104.294
 					],
 					"id": "obj-29",
 					"fontname": "Arial",
@@ -4936,7 +4936,7 @@
 						0.0,
 						111.0,
 						846.402,
-						86.153
+						102.869
 					],
 					"bgcolor": [
 						0.196078,

@@ -117,7 +117,7 @@
 						754.0,
 						59.583
 					],
-					"text": "lbj.abbie fills a matrix with random values from the beta distribution. alpha pulls the values towards 0, beta towards 1; with alpha = beta = 0.5 (the default) this is the arc sine distribution. Both take one value per plane. The values cover the full range of the matrix type.",
+					"text": "lbj.abbie fills a matrix with random values from the beta distribution. A large alpha moves the values towards 1, a large beta towards 0; with alpha = beta = 0.5 (the default) this is the arc sine distribution. Both take one value per plane. The values cover the full range of the matrix type. Since 2026 they are also right when alpha or beta is 1 or less.",
 					"fontname": "Arial",
 					"fontsize": 13.0,
 					"numinlets": 1,
@@ -414,7 +414,7 @@
 						195.0,
 						22.75
 					],
-					"text": "towards 1",
+					"text": "towards 0",
 					"fontname": "Arial",
 					"fontsize": 13.0,
 					"numinlets": 1,

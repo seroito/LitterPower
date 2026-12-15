@@ -209,8 +209,11 @@ OBJ = {
     # ---------------------------------------------------------------- Continuous
     'lp.abbie': dist('Generate beta and arc sine random numbers',
                      'lp.abbie generates random numbers between 0 and 1 from a beta '
-                     'distribution. a pulls values towards 0, b towards 1; a = b = 0.5 (the '
-                     'default) gives the arc sine distribution.',
+                     'distribution. A large a moves the values towards 1, a large b towards 0; '
+                     'below 1, a crowds them near 0 and b near 1. a = b = 0.5 (the '
+                     'default) gives the arc sine distribution. Since 2026 the values are also '
+                     'right when a or b is 1 or less (before, most of these settings were '
+                     'clearly off).',
                      [('a', 'float', 'Parameter a (default 0.5)'),
                       ('b', 'float', 'Parameter b (default 0.5)')], ['lbj.abbie', 'lp.swamy']),
     'lp.chichi': dist('Generate chi-square random numbers',
@@ -244,7 +247,8 @@ OBJ = {
                       'lp.gammer generates random numbers from a gamma distribution; with an '
                       'integer order this is the Erlang distribution. Order 0 gives a '
                       'degenerate distribution (always 0); a negative order is refused and the '
-                      'current one kept (since 2026; before, 0 and negative orders froze Max).',
+                      'current one kept (since 2026; before, 0 and negative orders froze Max). '
+                      'Orders above 1 that are not integers were slightly off before 2026.',
                       [('order', 'float', 'Order nu (default 1)'),
                        ('loc', 'float', 'Scale beta, also called location (default 1)')], ['lp.expo'],
                       {'loc': 'Set beta, the scale factor (also called location)'}),
@@ -332,7 +336,8 @@ OBJ = {
                       ['lp.bibi', 'lp.dicey'], cat=DISCRETE),
     'lp.bibi': dist('Generate beta-binomial random numbers',
                     'lp.bibi counts successes in n trials whose probability is itself drawn '
-                    'from a beta distribution with parameters alpha and beta.',
+                    'from a beta distribution with parameters alpha and beta. Since 2026 the '
+                    'values are also right when alpha or beta is 1 or less.',
                     [('n', 'int', 'Number of trials (default 1)'),
                      ('alpha', 'float', 'Alpha (default 0.5)'), ('beta', 'float', 'Beta (default 0.5)')],
                     ['lp.bernie', 'lp.abbie'], cat=DISCRETE),
@@ -714,7 +719,8 @@ OBJ = {
                      see=['lp.expo', 'lbj.norm']),
     'lbj.abbie': dict(cat=JITTER, digest='Fill a matrix with beta noise',
                       desc='lbj.abbie fills a matrix with values from a beta distribution '
-                           '(arc sine with alpha = beta = 0.5).', see=['lp.abbie']),
+                           '(arc sine with alpha = beta = 0.5). Since 2026 the values are also '
+                           'right when alpha or beta is 1 or less.', see=['lp.abbie']),
     'lbj.pfishie': dict(cat=JITTER, digest='Fill a matrix with Poisson noise',
                         desc='lbj.pfishie fills a char matrix with Poisson distributed values with '
                              'mean lambda (per plane).', see=['lp.pfishie']),

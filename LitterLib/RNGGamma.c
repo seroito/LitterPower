@@ -441,7 +441,9 @@ GenGammaGD(
 				if (log(1.0 - u) <= CalcMagicQ(q0, t, sigma, sigma2)) goto exit;	// We've got a winner
 				}
 			
-			do  {
+			// 2026: was do { } while (cond); "continue" jumps to cond there, so a rejected t was
+			// tested with stale or unset variables (tests/test_gammer.c)
+			while (true) {
 				// Generate an Laplace(si, b)-deviate and stuff it into t
 				e = Unit2Exponential( ULong2Unit_zO(iFunc(iData)) );
 				u = ULong2Unit_zo(iFunc(iData));
@@ -462,9 +464,10 @@ GenGammaGD(
 				
 				w = CalcMagicW(q);
 				
-				// Reject this t?
+				// Accept this t?
 				// NB: We made sure that u was positive above!
-				} while (iParams->c * u > w * exp(e - 0.5 * t * t));
+				if (iParams->c * u <= w * exp(e - 0.5 * t * t)) break;
+				}
 			
 			// We've got a winner. Finally
 			x = sigma + 0.5 * t;
@@ -514,7 +517,9 @@ GenGammaGDTaus88(
 				if (log(1.0 - u) <= CalcMagicQ(q0, t, sigma, sigma2)) goto exit;	// We've got a winner
 				}
 			
-			do  {
+			// 2026: was do { } while (cond); "continue" jumps to cond there, so a rejected t was
+			// tested with stale or unset variables (tests/test_gammer.c)
+			while (true) {
 				// Generate an Laplace(si, b)-deviate and stuff it into t
 				e = Unit2Exponential( ULong2Unit_zO( Taus88Process(&s1, &s2, &s3) ) );
 				u = ULong2Unit_zo( Taus88Process(&s1, &s2, &s3) );
@@ -535,9 +540,10 @@ GenGammaGDTaus88(
 				
 				w = CalcMagicW(q);
 				
-				// Reject this t?
+				// Accept this t?
 				// NB: We made sure that u was positive above!
-				} while (iParams->c * u > w * exp(e - 0.5 * t * t));
+				if (iParams->c * u <= w * exp(e - 0.5 * t * t)) break;
+				}
 			
 			// We've got a winner. Finally
 			x = sigma + 0.5 * t;
