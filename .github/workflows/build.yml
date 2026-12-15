@@ -28,6 +28,10 @@ jobs:
         run: python3 tools/check.py
       - name: Test programs
         run: python3 tests/run_tests.py
+      - name: Restart prompt
+        run: |
+          python3 tools/check_restart_prompt.py --self-test
+          python3 tools/check_restart_prompt.py
 
   macos:
     name: macOS (universal)
