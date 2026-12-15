@@ -32,6 +32,8 @@ jobs:
         run: |
           python3 tools/check_restart_prompt.py --self-test
           python3 tools/check_restart_prompt.py
+      - name: Package download script
+        run: python3 tools/get_package.py --self-test
 
   macos:
     name: macOS (universal)
