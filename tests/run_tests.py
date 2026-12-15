@@ -18,7 +18,7 @@ program returned 0.
 Idea from JamomaMax3 (2026-11-26): keep the test programs in the repository and run them on
 CI, instead of throw-away programs in a scratch folder.
 """
-import os, re, subprocess, sys, tempfile
+import os, re, signal, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -96,6 +96,8 @@ def main():
             failed += not ok
             print('%-5s %s' % ('ok' if ok else 'FAIL', name))
             out = (r.stdout + r.stderr).strip()
+            if r.returncode < 0:
+                out += '\nstopped by signal %d (%s)' % (-r.returncode, signal.strsignal(-r.returncode))
             if out and (not ok or want):
                 print('      ' + out.replace('\n', '\n      '))
     print('%d of %d test programs failed' % (failed, len(tests)))

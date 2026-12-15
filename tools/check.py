@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Syntax-check every external listed in CMakeLists.txt with the local C compiler.
+"""Check (compile, nothing kept) every external listed in CMakeLists.txt with the local C compiler.
 
 Max externals can only be *built* on macOS and Windows, but the Max SDK headers also
 parse on Linux, which makes this a quick first check before pushing to CI.
@@ -29,6 +29,11 @@ BASE = [CC, '-fsyntax-only', '-std=gnu11', '-DLINUX_VERSION', '-D__MAX_MSP_OBJEC
 FMT = ['-include', os.path.join(ROOT, 'tools', 'fmtcheck.h'), '-Werror=format',
        '-Wformat-security', '-Werror=format-security', '-Wno-format-zero-length']
 
+# Faults that stood unseen in the Windows warnings until 2026-12-15 (lbj.titi): a statement
+# without effect (CLIP() instead of CLIP_ASSIGN()) and a variable used before it is set.
+# The second one needs real compiling with optimization, not -fsyntax-only.
+STRICT = ['-Wunused-value', '-Werror=unused-value', '-O1', '-Werror=uninitialized', '-Werror=maybe-uninitialized']
+
 def targets():
     cm = open(os.path.join(ROOT, 'CMakeLists.txt')).read()
     out = []
@@ -41,7 +46,9 @@ def targets():
     return out, lib
 
 def compile_one(src, defs):
-    cmd = BASE + FMT + ['-D' + d for d in defs] + [os.path.join(ROOT, src)]
+    base = [f for f in BASE if f != '-fsyntax-only']
+    cmd = base + FMT + STRICT + ['-D' + d for d in defs] + [
+        '-c', os.path.join(ROOT, src), '-o', os.devnull]
     r = subprocess.run(cmd, capture_output=True, text=True)
     return r.returncode, r.stderr
 

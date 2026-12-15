@@ -94,7 +94,8 @@ if (WIN32)
 		_CRT_SECURE_NO_WARNINGS _CRT_NONSTDC_NO_WARNINGS)
 endif ()
 if (MSVC)
-	target_compile_options(litter_settings INTERFACE /MP /utf-8)
+	target_compile_options(litter_settings INTERFACE /MP /utf-8
+		/we4700)		# uninitialized variable used: an error (lbj.titi, 2026-12-15)
 else ()
 	target_compile_options(litter_settings INTERFACE
 		-fvisibility=hidden -Wno-four-char-constants -Wno-unknown-pragmas -Wno-multichar)
