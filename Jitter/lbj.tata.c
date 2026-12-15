@@ -234,12 +234,15 @@ static inline void
 		
 		Taus88Load(ioTaus, &s1, &s2, &s3);
 		
-		if (min != kLongMin && max != kLongMax) {
-			double	scale = ((double) (max - min)) + 1.0,
+		// 2026: || (was &&, which ignored a single limit); the difference is taken in double,
+		// a 32-bit long (Windows) overflows; floor() because the conversion to integer rounds
+		// negative values towards 0, which left out the minimum.
+		if (min != kLongMin || max != kLongMax) {
+			double	scale = ((double) max - (double) min) + 1.0,
 					fMin	= (double) min;
 			
 			while (iCount-- > 0) {
-				*data =  fMin + scale * ULong2Unit_Zo( Taus88Process(&s1, &s2, &s3) );
+				*data =  (t_int32) floor(fMin + scale * ULong2Unit_Zo( Taus88Process(&s1, &s2, &s3) ));
 				data += stride;
 				}
 			}
@@ -279,7 +282,7 @@ Taus88FloatVector(
 		}
 	
 	if (iVecData->max.a_type == A_SYM)
-		max = kLongMax;
+		max = 1.0;				// 2026: was kLongMax, so that min alone had no effect
 	else {
 		max = AtomGetFloat(&iVecData->max);
 		CLIP_ASSIGN(max, 0.0, 1.0);
@@ -347,7 +350,7 @@ Taus88DoubleVector(
 	// (The following block was missing here, leaving max uninitialized; it is the same
 	// as in Taus88FloatVector(&me->tausData, ).)
 	if (iVecData->max.a_type == A_SYM)
-		max = kLongMax;
+		max = 1.0;
 	else {
 		max = AtomGetFloat(&iVecData->max);
 		CLIP_ASSIGN(max, 0.0, 1.0);
@@ -603,13 +606,30 @@ void TataAssist(msobTata* me, void* box, long iDir, long iArgNum, char* oCStr)
  *
  ******************************************************************************************/
 
+	// 2026: without limits use the full range of the matrix type (the fill functions take a
+	// symbol for "no limit"). The counts were 0 in a new object and after "min" or "max" without
+	// a value: RecurseDimensions() then divided by 0 (crash with two or more planes).
+static void DefaultLimits(jcobTata* me)
+	{
+	if (me->minCount < 1) {
+		atom_setsym(&me->min[0], gensym("default"));
+		me->minCount = 1;
+		}
+	if (me->maxCount < 1) {
+		atom_setsym(&me->max[0], gensym("default"));
+		me->maxCount = 1;
+		}
+	}
+
 static jcobTata* TataJitNew()
 	{
 	jcobTata* me = (jcobTata*) jit_object_alloc(gTataJitClass);
 	if (me == NIL) return NIL;
 	Taus88Seed(&me->tausData, 0);		// Seed from clock, address etc.
 	
-        
+	me->minCount = me->maxCount = 0;
+	DefaultLimits(me);
+	
 	return me;
 	}
 
@@ -656,6 +676,7 @@ RecurseDimensions(
 		iDimVec[1] = 1;
 		// fall into next case...
 	case 2:
+		DefaultLimits(me);
 		// Planes always have same parameters, so flatten matrix for speed
 		n				= iDimVec[0];
 		minCount		= me->minCount,

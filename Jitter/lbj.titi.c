@@ -127,14 +127,14 @@ Taus88CharVector(
 		min = 0;
 	else {
 		min = AtomGetLong(&iVecData->min);
-		CLIP(min, 0, 255);
+		CLIP_ASSIGN(min, 0, 255);
 		}
 	
 	if (iVecData->max.a_type == A_SYM)
 		max = 255;
 	else {
 		max = AtomGetLong(&iVecData->max);
-		CLIP(max, 0, 255);
+		CLIP_ASSIGN(max, 0, 255);
 		}
 	
 	if (min != max) {
@@ -209,14 +209,14 @@ static inline void
 		min = kLongMin;
 	else {
 		min = AtomGetLong(&iVecData->min);
-		CLIP(min, kLongMin, kLongMax);
+		CLIP_ASSIGN(min, kLongMin, kLongMax);
 		}
 	
 	if (iVecData->max.a_type == A_SYM)
 		max = kLongMax;
 	else {
 		max = AtomGetLong(&iVecData->max);
-		CLIP(max, kLongMin, kLongMax);
+		CLIP_ASSIGN(max, kLongMin, kLongMax);
 		}
 	
 	if (min != max) {
@@ -231,12 +231,15 @@ static inline void
 		
 		Taus88Load(ioTaus, &s1, &s2, &s3);
 		
-		if (min != kLongMin && max != kLongMax) {
-			double	scale = ((double) (max - min)) + 1.0,
+		// 2026: || (was &&, which ignored a single limit); the difference is taken in double,
+		// a 32-bit long (Windows) overflows; floor() because the conversion to integer rounds
+		// negative values towards 0, which left out the minimum.
+		if (min != kLongMin || max != kLongMax) {
+			double	scale = ((double) max - (double) min) + 1.0,
 					fMin	= (double) min;
 			
 			while (iCount-- > 0) {
-				*data =  fMin + scale * ULong2Unit_Zo( Taus88Process(&s1, &s2, &s3) );
+				*data =  (t_int32) floor(fMin + scale * ULong2Unit_Zo( Taus88Process(&s1, &s2, &s3) ));
 				data += stride;
 				}
 			}
@@ -272,14 +275,14 @@ Taus88FloatVector(
 		min = 0.0;
 	else {
 		min = AtomGetFloat(&iVecData->min);
-		CLIP(min, 0.0, 1.0);
+		CLIP_ASSIGN(min, 0.0, 1.0);
 		}
 	
 	if (iVecData->max.a_type == A_SYM)
-		max = kLongMax;
+		max = 1.0;				// 2026: was kLongMax, so that min alone had no effect
 	else {
 		max = AtomGetFloat(&iVecData->max);
-		CLIP(max, 0.0, 1.0);
+		CLIP_ASSIGN(max, 0.0, 1.0);
 		}
 	
 	if (min != max) {
@@ -338,7 +341,15 @@ Taus88DoubleVector(
 		min = 0.0;
 	else {
 		min = AtomGetFloat(&iVecData->min);
-		CLIP(min, 0.0, 1.0);
+		CLIP_ASSIGN(min, 0.0, 1.0);
+		}
+	
+	// (2026: this block was missing, leaving max uninitialized.)
+	if (iVecData->max.a_type == A_SYM)
+		max = 1.0;
+	else {
+		max = AtomGetFloat(&iVecData->max);
+		CLIP_ASSIGN(max, 0.0, 1.0);
 		}
 	
 	if (min != max) {
@@ -576,12 +587,29 @@ void TitiAssist(msobTiti* me, void* unused, long iDir, long iArgNum, char* oCStr
  *
  ******************************************************************************************/
 
+	// 2026: without limits use the full range of the matrix type (the fill functions take a
+	// symbol for "no limit"). The counts were 0 in a new object and after "min" or "max" without
+	// a value: RecurseDimensions() then divided by 0 (crash with two or more planes).
+static void DefaultLimits(jcobTiti* me)
+	{
+	if (me->minCount < 1) {
+		atom_setsym(&me->min[0], gensym("default"));
+		me->minCount = 1;
+		}
+	if (me->maxCount < 1) {
+		atom_setsym(&me->max[0], gensym("default"));
+		me->maxCount = 1;
+		}
+	}
+
 static jcobTiti* TitiJitNew()
 	{
 	jcobTiti* me = (jcobTiti*) jit_object_alloc(gTitiJitClass);
 	if (me == NIL) return NIL;
 	Taus88Seed(&me->tausData, 0);		// Seed from clock, address etc.
 	
+	me->minCount = me->maxCount = 0;
+	DefaultLimits(me);
 	
 	return me;
 	}
@@ -623,6 +651,7 @@ RecurseDimensions(
 		iDimVec[1] = 1;
 		// fall into next case...
 	case 2:
+		DefaultLimits(me);
 		// Planes always have same parameters, so flatten matrix for speed
 		n				= iDimVec[0];
 		minCount		= me->minCount,

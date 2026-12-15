@@ -27,7 +27,8 @@ OBJECTS = {
         title='Bounded white noise (Tausworthe 88)',
         intro='lbj.tata fills a matrix with evenly distributed random values between min and '
               'max, using the Tausworthe 88 generator. min and max take one value per plane; '
-              'without them the full range of the matrix type is used (0-255 for char).',
+              'without them the full range of the matrix type is used (0-255 for char, 0-1 for '
+              'float32 and float64).',
         box='lbj.tata @type char @dim 320 240 @planecount 4',
         msgs=[('min 0 0 0 0', 'full range (default)'),
               ('max 255 255 255 255', ''),
@@ -36,9 +37,10 @@ OBJECTS = {
               ('min 120', 'narrow range'),
               ('max 136', '')]),
     'lbj.titi': dict(
-        title='Bounded white noise (TT800)',
-        intro="lbj.titi works like lbj.tata, but uses Matsumoto's TT800 generator: evenly "
-              'distributed random values between min and max, one value per plane.',
+        title='Bounded white noise (Tausworthe 88)',
+        intro='lbj.titi works like lbj.tata and uses the same generator (Tausworthe 88; unlike '
+              'lp.titi, which uses TT800): evenly distributed random values between min and '
+              'max, one value per plane.',
         box='lbj.titi @type char @dim 320 240 @planecount 4',
         msgs=[('min 0 0 0 0', 'full range'),
               ('max 255 255 255 255', ''),

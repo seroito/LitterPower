@@ -117,7 +117,7 @@
 						754.0,
 						59.583
 					],
-					"text": "lbj.tata fills a matrix with evenly distributed random values between min and max, using the Tausworthe 88 generator. min and max take one value per plane; without them the full range of the matrix type is used (0-255 for char).",
+					"text": "lbj.tata fills a matrix with evenly distributed random values between min and max, using the Tausworthe 88 generator. min and max take one value per plane; without them the full range of the matrix type is used (0-255 for char, 0-1 for float32 and float64).",
 					"fontname": "Arial",
 					"fontsize": 13.0,
 					"numinlets": 1,

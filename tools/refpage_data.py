@@ -693,11 +693,16 @@ OBJ = {
                      see=['lbj.tata', 'lp.shhh']),
     'lbj.tata': dict(cat=JITTER, digest='Fill a matrix with bounded white noise',
                      desc='lbj.tata fills a matrix with evenly distributed random values between '
-                          'min and max (one value per plane), using Tausworthe 88.',
+                          'min and max (one value per plane), using Tausworthe 88. A limit that '
+                          'is not set is that of the matrix type (char 0-255, float32 and float64 '
+                          '0-1, long the whole 32-bit range); limits beyond it are clipped.',
                      see=['lbj.titi', 'lp.tata']),
     'lbj.titi': dict(cat=JITTER, digest='Fill a matrix with bounded white noise',
                      desc="lbj.titi fills a matrix with evenly distributed random values between "
-                          "min and max (one value per plane), using Matsumoto's TT800.",
+                          "min and max (one value per plane), using Tausworthe 88 as lbj.tata does "
+                          "(not TT800, unlike lp.titi). A limit that is not set is that of the "
+                          "matrix type (char 0-255, float32 and float64 0-1, long the whole 32-bit "
+                          "range); limits beyond it are clipped.",
                      see=['lbj.tata', 'lp.titi']),
     'lbj.norm': dict(cat=JITTER, digest='Fill a matrix with Gaussian noise',
                      desc='lbj.norm fills a matrix with normally distributed values with mean mu '

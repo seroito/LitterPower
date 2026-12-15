@@ -70,7 +70,7 @@
 						765.667,
 						21.0
 					],
-					"text": "Bounded white noise (TT800)",
+					"text": "Bounded white noise (Tausworthe 88)",
 					"fontname": "Lato",
 					"fontsize": 13.0,
 					"numinlets": 1,
@@ -117,7 +117,7 @@
 						754.0,
 						59.583
 					],
-					"text": "lbj.titi works like lbj.tata, but uses Matsumoto's TT800 generator: evenly distributed random values between min and max, one value per plane.",
+					"text": "lbj.titi works like lbj.tata and uses the same generator (Tausworthe 88; unlike lp.titi, which uses TT800): evenly distributed random values between min and max, one value per plane.",
 					"fontname": "Arial",
 					"fontsize": 13.0,
 					"numinlets": 1,
