@@ -18,7 +18,9 @@ Checks:
  4. every external has a help file and a reference page (and, with --package, a binary);
  5. menus: every lp.*/lbj.* entry has a help file, every "X-ample:" entry an extra; every
     visible menu with entries is connected to something (the overview's Jitter menu was
-    not, 2026-11-25);
+    not, 2026-11-25); no entry is one whole symbol ("lp.swamy — Kumaraswamy distribution")
+    and none is wrapped in quote marks: lp.mrsnorris and route then get the line instead of
+    the object name (lp.abbie, lp.bibi, lp.ernie, 2026-12-15);
  6. fonts: only fonts that Max finds on Windows and macOS (Max 9 on Windows logged
     "typeface name ... not found" for Book Antiqua, Helvetica, Lucida Grande, Lucida Sans).
 Prints one line per problem and exits with 1 if there is any.
@@ -124,6 +126,12 @@ def check(pkg, externals, binaries):
                 items = menu_items(b)
                 for it in items:
                     first, label = it[0], ' '.join(it)
+                    if re.search(r'\S (?:—|–|-+) \S|^-> ', first):
+                        problems.append('%s: menu entry "%s" is one symbol; split it into words'
+                                        % (rel, label))
+                    if re.match(r'".*"$', label):
+                        problems.append('%s: menu entry %s is wrapped in quote marks'
+                                        % (rel, label))
                     if re.match(r'(lp|lbj)\.\S+$', first) and not exists(first + '.maxhelp'):
                         problems.append('%s: menu entry "%s": no help file %s.maxhelp'
                                         % (rel, label, first))
