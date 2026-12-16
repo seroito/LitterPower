@@ -1008,7 +1008,8 @@ workflow builds pushes to both branches. One commit per change:
     - `tools/check_injection.py` (`--claude` also Claude's own files, `--self-test`; on CI): invisible
       characters, sentences addressed to an assistant, hidden comments, commands that fetch and run code,
       patchers that start programs, files that run by themselves, actions not pinned. Places checked by hand
-      are in ALLOWED. It cannot find harmlessly worded instructions.
+      are in `tools/known/injection.known`. It cannot find harmlessly worded instructions. Since 2026-12-16 the same file as in all the
+      user's Max projects (change all copies), like `tools/check_workflow.py WORKFLOW...` (on CI: workflow mistakes that fail silently).
     - GitHub: ruleset "No force-push, no deletion" on all branches, no exceptions. A history rewrite needs the
       user to switch it off first.
     - build.yml: actions pinned to full commits (version in the comment), rights read-only. To update an

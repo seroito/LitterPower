@@ -49,6 +49,10 @@ jobs:
         run: |
           python3 tools/check_injection.py --self-test
           python3 tools/check_injection.py
+      - name: Workflow mistakes that fail silently
+        run: |
+          python3 tools/check_workflow.py --self-test
+          python3 tools/check_workflow.py .github/workflows/*.yml
       - name: Dead links, patcher text tool
         run: |
           python3 tools/check_links.py --self-test
