@@ -672,9 +672,9 @@ DoTattle(
 			me->x, me->y, me->x0, me->y0);
 	post("  Iteration formula:");
 	post("    x' = %s(%lf y) + %lf %s(%lf x)",
-			kFuncNames[me->fnA], me->a, me->b, kFuncNames[me->fnB], me->a);
-	post("    y' = %s(%lf y) + %lf %s(%lf x)",
-			kFuncNames[me->fnC], me->c, me->d, kFuncNames[me->fnD], me->c);
+			kFuncNames[me->fnA], me->a, me->c, kFuncNames[me->fnB], me->a);
+	post("    y' = %s(%lf x) + %lf %s(%lf y)",
+			kFuncNames[me->fnC], me->b, me->d, kFuncNames[me->fnD], me->b);
 	if (me->base.freq > 0.0)
 		post("  Base frequency: %lf Hz, %s interpolation",
 				me->base.freq, me->base.interp ? "linear" : "no");

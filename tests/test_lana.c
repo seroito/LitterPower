@@ -54,5 +54,15 @@ int main(void)
 		lpSendList(me, "set", v, 1);
 		CHECK(me->x0 == 2.0 && me->y0 == -1.0, "set with one number changed the point");
 		}
+	// tattle prints the formula that is computed (2026-12-16: parameters, functions or x and y were swapped)
+		{
+		tLana*	me = (tLana*) NewLana(gensym("lp.lana"), 0, NULL);
+		me->fnA = fnSin; me->fnB = fnCos; me->fnC = fnTan; me->fnD = fnExp;
+		me->a = 2.0; me->b = 3.0; me->c = 4.0; me->d = 5.0;
+		gLPPosted[0] = 0;
+		DoTattle(me);
+		CHECK(strstr(gLPPosted, "x' = sin(2.000000 y) + 4.000000 tan(2.000000 x)\n") != NULL, "tattle, first line");
+		CHECK(strstr(gLPPosted, "y' = cos(3.000000 x) + 5.000000 exp(3.000000 y)\n") != NULL, "tattle, second line");
+		}
 	return lptest_result();
 	}

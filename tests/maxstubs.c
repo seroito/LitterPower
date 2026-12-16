@@ -201,11 +201,20 @@ t_atom_float atom_getfloat(C74_CONST t_atom* a)
 t_symbol* atom_getsym(C74_CONST t_atom* a)
 	{ return a->a_type == A_SYM ? a->a_w.w_sym : gensym(""); }
 
-	// Text output
+	// Text output; what is posted is also kept in gLPPosted (a test clears it with gLPPosted[0] = 0)
+char gLPPosted[8192];
+static void lpKeep(C74_CONST char* s, va_list ap)
+	{
+	size_t n = strlen(gLPPosted);
+	vsnprintf(gLPPosted + n, sizeof(gLPPosted) - n, s, ap);
+	n = strlen(gLPPosted);
+	if (n + 1 < sizeof(gLPPosted)) { gLPPosted[n] = '\n'; gLPPosted[n + 1] = 0; }
+	}
 void object_post(t_object* x, C74_CONST char* s, ...)
 	{
 	va_list ap;
 	(void) x;
+	va_start(ap, s); lpKeep(s, ap); va_end(ap);
 	va_start(ap, s); vprintf(s, ap); va_end(ap);
 	printf("\n");
 	}
@@ -238,6 +247,7 @@ short systhread_ismainthread(void)	{ return 1; }
 void post(C74_CONST char* s, ...)
 	{
 	va_list ap;
+	va_start(ap, s); lpKeep(s, ap); va_end(ap);
 	va_start(ap, s); vprintf(s, ap); va_end(ap);
 	printf("\n");
 	}

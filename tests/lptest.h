@@ -40,5 +40,8 @@ static inline int lptest_finite(const double* v, long n)
 	return 1;
 	}
 
+	// Everything posted to the Max console so far (maxstubs.c)
+extern char gLPPosted[8192];
+
 	// The class pointer most recently created by class_new() in maxstubs.c
 void* lptest_last_class(void);

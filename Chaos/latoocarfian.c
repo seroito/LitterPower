@@ -751,7 +751,7 @@ DoTattle(
 	post("  Iteration formula:");
 	post("    x' = %s(%lf y) + %lf %s(%lf x)",
 			kFuncNames[me->fnA], me->a, me->c, kFuncNames[me->fnC], me->a);
-	post("    y' = %s(%lf y) + %lf %s(%lf x)",
+	post("    y' = %s(%lf x) + %lf %s(%lf y)",
 			kFuncNames[me->fnB], me->b, me->d, kFuncNames[me->fnD], me->b);
 	
 	}
