@@ -33,6 +33,8 @@ jobs:
           submodules: recursive
       - name: Syntax check
         run: python3 tools/check.py
+      - name: Help text tool
+        run: python3 tools/help_text.py --self-test
       - name: Test programs
         run: python3 tests/run_tests.py
       - name: Restart prompt
