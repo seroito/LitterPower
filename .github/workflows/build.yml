@@ -33,6 +33,10 @@ jobs:
           submodules: recursive
       - name: Syntax check
         run: python3 tools/check.py
+      - name: Message handlers take what Max sends
+        run: |
+          python3 tools/check_methods.py --self-test
+          python3 tools/check_methods.py
       - name: Help text tool
         run: python3 tools/help_text.py --self-test
       - name: Test programs

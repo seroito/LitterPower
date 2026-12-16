@@ -56,3 +56,17 @@ static inline void lpSendList(void* obj, const char* name, const double* v, int 
 	else if (n > 0)
 		lpSendNumber(obj, name, v[0]);			// Max passes the first number only
 	}
+
+	// The same with whole numbers, as Max sends "set 1 2"
+static inline void lpSendInts(void* obj, const char* name, const long* v, int n)
+	{
+	const tLPMethod* m = lpFindMethod(name);
+	t_atom a[64];
+	int i;
+	if (m == NULL || n < 1 || n > 64) return;
+	for (i = 0; i < n; i += 1)
+		atom_setlong(a + i, v[i]);
+	if (m->type == A_GIMME)
+		((void (*)(void*, t_symbol*, long, t_atom*)) m->m)(obj, gensym(name), n, a);
+	else lpSendNumber(obj, name, v[0]);
+	}

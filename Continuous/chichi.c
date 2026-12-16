@@ -188,7 +188,7 @@ ChichiBang(
 static void
 ChichiDoF(
 	objChiSquare*	me,
-	t_uint32		iDoF)
+	long			iDoF)						// 2026: was unsigned, so -1 counted as 4294967295
 	
 	{
 	if (iDoF > 0) {
@@ -295,7 +295,7 @@ noMoreDefaults:
 	me->varSym		= gensym(kDistSymNames[kDefVariant]);
 	
 	// Has the user overridden any of the defaults?
-	if (iDoF != kDefDoF)	ChichiDoF(me, iDoF);
+	if (iDoF != kDefDoF)	ChichiDoF(me, (t_int32) iDoF);
 	// ?? Need to allow user to override initial variant & scale
 	
 	return me;
@@ -741,7 +741,9 @@ void ext_main(void* r)
 
 	// Messages
 	LitterAddBang((method) ChichiBang);
-	LitterAddMess1	((method) ChichiDoF,	"in1",	A_FLOAT);
+	// 2026: A_LONG (was A_FLOAT, already in the 2017 sources): the handler takes an integer, so
+	// the right inlet set a random number of degrees of freedom (found by check_methods.py)
+	LitterAddMess1	((method) ChichiDoF,	"in1",	A_LONG);
 	LitterAddMess1	((method) ChichiScale,	"scale",A_FLOAT);
 	LitterAddMess1	((method) ChichiVariant,"var",	A_SYM);
 	LitterAddMess1	((method) ChichiSeed,	"seed",	A_DEFLONG);

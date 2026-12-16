@@ -6,6 +6,7 @@
  */
 #include "lptest.h"
 #include "Chaos/latoocarfian.c"
+#include "maxcall.h"
 
 int main(void)
 	{
@@ -40,5 +41,18 @@ int main(void)
 		}
 	CHECK(restarts > 0, "expected restarts (unbounded functions), found none");
 	CHECK(sinRestarts == 0, "sin restarted %ld times", sinRestarts);
+	
+	// "set x y" (2026-12-16): registered with two typed floats it did nothing in Max 9 on Windows
+		{
+		tLana*	me = (tLana*) NewLana(gensym("lp.lana"), 0, NULL);
+		static const double	v[] = { 0.25, -0.5 };
+		static const long	w[] = { 2, -1 };
+		lpSendList(me, "set", v, 2);
+		CHECK(me->x0 == 0.25 && me->y0 == -0.5, "set 0.25 -0.5 gave %g %g", (double) me->x0, (double) me->y0);
+		lpSendInts(me, "set", w, 2);
+		CHECK(me->x0 == 2.0 && me->y0 == -1.0, "set 2 -1 gave %g %g", (double) me->x0, (double) me->y0);
+		lpSendList(me, "set", v, 1);
+		CHECK(me->x0 == 2.0 && me->y0 == -1.0, "set with one number changed the point");
+		}
 	return lptest_result();
 	}

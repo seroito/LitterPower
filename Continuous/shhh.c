@@ -130,7 +130,7 @@ void ext_main(void* r)
 
 	// Messages
 	class_addmethod(c,(method) ShhhBang,    "bang", 0);
-	class_addmethod(c,(method) ShhhNN,		"in1",		A_LONG);
+	class_addmethod(c,(method) ShhhNN,		"in1",		A_LONG,	0);
 	class_addmethod(c,(method) ShhhSeed,	"seed",		A_DEFLONG, 0);
 	class_addmethod(c,(method) ShhhTell,	"tell",		A_SYM, A_SYM, 0);
 	class_addmethod(c,(method) ShhhTattle,	"dblclick",	A_CANT, 0);

@@ -350,7 +350,7 @@ void		DoWCM(tMutator*);
 void		DoLCM(tMutator*);
 
 void		DoAbsInt(tMutator*);
-void		DoRelInt(tMutator*, float);
+void		DoRelInt(tMutator*, double);
 
 #if __IM_MSP__ && !__IM_DOUBLEBARREL__
 	void	DoControlRate(tMutator*);

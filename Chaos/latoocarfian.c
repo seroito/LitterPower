@@ -220,7 +220,9 @@ void ext_main(void* r)
 	class_addmethod(gObjectClass, (method) DoFloat, "float", A_FLOAT, 0);
 	class_addmethod(gObjectClass, (method) DoInt, "int", A_LONG, 0);
 	class_addmethod(gObjectClass, (method) DoSeed,	"list",		A_GIMME, 0);
-	class_addmethod(gObjectClass, (method) DoSet,	"set",		A_FLOAT, A_FLOAT, 0);
+	// 2026: A_GIMME (was A_FLOAT, A_FLOAT): a message with two typed floats did nothing in Max 9
+	// on Windows (found with jcom.ramp~, 2026-12-13)
+	class_addmethod(gObjectClass, (method) DoSeed,	"set",		A_GIMME, 0);
 	class_addmethod(gObjectClass, (method) DoReset,	"reset",	A_NOTHING);
 	
 	class_addmethod(gObjectClass, (method) DoIdent,	"ident",	A_NOTHING);
@@ -619,7 +621,7 @@ static void DoInt(tLana* me, long iVal)
 static void
 DoSeed(
 	tLana*	me,
-	Symbol* unused	,							// This is always "list"
+	Symbol* iName,								// "list", or "set" (no output)
 	short	iArgC,
 	Atom*	iArgV)
 	
@@ -630,11 +632,11 @@ DoSeed(
 			&& ParseAtom(iArgV+1, false, true, 0, NIL, NIL) ) {
 		
 		DoSet(me, iArgV[0].a_w.w_float, iArgV[1].a_w.w_float);
-		DoBang(me);
+		if (iName != gensym("set")) DoBang(me);
 		
 		}
 	
-	else error("%s: lists must contain exactly two numeric values", kClassName);
+	else error("%s: list and set need exactly two numeric values", kClassName);
 	
 	}
 	

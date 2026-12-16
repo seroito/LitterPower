@@ -48,6 +48,15 @@ int main(void)
 						full[]  = { -5.0, -5.0, 5.0, 5.0, -3.0, -3.0 };
 	int i;
 	ext_main(NULL);
+	{
+	// rel with a delta emphasis, sent as Max does (a double): was 0 until 2026-12-16
+	static const double deltas[] = { 0.5, -0.25, 0.3, 1.0, 0.0 };
+	tMutator* me = Make("usim 0.5");
+	for (i = 0; i < 5; i += 1) {
+		lpSendNumber(me, "rel", deltas[i]);
+		CHECK(fabs(me->params.delta - deltas[i]) < 1e-6, "rel %g: delta emphasis %g", deltas[i], me->params.delta);
+		}
+	}
 
 	for (i = 0; i < 6; i += 1) {
 		char args[64];

@@ -228,7 +228,9 @@ void ext_main(void* r)
 	class_addmethod(gObjectClass, (method) DoFloat, "float", A_FLOAT, 0);
 	class_addmethod(gObjectClass, (method) DoInt, "int", A_LONG, 0);
 	class_addmethod(gObjectClass, (method) DoSeed,	"list",		A_GIMME, 0);
-	class_addmethod(gObjectClass, (method) DoSet,	"set",		A_FLOAT, A_FLOAT, 0);
+	// 2026: A_GIMME (was A_FLOAT, A_FLOAT): a message with two typed floats did nothing in Max 9
+	// on Windows (found with jcom.ramp~, 2026-12-13)
+	class_addmethod(gObjectClass, (method) DoSeed,	"set",		A_GIMME, 0);
 	class_addmethod(gObjectClass, (method) DoReset,	"reset",	A_NOTHING);
 	class_addmethod(gObjectClass, (method) DoFreq,	"freq",		A_FLOAT, 0);
 	class_addmethod(gObjectClass, (method) DoInterp,	"interp",	A_LONG, 0);

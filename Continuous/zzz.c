@@ -148,7 +148,7 @@ void ext_main(void* r)
 
 	// Messages
 	class_addmethod(c,(method) ZzzBang,     "bang", 0);
-	class_addmethod(c,(method) ZzzNN,		"in1",		A_LONG);
+	class_addmethod(c,(method) ZzzNN,		"in1",		A_LONG,	0);
 	class_addmethod(c,(method) ZzzSeed,		"seed",		A_DEFLONG, 0);
 	class_addmethod(c,(method) ZzzTattle,	"dblclick",	A_CANT, 0);
 	class_addmethod(c,(method) ZzzTattle,	"tattle",	A_NOTHING);

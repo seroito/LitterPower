@@ -543,7 +543,8 @@ DoAbsInt(
 void
 DoRelInt(
 	tMutator*	me,
-	float		iDelta)
+	double		iDelta)						// 2026: was float, but Max passes a double (A_DEFFLOAT),
+											// so e.g. rel 0.5 set a delta emphasis of 0
 	
 	{
 	

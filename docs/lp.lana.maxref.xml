@@ -94,8 +94,7 @@
 		</method>
 		<method name='set'>
 			<arglist>
-				<arg name='arg1' optional='0' type='float' />
-				<arg name='arg2' optional='0' type='float' />
+				<arg name='values' optional='0' type='list' />
 			</arglist>
 			<digest>Set the starting point (x y) without output</digest>
 			<description>Set the starting point (x y) without output.</description>

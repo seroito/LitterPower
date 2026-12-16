@@ -15,6 +15,12 @@ int main(void)
 	static const double vs[] = { -1e6, -1000, -10, -1, -0.5, 0, 0.3, 0.5, 1, 2, 10, 1000, 1e6 };
 	unsigned i;
 	ext_main(NULL);
+	{
+	// rel with a delta emphasis, sent as Max does (a double): was 0 until 2026-12-16
+	tMutator* me = (tMutator*) lpMake("lp.tim~");
+	lpSendNumber(me, "rel", 0.5);
+	CHECK(me->params.delta == 0.5, "rel 0.5: delta emphasis %g", me->params.delta);
+	}
 	for (i = 0; i < sizeof vs / sizeof *vs; i += 1) {
 		void* me = lpMake("lp.tim~");
 		long bad;

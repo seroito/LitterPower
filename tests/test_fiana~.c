@@ -6,6 +6,7 @@
  */
 #include "lptest.h"
 #include "Chaos/latoocarfian~.c"
+#include "maxcall.h"
 #include "basefreq_check.h"
 
 static void Run(void* iMe, long iVec, long iN, double* o0, double* o1)
@@ -62,6 +63,19 @@ int main(void)
 		CHECK(j == N, "%s at 500 Hz: %g at sample %ld", kFuncNames[f], x[j % N], j);
 		for (j = 2; j < N; j += 1) turns += ((x[j] - x[j-1]) * (x[j-1] - x[j-2]) < 0.0);
 		CHECK(turns <= 1000, "%s at 500 Hz: %ld changes of direction in a second", kFuncNames[f], turns);
+		}
+	
+	// "set x y" (2026-12-16): registered with two typed floats it did nothing in Max 9 on Windows
+		{
+		tfiana*	me = (tfiana*) Newfiana(NULL, 0, NULL);
+		static const double	v[] = { 0.25, -0.5 };
+		static const long	w[] = { 2, -1 };
+		lpSendList(me, "set", v, 2);
+		CHECK(me->x0 == 0.25 && me->y0 == -0.5, "set 0.25 -0.5 gave %g %g", (double) me->x0, (double) me->y0);
+		lpSendInts(me, "set", w, 2);
+		CHECK(me->x0 == 2.0 && me->y0 == -1.0, "set 2 -1 gave %g %g", (double) me->x0, (double) me->y0);
+		lpSendList(me, "set", v, 1);
+		CHECK(me->x0 == 2.0 && me->y0 == -1.0, "set with one number changed the point");
 		}
 	return lptest_result();
 	}
