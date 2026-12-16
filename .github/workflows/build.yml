@@ -49,6 +49,11 @@ jobs:
         run: |
           python3 tools/check_injection.py --self-test
           python3 tools/check_injection.py
+      - name: Dead links, patcher text tool
+        run: |
+          python3 tools/check_links.py --self-test
+          python3 tools/check_links.py "Litter Power Help" "Litter Power Extras" "Litter Power Documentation" docs patchers notes
+          python3 tools/patcher_text.py --self-test
       - name: Package download script
         run: python3 tools/get_package.py --self-test
 

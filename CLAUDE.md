@@ -1045,6 +1045,9 @@ workflow builds pushes to both branches. One commit per change:
       freedom); `set` of lp.lana and lp.fiana~ (two typed floats, did nothing in Max 9 for jcom.ramp~; now A_GIMME); the
       type lists of `in1` in lp.shhh, lp.sss, lp.zzz had no closing 0. Tests: test_vim.c, test_tim~.c, test_chichi.c,
       test_lana.c, test_fiana~.c (all failed on the old code).
+    - Also 2026-12-16, shared with the other Max projects (change all copies), on CI: `tools/check_links.py FOLDER...` (known dead addresses in
+      `tools/known/links.known`, missing local files; `--online` asks every address, before a release) and `tools/patcher_text.py`
+      (`show`, `diff`, `trace [--up]`: what a box sends on, in Max's order).
     - Check: `tools/check_methods.py`, rules in `tools/check_method_types.py` (JamomaCore's rules and ours; on CI).
     - Open: 14 constructors with two or more typed floats (lp.abbie, gammer, swamy, loggie, lonnie, vilfrie, y, epoisse~,
       gsss~, ksks~, ppp~, qvvv~, qvvvl~, nn~): unproven in Max 9, test case T6-10.
