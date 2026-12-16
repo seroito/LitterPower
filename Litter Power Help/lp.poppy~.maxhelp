@@ -4,7 +4,7 @@
 			100.0,
 			80.0,
 			1148,
-			892
+			940
 		],
 		"bgcolor": [
 			0.337254901960784,
@@ -17,7 +17,7 @@
 			100.0,
 			80.0,
 			1148,
-			892
+			940
 		],
 		"openrect": [
 			0.0,
@@ -69,7 +69,7 @@
 					"types": [],
 					"patching_rect": [
 						11.519,
-						772.519,
+						828.519,
 						385.063,
 						27.975
 					],
@@ -141,7 +141,7 @@
 					"fontsize": 13.0,
 					"patching_rect": [
 						380.126,
-						803.786,
+						859.786,
 						77.341,
 						27.975
 					],
@@ -1940,7 +1940,7 @@
 					"fontsize": 13.0,
 					"patching_rect": [
 						933.038,
-						823.533,
+						933.624,
 						143.165,
 						27.975
 					],
@@ -2599,7 +2599,7 @@
 					"fontsize": 13.0,
 					"patching_rect": [
 						1008.734,
-						380.874,
+						436.874,
 						52.659,
 						24.684
 					],
@@ -2625,7 +2625,7 @@
 					"fontsize": 13.0,
 					"patching_rect": [
 						598.987,
-						708.343,
+						818.434,
 						459.113,
 						27.975
 					],
@@ -2679,7 +2679,7 @@
 			{
 				"box": {
 					"maxclass": "message",
-					"text": "set 1.",
+					"text": "set 0.2",
 					"numoutlets": 1,
 					"fontsize": 13.0,
 					"patching_rect": [
@@ -2727,15 +2727,15 @@
 						1.0
 					],
 					"maxclass": "comment",
-					"text": "The base frequency determines how often a new population is generated. The value you specify (in Hz) is converted to the equivalent number of samples. This number of samples is considered a “growth cycle”. Changes to the growth rate (or a new seed) only take effect at the beginning of a growth cycle. This is also the case with signal growth rates! The samples between the beginning of two growth cycles can be interpolated (as with lp.frrr~). Lp.poppy~ also supports geometric (exponential) interpolation, indicated by an interpolation value of -1.",
-					"linecount": 10,
+					"text": "The base frequency determines how often a new population is generated. The value you specify (in Hz) is converted to the equivalent number of samples. This number of samples is considered a “growth cycle”. Changes to the growth rate (or a new seed) only take effect at the beginning of a growth cycle. This is also the case with signal growth rates! The samples between the beginning of two growth cycles can be interpolated (as with lp.frrr~). Lp.poppy~ also supports geometric (exponential) interpolation, indicated by an interpolation value of -1. With a base frequency of 0 (the default) every sample is a growth cycle: nearly all of the sound is then too high to hear, and you only hear a click when a value changes. This page starts at 500 Hz.",
+					"linecount": 13,
 					"numoutlets": 0,
 					"fontsize": 13.0,
 					"patching_rect": [
 						598.987,
-						504.292,
+						560.2919999999999,
 						452.532,
-						184.304
+						238.395
 					],
 					"fontname": "Arial",
 					"id": "obj-14",
@@ -2757,7 +2757,7 @@
 					"fontsize": 13.0,
 					"patching_rect": [
 						598.987,
-						418.722,
+						474.722,
 						459.113,
 						80.633
 					],
@@ -2774,7 +2774,7 @@
 					"fontsize": 13.0,
 					"patching_rect": [
 						11.519,
-						598.09,
+						654.09,
 						106.962,
 						24.684
 					],
@@ -2792,7 +2792,7 @@
 					"numoutlets": 1,
 					"patching_rect": [
 						459.113,
-						453.28,
+						509.28,
 						24.684,
 						24.684
 					],
@@ -2880,7 +2880,7 @@
 					"fontsize": 13.0,
 					"patching_rect": [
 						345.569,
-						380.874,
+						436.874,
 						154.684,
 						27.975
 					],
@@ -2900,7 +2900,7 @@
 					"types": [],
 					"patching_rect": [
 						126.709,
-						380.874,
+						436.874,
 						190.887,
 						27.975
 					],
@@ -2934,7 +2934,7 @@
 					"fontsize": 13.0,
 					"patching_rect": [
 						126.709,
-						420.368,
+						476.368,
 						454.178,
 						27.975
 					],
@@ -3020,13 +3020,13 @@
 			{
 				"box": {
 					"maxclass": "newobj",
-					"text": "+~ 1.",
+					"text": "+~ 2.8",
 					"numoutlets": 1,
 					"fontsize": 13.0,
 					"patching_rect": [
 						564.431,
-						316.697,
-						52.659,
+						372.697,
+						62.0,
 						27.975
 					],
 					"outlettype": [
@@ -3073,13 +3073,13 @@
 			{
 				"box": {
 					"maxclass": "newobj",
-					"text": "*~ 3.",
+					"text": "*~ 1.2",
 					"numoutlets": 1,
 					"fontsize": 13.0,
 					"patching_rect": [
 						564.431,
 						280.494,
-						54.304,
+						62.0,
 						27.975
 					],
 					"outlettype": [
@@ -3093,13 +3093,13 @@
 			{
 				"box": {
 					"maxclass": "newobj",
-					"text": "phasor~ 1.",
+					"text": "phasor~ 0.2",
 					"numoutlets": 1,
 					"fontsize": 13.0,
 					"patching_rect": [
 						564.431,
 						239.355,
-						90.506,
+						100.0,
 						27.975
 					],
 					"outlettype": [
@@ -3187,7 +3187,7 @@
 					"fontsize": 13.0,
 					"patching_rect": [
 						125.063,
-						341.381,
+						397.381,
 						195.822,
 						27.975
 					],
@@ -3208,7 +3208,7 @@
 					"types": [],
 					"patching_rect": [
 						125.063,
-						310.115,
+						366.115,
 						218.86,
 						27.975
 					],
@@ -3242,7 +3242,7 @@
 					"numoutlets": 2,
 					"patching_rect": [
 						128.354,
-						463.153,
+						519.153,
 						67.468,
 						151.393
 					],
@@ -3263,7 +3263,7 @@
 					"fontsize": 13.0,
 					"patching_rect": [
 						459.113,
-						487.837,
+						543.837,
 						113.544,
 						24.684
 					],
@@ -3316,7 +3316,7 @@
 					"numoutlets": 0,
 					"patching_rect": [
 						126.709,
-						635.937,
+						691.937,
 						54.304,
 						54.304
 					],
@@ -3330,7 +3330,7 @@
 					"numoutlets": 0,
 					"patching_rect": [
 						358.734,
-						528.975,
+						584.975,
 						213.924,
 						213.924
 					],
@@ -3343,7 +3343,13 @@
 						0.529412,
 						0.529412,
 						1.0
-					]
+					],
+					"range": [
+						-0.1,
+						1.1
+					],
+					"calccount": 16,
+					"bufsize": 128
 				}
 			},
 			{
@@ -3354,7 +3360,7 @@
 					"fontsize": 13.0,
 					"patching_rect": [
 						564.431,
-						380.874,
+						436.874,
 						271.519,
 						27.975
 					],
@@ -3670,6 +3676,394 @@
 						6.0
 					]
 				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"id": "obj-48",
+					"maxclass": "comment",
+					"patching_rect": [
+						10.0,
+						187.0,
+						210.0,
+						23.0
+					],
+					"numinlets": 1,
+					"numoutlets": 0,
+					"text": "Growth rates to try:",
+					"textcolor": [
+						0.870588235294118,
+						0.870588235294118,
+						0.870588235294118,
+						1.0
+					]
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"id": "obj-49",
+					"maxclass": "message",
+					"patching_rect": [
+						12.0,
+						212.0,
+						46.0,
+						23.0
+					],
+					"numinlets": 2,
+					"numoutlets": 1,
+					"text": "2.5",
+					"outlettype": [
+						""
+					]
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"id": "obj-50",
+					"maxclass": "comment",
+					"patching_rect": [
+						62.0,
+						212.0,
+						160.0,
+						23.0
+					],
+					"numinlets": 1,
+					"numoutlets": 0,
+					"text": "constant: silence",
+					"textcolor": [
+						0.870588235294118,
+						0.870588235294118,
+						0.870588235294118,
+						1.0
+					]
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"id": "obj-51",
+					"maxclass": "message",
+					"patching_rect": [
+						12.0,
+						238.0,
+						46.0,
+						23.0
+					],
+					"numinlets": 2,
+					"numoutlets": 1,
+					"text": "3.2",
+					"outlettype": [
+						""
+					]
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"id": "obj-52",
+					"maxclass": "comment",
+					"patching_rect": [
+						62.0,
+						238.0,
+						160.0,
+						23.0
+					],
+					"numinlets": 1,
+					"numoutlets": 0,
+					"text": "2 values: a tone",
+					"textcolor": [
+						0.870588235294118,
+						0.870588235294118,
+						0.870588235294118,
+						1.0
+					]
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"id": "obj-53",
+					"maxclass": "message",
+					"patching_rect": [
+						12.0,
+						264.0,
+						46.0,
+						23.0
+					],
+					"numinlets": 2,
+					"numoutlets": 1,
+					"text": "3.5",
+					"outlettype": [
+						""
+					]
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"id": "obj-54",
+					"maxclass": "comment",
+					"patching_rect": [
+						62.0,
+						264.0,
+						160.0,
+						23.0
+					],
+					"numinlets": 1,
+					"numoutlets": 0,
+					"text": "4 values: a lower tone",
+					"textcolor": [
+						0.870588235294118,
+						0.870588235294118,
+						0.870588235294118,
+						1.0
+					]
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"id": "obj-55",
+					"maxclass": "message",
+					"patching_rect": [
+						12.0,
+						290.0,
+						46.0,
+						23.0
+					],
+					"numinlets": 2,
+					"numoutlets": 1,
+					"text": "3.7",
+					"outlettype": [
+						""
+					]
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"id": "obj-56",
+					"maxclass": "comment",
+					"patching_rect": [
+						62.0,
+						290.0,
+						160.0,
+						23.0
+					],
+					"numinlets": 1,
+					"numoutlets": 0,
+					"text": "chaos: a rough sound",
+					"textcolor": [
+						0.870588235294118,
+						0.870588235294118,
+						0.870588235294118,
+						1.0
+					]
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"id": "obj-57",
+					"maxclass": "message",
+					"patching_rect": [
+						12.0,
+						316.0,
+						46.0,
+						23.0
+					],
+					"numinlets": 2,
+					"numoutlets": 1,
+					"text": "3.83",
+					"outlettype": [
+						""
+					]
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"id": "obj-58",
+					"maxclass": "comment",
+					"patching_rect": [
+						62.0,
+						316.0,
+						160.0,
+						23.0
+					],
+					"numinlets": 1,
+					"numoutlets": 0,
+					"text": "3 values: a tone",
+					"textcolor": [
+						0.870588235294118,
+						0.870588235294118,
+						0.870588235294118,
+						1.0
+					]
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"id": "obj-59",
+					"maxclass": "message",
+					"patching_rect": [
+						12.0,
+						342.0,
+						46.0,
+						23.0
+					],
+					"numinlets": 2,
+					"numoutlets": 1,
+					"text": "4.",
+					"outlettype": [
+						""
+					]
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"id": "obj-60",
+					"maxclass": "comment",
+					"patching_rect": [
+						62.0,
+						342.0,
+						160.0,
+						23.0
+					],
+					"numinlets": 1,
+					"numoutlets": 0,
+					"text": "chaos: noise",
+					"textcolor": [
+						0.870588235294118,
+						0.870588235294118,
+						0.870588235294118,
+						1.0
+					]
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"id": "obj-61",
+					"maxclass": "message",
+					"patching_rect": [
+						700.0,
+						44.0,
+						50.0,
+						23.0
+					],
+					"numinlets": 2,
+					"numoutlets": 1,
+					"text": "500.",
+					"outlettype": [
+						""
+					],
+					"hidden": 1
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"id": "obj-62",
+					"maxclass": "message",
+					"patching_rect": [
+						760.0,
+						44.0,
+						40.0,
+						23.0
+					],
+					"numinlets": 2,
+					"numoutlets": 1,
+					"text": "1",
+					"outlettype": [
+						""
+					],
+					"hidden": 1
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"id": "obj-63",
+					"maxclass": "newobj",
+					"patching_rect": [
+						520.0,
+						272.0,
+						190.0,
+						23.0
+					],
+					"numinlets": 1,
+					"numoutlets": 1,
+					"text": "if $f1 > 0. then 16 else 2",
+					"outlettype": [
+						""
+					],
+					"hidden": 1
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"id": "obj-64",
+					"maxclass": "message",
+					"patching_rect": [
+						520.0,
+						296.0,
+						100.0,
+						23.0
+					],
+					"numinlets": 2,
+					"numoutlets": 1,
+					"text": "calccount $1",
+					"outlettype": [
+						""
+					],
+					"hidden": 1
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"id": "obj-65",
+					"maxclass": "comment",
+					"patching_rect": [
+						634.431,
+						374.697,
+						330.0,
+						23.0
+					],
+					"numinlets": 1,
+					"numoutlets": 0,
+					"text": "sweeps the growth rate from 2.8 to 4 in 5 seconds",
+					"textcolor": [
+						0.870588235294118,
+						0.870588235294118,
+						0.870588235294118,
+						1.0
+					]
+				}
 			}
 		],
 		"lines": [
@@ -3718,9 +4112,9 @@
 					"hidden": 1,
 					"midpoints": [
 						140.696,
-						374.292,
+						430.292,
 						820.316,
-						374.292
+						430.292
 					]
 				}
 			},
@@ -3756,9 +4150,9 @@
 					"hidden": 0,
 					"midpoints": [
 						443.481,
-						367.709,
+						423.709,
 						740.232,
-						367.709
+						423.709
 					]
 				}
 			},
@@ -3775,9 +4169,9 @@
 					"hidden": 0,
 					"midpoints": [
 						402.341,
-						361.128,
+						417.128,
 						660.148,
-						361.128
+						417.128
 					]
 				}
 			},
@@ -3872,9 +4266,9 @@
 					"hidden": 1,
 					"midpoints": [
 						140.696,
-						374.292,
+						430.292,
 						484.62,
-						374.292
+						430.292
 					]
 				}
 			},
@@ -3956,9 +4350,9 @@
 					"hidden": 0,
 					"midpoints": [
 						142.341,
-						453.28,
+						509.28,
 						374.367,
-						453.28
+						509.28
 					]
 				}
 			},
@@ -3975,9 +4369,9 @@
 					"hidden": 0,
 					"midpoints": [
 						474.747,
-						519.102,
+						575.102,
 						374.367,
-						519.102
+						575.102
 					]
 				}
 			},
@@ -4007,9 +4401,9 @@
 					"hidden": 1,
 					"midpoints": [
 						48.544,
-						374.292,
+						430.292,
 						361.203,
-						374.292
+						430.292
 					]
 				}
 			},
@@ -4039,13 +4433,13 @@
 					"hidden": 1,
 					"midpoints": [
 						1024.368,
-						412.14,
+						468.14,
 						1002.152,
-						412.14,
+						468.14,
 						1002.152,
-						352.9,
+						408.9,
 						361.203,
-						352.9
+						408.9
 					]
 				}
 			},
@@ -4075,9 +4469,9 @@
 					"hidden": 0,
 					"midpoints": [
 						143.987,
-						626.065,
+						682.065,
 						165.379,
-						626.065
+						682.065
 					]
 				}
 			},
@@ -4107,9 +4501,9 @@
 					"hidden": 0,
 					"midpoints": [
 						27.152,
-						629.355,
+						685.355,
 						142.341,
-						629.355
+						685.355
 					]
 				}
 			},
@@ -4263,13 +4657,13 @@
 					"hidden": 1,
 					"midpoints": [
 						395.759,
-						838.343,
+						894.343,
 						4.937,
-						838.343,
+						894.343,
 						4.937,
-						765.937,
+						821.937,
 						27.152,
-						765.937
+						821.937
 					]
 				}
 			},
@@ -4281,6 +4675,175 @@
 					],
 					"destination": [
 						"obj-44",
+						0
+					],
+					"hidden": 1
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-49",
+						0
+					],
+					"destination": [
+						"obj-37",
+						0
+					],
+					"hidden": 1
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-51",
+						0
+					],
+					"destination": [
+						"obj-37",
+						0
+					],
+					"hidden": 1
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-53",
+						0
+					],
+					"destination": [
+						"obj-37",
+						0
+					],
+					"hidden": 1
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-55",
+						0
+					],
+					"destination": [
+						"obj-37",
+						0
+					],
+					"hidden": 1
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-57",
+						0
+					],
+					"destination": [
+						"obj-37",
+						0
+					],
+					"hidden": 1
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-59",
+						0
+					],
+					"destination": [
+						"obj-37",
+						0
+					],
+					"hidden": 1
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-13",
+						0
+					],
+					"destination": [
+						"obj-61",
+						0
+					],
+					"hidden": 1
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-61",
+						0
+					],
+					"destination": [
+						"obj-32",
+						0
+					],
+					"hidden": 1
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-13",
+						0
+					],
+					"destination": [
+						"obj-62",
+						0
+					],
+					"hidden": 1
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-62",
+						0
+					],
+					"destination": [
+						"obj-22",
+						0
+					],
+					"hidden": 1
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-32",
+						0
+					],
+					"destination": [
+						"obj-63",
+						0
+					],
+					"hidden": 1
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-63",
+						0
+					],
+					"destination": [
+						"obj-64",
+						0
+					],
+					"hidden": 1
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-64",
+						0
+					],
+					"destination": [
+						"obj-39",
 						0
 					],
 					"hidden": 1
