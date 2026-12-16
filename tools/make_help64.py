@@ -227,3 +227,8 @@ if __name__ == '__main__':
     # Number boxes show the object's values on load (see tools/help_defaults.py)
     subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'help_defaults.py')] + outs,
                    check=True, stdout=subprocess.DEVNULL)
+    # Range modes on the main page of lp.qvvvl~ (see tools/add_range_menu.py)
+    ranged = [o for o in outs if os.path.basename(o) == 'lp.qvvvl~.maxhelp']
+    if ranged:
+        subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'add_range_menu.py')] + ranged,
+                       check=True, stdout=subprocess.DEVNULL)

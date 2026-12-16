@@ -4652,6 +4652,85 @@
 						6.0
 					]
 				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"id": "obj-26",
+					"maxclass": "umenu",
+					"numinlets": 1,
+					"numoutlets": 3,
+					"items": [
+						"stet",
+						",",
+						"clip",
+						",",
+						"wrap",
+						",",
+						"reflect"
+					],
+					"outlettype": [
+						"int",
+						"",
+						""
+					],
+					"types": [],
+					"labelclick": 1,
+					"parameter_enable": 0,
+					"patching_rect": [
+						20.0,
+						229.20299999999997,
+						100.0,
+						24.0
+					]
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"id": "obj-27",
+					"maxclass": "comment",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"text": "Range mode:",
+					"patching_rect": [
+						18.0,
+						204.20299999999997,
+						110.0,
+						23.0
+					],
+					"textcolor": [
+						0.870588235294118,
+						0.870588235294118,
+						0.870588235294118,
+						1.0
+					]
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"id": "obj-28",
+					"maxclass": "comment",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"text": "Range: stet (default) can exceed +/-1; clip, wrap and reflect keep the signal within it.",
+					"patching_rect": [
+						283.038,
+						290.203,
+						641.772,
+						23.0
+					],
+					"textcolor": [
+						0.870588235294118,
+						0.870588235294118,
+						0.870588235294118,
+						1.0
+					]
+				}
 			}
 		],
 		"lines": [
@@ -4961,6 +5040,18 @@
 						0
 					],
 					"hidden": 1
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-26",
+						1
+					],
+					"destination": [
+						"obj-18",
+						0
+					]
 				}
 			}
 		],
