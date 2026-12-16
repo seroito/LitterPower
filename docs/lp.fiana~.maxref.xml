@@ -5,7 +5,7 @@
 <c74object name='lp.fiana~' category='Litter Power, Chaos'>
 
 	<digest>Generate a Latoocarfian attractor signal</digest>
-	<description>lp.fiana~ computes a Latoocarfian map once per sample and outputs x and y as signals. Functions and parameters work as in lp.lana. When |x| or |y| exceeds 1e6 or is not a number, the orbit starts again at x0 y0 (since 2026).</description>
+	<description>lp.fiana~ computes a Latoocarfian map, one step per cycle of its base frequency, draws lines between the values (since 2026) and outputs x and y as signals. With base frequency 0, the default, it takes one step per sample. Functions and parameters work as in lp.lana. When |x| or |y| exceeds 1e6 or is not a number, the orbit starts again at x0 y0 (since 2026). tan, recip, ident and the like reach values of thousands: use a limiter such as limi~.</description>
 
 	<metadatalist>
 		<metadata name='author'>Peter Castine</metadata>
@@ -18,7 +18,7 @@
 			<digest>Up to four function names</digest>
 		</objarg>
 		<objarg name='parameters' optional='1' type='float'>
-			<digest>Up to six numbers: a, b, c, d, x0, y0</digest>
+			<digest>Up to eight numbers: a, b, c, d, x0, y0, base frequency in Hz (default 0 = one step per sample), interpolation (1 lines, default; 0 none)</digest>
 		</objarg>
 	</objarglist>
 
@@ -58,6 +58,13 @@
 			<digest>Function depends on inlet</digest>
 			<description>In the left inlet: set a, b, c and d together. In inlets 2 to 5: set a, b, c or d.</description>
 		</method>
+		<method name='freq'>
+			<arglist>
+				<arg name='value' optional='0' type='float' />
+			</arglist>
+			<digest>Set the base frequency in Hz; 0 = one step per sample</digest>
+			<description>Set the base frequency in Hz; 0 = one step per sample.</description>
+		</method>
 		<method name='ident'>
 			<digest>Use f(x) = x</digest>
 			<description>Use f(x) = x.</description>
@@ -68,6 +75,13 @@
 			</arglist>
 			<digest>Same as float</digest>
 			<description>Same as float.</description>
+		</method>
+		<method name='interp'>
+			<arglist>
+				<arg name='value' optional='0' type='int' />
+			</arglist>
+			<digest>Between the steps: 1 = draw lines (default), 0 = hold each value</digest>
+			<description>Between the steps: 1 = draw lines (default), 0 = hold each value.</description>
 		</method>
 		<method name='list'>
 			<arglist>
@@ -94,8 +108,7 @@
 		</method>
 		<method name='set'>
 			<arglist>
-				<arg name='arg1' optional='0' type='float' />
-				<arg name='arg2' optional='0' type='float' />
+				<arg name='values' optional='0' type='list' />
 			</arglist>
 			<digest>Set the starting point (x y)</digest>
 			<description>Set the starting point (x y).</description>

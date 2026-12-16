@@ -5,7 +5,7 @@
 <c74object name='lp.julie~' category='Litter Power, Chaos'>
 
 	<digest>Iterate the Julia set map per sample</digest>
-	<description>lp.julie~ computes z' = z^2 + c once per sample. Cycles become tones relative to the sample rate, chaotic orbits noise. An orbit that escapes starts again at z0.</description>
+	<description>lp.julie~ computes z' = z^2 + c, one step per cycle of its base frequency, and draws lines between the values (since 2026). Cycles become tones (a cycle of 4 values at 500 Hz is a tone of 125 Hz), chaotic orbits noise. With base frequency 0, the default, it takes one step per sample, and most of the sound is too high to hear. An orbit that escapes starts again at z0.</description>
 
 	<metadatalist>
 		<metadata name='author'>Peter Castine</metadata>
@@ -26,6 +26,12 @@
 		<objarg name='cimag' optional='1' type='float'>
 			<digest>Imaginary part of c</digest>
 		</objarg>
+		<objarg name='baseFreq' optional='1' type='float'>
+			<digest>Base frequency in Hz (default 0 = one step per sample)</digest>
+		</objarg>
+		<objarg name='interp' optional='1' type='int'>
+			<digest>Interpolation: 1 lines (default), 0 none</digest>
+		</objarg>
 	</objarglist>
 
 	<methodlist>
@@ -35,6 +41,20 @@
 			</arglist>
 			<digest>z0.real (left inlet)</digest>
 			<description>z0.real (left inlet).</description>
+		</method>
+		<method name='freq'>
+			<arglist>
+				<arg name='value' optional='0' type='float' />
+			</arglist>
+			<digest>Set the base frequency in Hz; 0 = one step per sample</digest>
+			<description>Set the base frequency in Hz; 0 = one step per sample.</description>
+		</method>
+		<method name='interp'>
+			<arglist>
+				<arg name='value' optional='0' type='int' />
+			</arglist>
+			<digest>Between the steps: 1 = draw lines (default), 0 = hold each value</digest>
+			<description>Between the steps: 1 = draw lines (default), 0 = hold each value.</description>
 		</method>
 		<method name='reset'>
 			<digest>Start again at z0</digest>

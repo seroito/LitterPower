@@ -134,7 +134,10 @@ OBJ = {
                            '2 quadratic. A population that has died out (growth rate below 1) '
                            'starts again at the seed as soon as the growth rate is above 1, and '
                            'values that run away (e.g. a growth signal above 4) start again at '
-                           'the seed (since 2026); reset or a new seed restarts it at once.',
+                           'the seed (since 2026); reset or a new seed restarts it at once. With '
+                           'base frequency 0 nearly all of the sound is too high to hear: try '
+                           '500 Hz. Growth rates from 1 to 3 settle on a constant value '
+                           '(silence), above 3 come tones, above 3.57 chaos.',
                       args=[('rate', 'float', 'Growth rate'),
                             ('seed', 'float', 'Starting population'),
                             ('baseFreq', 'float', 'Base frequency in Hz (default 0 = the sample rate)')],
@@ -151,14 +154,23 @@ OBJ = {
                            ('cimag', 'float', 'Imaginary part of c')],
                      msgs={'reset': 'Start again at z0'}, see=['lp.julie~', 'lp.lana']),
     'lp.julie~': dict(cat=CHAOS, digest='Iterate the Julia set map per sample',
-                      desc='lp.julie~ computes z\' = z^2 + c once per sample. Cycles become tones '
-                           'relative to the sample rate, chaotic orbits noise. An orbit that '
-                           'escapes starts again at z0.',
+                      desc='lp.julie~ computes z\' = z^2 + c, one step per cycle of its base '
+                           'frequency, and draws lines between the values (since 2026). Cycles '
+                           'become tones (a cycle of 4 values at 500 Hz is a tone of 125 Hz), '
+                           'chaotic orbits noise. With base frequency 0, the default, it takes '
+                           'one step per sample, and most of the sound is too high to hear. An '
+                           'orbit that escapes starts again at z0.',
                       args=[('z0real', 'float', 'Real part of the starting point'),
                             ('z0imag', 'float', 'Imaginary part of the starting point'),
                             ('creal', 'float', 'Real part of c'),
-                            ('cimag', 'float', 'Imaginary part of c')],
-                      msgs={'reset': 'Start again at z0'}, see=['lp.julie', 'lp.fiana~']),
+                            ('cimag', 'float', 'Imaginary part of c'),
+                            ('baseFreq', 'float', 'Base frequency in Hz (default 0 = one step '
+                                                  'per sample)'),
+                            ('interp', 'int', 'Interpolation: 1 lines (default), 0 none')],
+                      msgs={'reset': 'Start again at z0',
+                            'freq': 'Set the base frequency in Hz; 0 = one step per sample',
+                            'interp': 'Between the steps: 1 = draw lines (default), 0 = hold each '
+                                      'value'}, see=['lp.julie', 'lp.fiana~']),
     'lp.lana': dict(cat=CHAOS, digest='Iterate a Latoocarfian attractor',
                     desc='lp.lana iterates a Latoocarfian map: x\' = A(a y) + c C(a x), '
                          'y\' = B(b x) + d D(b y), with functions A to D (sin by default). Every '
@@ -175,16 +187,25 @@ OBJ = {
                               reset='Start again; unset parameters are chosen at random'),
                     see=['lp.fiana~', 'lp.julie']),
     'lp.fiana~': dict(cat=CHAOS, digest='Generate a Latoocarfian attractor signal',
-                      desc='lp.fiana~ computes a Latoocarfian map once per sample and outputs x '
-                           'and y as signals. Functions and parameters work as in lp.lana. When '
+                      desc='lp.fiana~ computes a Latoocarfian map, one step per cycle of its base '
+                           'frequency, draws lines between the values (since 2026) and outputs x '
+                           'and y as signals. With base frequency 0, the default, it takes one '
+                           'step per sample. Functions and parameters work as in lp.lana. When '
                            '|x| or |y| exceeds 1e6 or is not a number, the orbit starts again at '
-                           'x0 y0 (since 2026).',
+                           'x0 y0 (since 2026). tan, recip, ident and the like reach values of '
+                           'thousands: use a limiter such as limi~.',
                       args=[('functions', 'symbol', 'Up to four function names'),
-                            ('parameters', 'float', 'Up to six numbers: a, b, c, d, x0, y0')],
+                            ('parameters', 'float', 'Up to eight numbers: a, b, c, d, x0, y0, '
+                                                    'base frequency in Hz (default 0 = one step '
+                                                    'per sample), interpolation (1 lines, '
+                                                    'default; 0 none)')],
                       msgs=dict(FUNC_MSGS, list='Set the starting point (x y)',
                                 set='Set the starting point (x y)',
                                 bang='Choose new random values for unset parameters and restart',
-                                reset='Start again at the starting point'),
+                                reset='Start again at the starting point',
+                                freq='Set the base frequency in Hz; 0 = one step per sample',
+                                interp='Between the steps: 1 = draw lines (default), 0 = hold '
+                                       'each value'),
                       see=['lp.lana', 'lp.julie~']),
     'lp.vera': vera('lp.vera', "p' = p + r f(p) (1 - f(p))", 'a population growth model'),
     'lp.vera+': vera('lp.vera+', "p' = p + r f(p)", 'additive growth'),

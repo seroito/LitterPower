@@ -13,7 +13,7 @@
 			100.0,
 			80.0,
 			860,
-			879
+			940
 		],
 		"bglocked": 0,
 		"openinpresentation": 0,
@@ -93,7 +93,7 @@
 						5.417,
 						111.0,
 						812.5,
-						70.417
+						88.833
 					],
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -115,14 +115,14 @@
 						13.0,
 						115.333,
 						797.333,
-						59.583
+						78.0
 					],
-					"text": "lp.julie~ computes the quadratic map z′ = z² + c once per sample. The real part comes out of the left outlet, the imaginary part out of the right one. Because one step takes one sample, cycles become tones relative to the sample rate (period 2 = half the sample rate, period 3 = a third) and chaotic values become noise.",
+					"text": "lp.julie~ computes the quadratic map z′ = z² + c, one step per cycle of its base frequency, and draws lines between the values. The real part comes out of the left outlet, the imaginary part out of the right one. Cycles become tones (period 4 at 500 Hz = 125 Hz), chaotic values noise. With base frequency 0 (the default) it takes one step per sample: most of the sound is then too high to hear.",
 					"fontname": "Arial",
 					"fontsize": 13.0,
 					"numinlets": 1,
 					"numoutlets": 0,
-					"linecount": 3,
+					"linecount": 4,
 					"textcolor": [
 						0.870588235294118,
 						0.870588235294118,
@@ -137,7 +137,7 @@
 					"maxclass": "newobj",
 					"patching_rect": [
 						10.833,
-						229.083,
+						247.5,
 						130.0,
 						23.833
 					],
@@ -158,7 +158,7 @@
 					"maxclass": "comment",
 					"patching_rect": [
 						151.667,
-						229.083,
+						247.5,
 						260.0,
 						22.75
 					],
@@ -182,7 +182,7 @@
 					"maxclass": "message",
 					"patching_rect": [
 						10.833,
-						196.583,
+						215.0,
 						54.167,
 						23.833
 					],
@@ -202,11 +202,11 @@
 					"maxclass": "newobj",
 					"patching_rect": [
 						10.833,
-						272.416,
+						290.83299999999997,
 						390.0,
 						23.833
 					],
-					"text": "lp.julie~ 0. 0. -1.8 0.",
+					"text": "lp.julie~ 0. 0. -1.8 0. 500.",
 					"fontname": "Arial",
 					"fontsize": 13.0,
 					"numinlets": 4,
@@ -223,7 +223,7 @@
 					"maxclass": "ezdac~",
 					"patching_rect": [
 						10.833,
-						352.58299999999997,
+						371.0,
 						48.75,
 						48.75
 					],
@@ -237,7 +237,7 @@
 					"maxclass": "newobj",
 					"patching_rect": [
 						10.833,
-						315.75,
+						334.16600000000005,
 						65.0,
 						23.833
 					],
@@ -257,7 +257,7 @@
 					"maxclass": "newobj",
 					"patching_rect": [
 						86.667,
-						315.75,
+						334.16600000000005,
 						65.0,
 						23.833
 					],
@@ -277,7 +277,7 @@
 					"maxclass": "comment",
 					"patching_rect": [
 						67.167,
-						365.58299999999997,
+						384.0,
 						108.333,
 						22.75
 					],
@@ -301,12 +301,18 @@
 					"maxclass": "scope~",
 					"patching_rect": [
 						184.167,
-						348.25,
+						366.66600000000005,
 						238.333,
 						119.167
 					],
 					"numinlets": 2,
-					"numoutlets": 0
+					"numoutlets": 0,
+					"range": [
+						-2.0,
+						2.0
+					],
+					"calccount": 16,
+					"bufsize": 128
 				}
 			},
 			{
@@ -315,7 +321,7 @@
 					"maxclass": "comment",
 					"patching_rect": [
 						433.333,
-						196.583,
+						215.0,
 						325.0,
 						22.75
 					],
@@ -340,7 +346,7 @@
 					"maxclass": "message",
 					"patching_rect": [
 						433.333,
-						222.583,
+						241.0,
 						119.167,
 						23.833
 					],
@@ -360,7 +366,7 @@
 					"maxclass": "comment",
 					"patching_rect": [
 						559.0,
-						223.666,
+						242.083,
 						253.5,
 						22.75
 					],
@@ -384,7 +390,7 @@
 					"maxclass": "message",
 					"patching_rect": [
 						433.333,
-						250.75,
+						269.166,
 						119.167,
 						23.833
 					],
@@ -404,11 +410,11 @@
 					"maxclass": "comment",
 					"patching_rect": [
 						559.0,
-						251.833,
+						270.25,
 						253.5,
 						22.75
 					],
-					"text": "period 4: a quarter of the sample rate",
+					"text": "period 4: a tone (base freq. / 4)",
 					"fontname": "Arial",
 					"fontsize": 13.0,
 					"numinlets": 1,
@@ -428,7 +434,7 @@
 					"maxclass": "message",
 					"patching_rect": [
 						433.333,
-						278.916,
+						297.33299999999997,
 						119.167,
 						23.833
 					],
@@ -448,11 +454,11 @@
 					"maxclass": "comment",
 					"patching_rect": [
 						559.0,
-						280.0,
+						298.41600000000005,
 						253.5,
 						22.75
 					],
-					"text": "period 3 (\"rabbit\")",
+					"text": "\"rabbit\": a tone (base freq. / 3)",
 					"fontname": "Arial",
 					"fontsize": 13.0,
 					"numinlets": 1,
@@ -472,7 +478,7 @@
 					"maxclass": "message",
 					"patching_rect": [
 						433.333,
-						307.08299999999997,
+						325.5,
 						119.167,
 						23.833
 					],
@@ -492,11 +498,11 @@
 					"maxclass": "comment",
 					"patching_rect": [
 						559.0,
-						308.16600000000005,
+						326.58299999999997,
 						253.5,
 						22.75
 					],
-					"text": "chaotic bands",
+					"text": "chaotic bands: a rough tone",
 					"fontname": "Arial",
 					"fontsize": 13.0,
 					"numinlets": 1,
@@ -516,7 +522,7 @@
 					"maxclass": "message",
 					"patching_rect": [
 						433.333,
-						335.25,
+						353.66600000000005,
 						119.167,
 						23.833
 					],
@@ -536,7 +542,7 @@
 					"maxclass": "comment",
 					"patching_rect": [
 						559.0,
-						336.33299999999997,
+						354.75,
 						253.5,
 						22.75
 					],
@@ -557,12 +563,314 @@
 			{
 				"box": {
 					"id": "obj-25",
+					"maxclass": "comment",
+					"patching_rect": [
+						433.333,
+						390.5,
+						325.0,
+						22.75
+					],
+					"text": "Base frequency (steps per second):",
+					"fontname": "Arial",
+					"fontsize": 14.083,
+					"numinlets": 1,
+					"numoutlets": 0,
+					"linecount": 1,
+					"fontface": 1,
+					"textcolor": [
+						0.870588235294118,
+						0.870588235294118,
+						0.870588235294118,
+						1.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-26",
+					"maxclass": "flonum",
+					"patching_rect": [
+						433.333,
+						416.5,
+						75.833,
+						23.833
+					],
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						"bang"
+					],
+					"parameter_enable": 0,
+					"minimum": 0.0
+				}
+			},
+			{
+				"box": {
+					"id": "obj-27",
+					"maxclass": "message",
+					"patching_rect": [
+						520.0,
+						416.5,
+						54.167,
+						23.833
+					],
+					"text": "500.",
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-28",
+					"maxclass": "message",
+					"patching_rect": [
+						580.667,
+						416.5,
+						54.167,
+						23.833
+					],
+					"text": "2000.",
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-29",
+					"maxclass": "message",
+					"patching_rect": [
+						641.333,
+						416.5,
+						54.167,
+						23.833
+					],
+					"text": "0.",
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-30",
+					"maxclass": "comment",
+					"patching_rect": [
+						702.0,
+						417.58299999999997,
+						108.333,
+						22.75
+					],
+					"text": "0: every sample",
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"numinlets": 1,
+					"numoutlets": 0,
+					"linecount": 1,
+					"textcolor": [
+						0.870588235294118,
+						0.870588235294118,
+						0.870588235294118,
+						1.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-31",
+					"maxclass": "message",
+					"patching_rect": [
+						433.333,
+						444.66600000000005,
+						75.833,
+						23.833
+					],
+					"text": "freq $1",
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-32",
+					"maxclass": "message",
+					"patching_rect": [
+						433.333,
+						472.83299999999997,
+						75.833,
+						23.833
+					],
+					"text": "interp 1",
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-33",
+					"maxclass": "comment",
+					"patching_rect": [
+						515.667,
+						473.91600000000005,
+						260.0,
+						22.75
+					],
+					"text": "lines between the values (default)",
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"numinlets": 1,
+					"numoutlets": 0,
+					"linecount": 1,
+					"textcolor": [
+						0.870588235294118,
+						0.870588235294118,
+						0.870588235294118,
+						1.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-34",
+					"maxclass": "message",
+					"patching_rect": [
+						433.333,
+						501.0,
+						75.833,
+						23.833
+					],
+					"text": "interp 0",
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-35",
+					"maxclass": "comment",
+					"patching_rect": [
+						515.667,
+						502.08299999999997,
+						260.0,
+						22.75
+					],
+					"text": "hold each value (steps)",
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"numinlets": 1,
+					"numoutlets": 0,
+					"linecount": 1,
+					"textcolor": [
+						0.870588235294118,
+						0.870588235294118,
+						0.870588235294118,
+						1.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-36",
+					"maxclass": "newobj",
+					"patching_rect": [
+						552.5,
+						444.66600000000005,
+						119.167,
+						23.833
+					],
+					"text": "loadmess set 500.",
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"hidden": 1
+				}
+			},
+			{
+				"box": {
+					"id": "obj-37",
+					"maxclass": "newobj",
+					"patching_rect": [
+						520.0,
+						444.66600000000005,
+						173.333,
+						23.833
+					],
+					"text": "if $f1 > 0. then 16 else 2",
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"hidden": 1
+				}
+			},
+			{
+				"box": {
+					"id": "obj-38",
+					"maxclass": "message",
+					"patching_rect": [
+						704.167,
+						444.66600000000005,
+						97.5,
+						23.833
+					],
+					"text": "calccount $1",
+					"fontname": "Arial",
+					"fontsize": 13.0,
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"hidden": 1
+				}
+			},
+			{
+				"box": {
+					"id": "obj-39",
 					"maxclass": "panel",
 					"patching_rect": [
 						5.417,
-						499.91600000000005,
+						540.0,
 						812.5,
-						287.387
+						342.767
 					],
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -578,11 +886,11 @@
 			},
 			{
 				"box": {
-					"id": "obj-26",
+					"id": "obj-40",
 					"maxclass": "comment",
 					"patching_rect": [
 						15.167,
-						508.58299999999997,
+						548.666,
 						325.0,
 						22.75
 					],
@@ -603,20 +911,20 @@
 			},
 			{
 				"box": {
-					"id": "obj-27",
+					"id": "obj-41",
 					"maxclass": "comment",
 					"patching_rect": [
 						15.167,
-						530.25,
+						570.333,
 						780.0,
-						22.75
+						41.167
 					],
-					"text": "z0 real, z0 imaginary, c real, c imaginary (all optional, default 0).",
+					"text": "z0 real, z0 imaginary, c real, c imaginary, base frequency in Hz (all optional, default 0), interpolation (0 or 1, default 1).",
 					"fontname": "Arial",
 					"fontsize": 13.0,
 					"numinlets": 1,
 					"numoutlets": 0,
-					"linecount": 1,
+					"linecount": 2,
 					"textcolor": [
 						0.870588235294118,
 						0.870588235294118,
@@ -627,11 +935,11 @@
 			},
 			{
 				"box": {
-					"id": "obj-28",
+					"id": "obj-42",
 					"maxclass": "comment",
 					"patching_rect": [
 						15.167,
-						563.876,
+						622.42,
 						325.0,
 						22.75
 					],
@@ -652,15 +960,15 @@
 			},
 			{
 				"box": {
-					"id": "obj-29",
+					"id": "obj-43",
 					"maxclass": "comment",
 					"patching_rect": [
 						15.167,
-						585.543,
+						644.086,
 						780.0,
 						59.583
 					],
-					"text": "All four take floats or signals. Left: real part of z0 (a float also restarts at z0), 2nd: imaginary part of z0, 3rd: real part of c, 4th: imaginary part of c. A signal in one of the z0 inlets replaces that part of z at every sample, so the object becomes a waveshaper.",
+					"text": "All four take floats or signals. Left: real part of z0 (a float also restarts at z0), 2nd: imaginary part of z0, 3rd: real part of c, 4th: imaginary part of c. A signal in one of the z0 inlets replaces that part of z at every step, so the object becomes a waveshaper.",
 					"fontname": "Arial",
 					"fontsize": 13.0,
 					"numinlets": 1,
@@ -676,11 +984,11 @@
 			},
 			{
 				"box": {
-					"id": "obj-30",
+					"id": "obj-44",
 					"maxclass": "comment",
 					"patching_rect": [
 						15.167,
-						656.0899999999999,
+						714.6329999999999,
 						325.0,
 						22.75
 					],
@@ -701,20 +1009,20 @@
 			},
 			{
 				"box": {
-					"id": "obj-31",
+					"id": "obj-45",
 					"maxclass": "comment",
 					"patching_rect": [
 						15.167,
-						677.756,
+						736.3,
 						780.0,
-						22.75
+						41.167
 					],
-					"text": "reset (start again at z0), tattle (or double-click), plus the common Litter Power messages.",
+					"text": "freq (base frequency in Hz; 0 = one step per sample) and interp (0 = hold each value, 1 = draw lines), both since 2026. reset (start again at z0), tattle (or double-click), plus the common Litter Power messages.",
 					"fontname": "Arial",
 					"fontsize": 13.0,
 					"numinlets": 1,
 					"numoutlets": 0,
-					"linecount": 1,
+					"linecount": 2,
 					"textcolor": [
 						0.870588235294118,
 						0.870588235294118,
@@ -725,11 +1033,11 @@
 			},
 			{
 				"box": {
-					"id": "obj-32",
+					"id": "obj-46",
 					"maxclass": "comment",
 					"patching_rect": [
 						15.167,
-						711.3829999999999,
+						788.386,
 						325.0,
 						22.75
 					],
@@ -750,20 +1058,20 @@
 			},
 			{
 				"box": {
-					"id": "obj-33",
+					"id": "obj-47",
 					"maxclass": "comment",
 					"patching_rect": [
 						15.167,
-						733.05,
+						810.053,
 						780.0,
-						41.167
+						59.583
 					],
-					"text": "When the orbit escapes (|z| > 2) it would run away to infinity. Since 2026 lp.julie~ then starts again at z0, so the output stays within about +/- 2; turn the level down.",
+					"text": "When the orbit escapes (|z| > 2) it would run away to infinity. Since 2026 lp.julie~ then starts again at z0, so the output stays within about +/- 2; turn the level down. With a real c and a real z0 the imaginary part stays 0, so the right channel is silent; the \"rabbit\" uses both.",
 					"fontname": "Arial",
 					"fontsize": 13.0,
 					"numinlets": 1,
 					"numoutlets": 0,
-					"linecount": 2,
+					"linecount": 3,
 					"textcolor": [
 						0.870588235294118,
 						0.870588235294118,
@@ -774,11 +1082,11 @@
 			},
 			{
 				"box": {
-					"id": "obj-34",
+					"id": "obj-48",
 					"maxclass": "comment",
 					"patching_rect": [
 						10.833,
-						798.136,
+						893.6,
 						801.667,
 						41.167
 					],
@@ -798,7 +1106,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-35",
+					"id": "obj-49",
 					"maxclass": "live.line",
 					"numinlets": 1,
 					"numoutlets": 0,
@@ -812,7 +1120,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-36",
+					"id": "obj-50",
 					"maxclass": "message",
 					"text": "lpo",
 					"hidden": 1,
@@ -833,7 +1141,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-37",
+					"id": "obj-51",
 					"maxclass": "newobj",
 					"text": "lp.mrsnorris",
 					"hidden": 1,
@@ -854,7 +1162,7 @@
 			},
 			{
 				"box": {
-					"id": "obj-38",
+					"id": "obj-52",
 					"maxclass": "ubutton",
 					"numinlets": 1,
 					"numoutlets": 4,
@@ -1033,14 +1341,85 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-38",
+						"obj-27",
 						0
 					],
 					"destination": [
-						"obj-36",
+						"obj-26",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-28",
 						0
 					],
-					"hidden": 1
+					"destination": [
+						"obj-26",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-29",
+						0
+					],
+					"destination": [
+						"obj-26",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-26",
+						0
+					],
+					"destination": [
+						"obj-31",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-31",
+						0
+					],
+					"destination": [
+						"obj-8",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-32",
+						0
+					],
+					"destination": [
+						"obj-8",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-34",
+						0
+					],
+					"destination": [
+						"obj-8",
+						0
+					]
 				}
 			},
 			{
@@ -1050,7 +1429,72 @@
 						0
 					],
 					"destination": [
+						"obj-26",
+						0
+					],
+					"hidden": 1
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-26",
+						0
+					],
+					"destination": [
 						"obj-37",
+						0
+					],
+					"hidden": 1
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-37",
+						0
+					],
+					"destination": [
+						"obj-38",
+						0
+					],
+					"hidden": 1
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-38",
+						0
+					],
+					"destination": [
+						"obj-13",
+						0
+					],
+					"hidden": 1
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-52",
+						0
+					],
+					"destination": [
+						"obj-50",
+						0
+					],
+					"hidden": 1
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-50",
+						0
+					],
+					"destination": [
+						"obj-51",
 						0
 					],
 					"hidden": 1

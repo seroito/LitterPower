@@ -89,8 +89,8 @@ class Help(Patch):
     def ezdac(self, x, y):
         return self.box('ezdac~', x, y, 45.0, 45.0, numinlets=2, numoutlets=0)
 
-    def scope(self, x, y, w=220.0, h=110.0):
-        return self.box('scope~', x, y, w, h, numinlets=2, numoutlets=0)
+    def scope(self, x, y, w=220.0, h=110.0, **kw):
+        return self.box('scope~', x, y, w, h, numinlets=2, numoutlets=0, **kw)
 
     def msgs(self, x, y, items, target, inlet=0, mw=150.0, lw=None):
         """A column of message boxes with labels, all connected to target. Returns y."""
@@ -118,6 +118,36 @@ class Help(Patch):
             self.connect(scope_src[0], scope_src[1], sc, 0)
             return y + 150.0
         return y + 90.0
+
+
+    def base_freq(self, x, y, obj, scope, value='500.'):
+        """Controls for the base frequency of lp.julie~/lp.fiana~ (messages freq and interp).
+        The object starts with `value` as its argument; the number box only shows it. scope~
+        draws one extreme value per calccount samples, so it must look more closely when the
+        map takes a step every sample. Returns the y below."""
+        y = self.heading(x, y, 'Base frequency (steps per second):')
+        num = self.flonum(x, y, 70.0, minimum=0.0)
+        for k, text in enumerate(('500.', '2000.', '0.')):
+            m = self.msg(x + 80.0 + k * 56.0, y, 50.0, text)
+            self.connect(m, 0, num, 0)
+        self.comment(x + 80.0 + 3 * 56.0, y + 1.0, 100.0, '0: every sample')
+        msg = self.msg(x, y + 26.0, 70.0, 'freq $1')
+        self.connect(num, 0, msg, 0)
+        self.connect(msg, 0, obj, 0)
+        for k, (text, label) in enumerate((('interp 1', 'lines between the values (default)'),
+                                           ('interp 0', 'hold each value (steps)'))):
+            m = self.msg(x, y + 52.0 + k * 26.0, 70.0, text)
+            self.comment(x + 76.0, y + 53.0 + k * 26.0, 240.0, label)
+            self.connect(m, 0, obj, 0)
+        load = self.obj(x + 110.0, y + 26.0, 110.0, 'loadmess set ' + value, 1, 1, [''], hidden=1)
+        cond = self.obj(x + 80.0, y + 26.0, 160.0, 'if $f1 > 0. then 16 else 2', 1, 1, [''],
+                        hidden=1)
+        calc = self.msg(x + 250.0, y + 26.0, 90.0, 'calccount $1', hidden=1)
+        self.connect(load, 0, num, 0, hidden=1)
+        self.connect(num, 0, cond, 0, hidden=1)
+        self.connect(cond, 0, calc, 0, hidden=1)
+        self.connect(calc, 0, scope, 0, hidden=1)
+        return y + 104.0
 
 
 # --------------------------------------------------------------------------------------
@@ -187,38 +217,46 @@ def julie():
 def julie_tilde():
     p = Help(W, 700.0)
     y = p.head('lp.julie~', 'Julia set iteration at audio rate',
-               'lp.julie~ computes the quadratic map z′ = z² + c once per sample. The '
-               'real part comes out of the left outlet, the imaginary part out of the right one. '
-               'Because one step takes one sample, cycles become tones relative to the sample '
-               'rate (period 2 = half the sample rate, period 3 = a third) and chaotic values '
-               'become noise.')
+               'lp.julie~ computes the quadratic map z′ = z² + c, one step per cycle of its '
+               'base frequency, and draws lines between the values. The real part comes out of '
+               'the left outlet, the imaginary part out of the right one. Cycles become tones '
+               '(period 4 at 500 Hz = 125 Hz), chaotic values noise. With base frequency 0 (the '
+               'default) it takes one step per sample: most of the sound is then too high to '
+               'hear.')
     up = p.obj(10.0, y + 30.0, 120.0, 'unpack 0. 0.', 1, 2, ['float', 'float'])
     p.comment(140.0, y + 30.0, 240.0, '<- c (real, imaginary)')
     reset = p.msg(10.0, y, 50.0, 'reset')
-    obj = p.obj(10.0, y + 70.0, 360.0, 'lp.julie~ 0. 0. -1.8 0.', 4, 2, ['signal', 'signal'])
+    obj = p.obj(10.0, y + 70.0, 360.0, 'lp.julie~ 0. 0. -1.8 0. 500.', 4, 2, ['signal', 'signal'])
     p.connect(reset, 0, obj, 0)
     p.connect(up, 0, obj, 2)
     p.connect(up, 1, obj, 3)
-    p.audio_out(10.0, y + 110.0, [(obj, 0), (obj, 1)], scope_src=(obj, 0))
+    p.audio_out(10.0, y + 110.0, [(obj, 0), (obj, 1)])
+    # 16 x 128 samples wide: about 20 steps at 500 Hz
+    scope = p.scope(170.0, y + 140.0, range=[-2.0, 2.0], calccount=16, bufsize=128)
+    p.connect(obj, 0, scope, 0)
 
     yy = p.heading(COL2, y, 'c (real, imaginary):')
     yy = p.msgs(COL2, yy, [('-1.8 0.', 'chaotic: noise'),
-                           ('-1.3 0.', 'period 4: a quarter of the sample rate'),
-                           ('-0.123 0.745', 'period 3 ("rabbit")'),
-                           ('-1.4 0.', 'chaotic bands'),
+                           ('-1.3 0.', 'period 4: a tone (base freq. / 4)'),
+                           ('-0.123 0.745', '"rabbit": a tone (base freq. / 3)'),
+                           ('-1.4 0.', 'chaotic bands: a rough tone'),
                            ('0.3 0.', 'escapes and restarts: a buzz')], up, mw=110.0)
+    yy = p.base_freq(COL2, yy + 8.0, obj, scope)
     y = max(y + 270.0, yy) + 10.0
     y = p.info(y, [
-        ('Arguments', 'z0 real, z0 imaginary, c real, c imaginary (all optional, default 0).'),
+        ('Arguments', 'z0 real, z0 imaginary, c real, c imaginary, base frequency in Hz (all '
+                      'optional, default 0), interpolation (0 or 1, default 1).'),
         ('Inlets', 'All four take floats or signals. Left: real part of z0 (a float also '
                    'restarts at z0), 2nd: imaginary part of z0, 3rd: real part of c, 4th: '
                    'imaginary part of c. A signal in one of the z0 inlets replaces that part '
-                   'of z at every sample, so the object becomes a waveshaper.'),
-        ('Messages', 'reset (start again at z0), tattle (or double-click), plus the common '
+                   'of z at every step, so the object becomes a waveshaper.'),
+        ('Messages', 'freq (base frequency in Hz; 0 = one step per sample) and interp (0 = hold '
+                     'each value, 1 = draw lines), both since 2026. reset (start again at z0), tattle (or double-click), plus the common '
                      'Litter Power messages.'),
         ('Note', 'When the orbit escapes (|z| > 2) it would run away to infinity. Since 2026 '
                  'lp.julie~ then starts again at z0, so the output stays within about +/- 2; '
-                 'turn the level down.'),
+                 'turn the level down. With a real c and a real z0 the imaginary part stays 0, so '
+                 'the right channel is silent; the "rabbit" uses both.'),
     ])
     p.foot(y)
     return p
@@ -303,32 +341,49 @@ def lana():
 def fiana():
     p = Help(W, 700.0)
     y = p.head('lp.fiana~', 'Latoocarfian attractor at audio rate',
-               'lp.fiana~ computes the Latoocarfian map once per sample: '
-               'x′ = A(a·y) + c·B(a·x), y′ = C(b·x) + d·D(b·y), '
+               'lp.fiana~ computes the Latoocarfian map, one step per cycle of its base '
+               'frequency, and draws lines between the values: x′ = A(a·y) + c·B(a·x), y′ = C(b·x) + d·D(b·y), '
                'with the functions A to D (sin by default). x comes out of the left outlet, y '
                'out of the right one. Most parameter sets give noise with a character of its '
-               'own; some give cycles (tones).')
+               'own; some give cycles (tones). With base frequency 0 (the default) it takes one '
+               'step per sample.')
     p.comment(10.0, y, 300.0, 'a, b, c, d:')
     nums = [p.flonum(10.0 + k * 70.0, y + 24.0, 64.0) for k in range(4)]
-    obj = p.obj(10.0, y + 90.0, 380.0, 'lp.fiana~ ' + LANA_ARGS, 5, 2, ['signal', 'signal'])
+    obj = p.obj(10.0, y + 90.0, 380.0, 'lp.fiana~ ' + LANA_ARGS + ' 0.1 0.1 500.', 5, 2,
+                ['signal', 'signal'])
     for k, n in enumerate(nums):
         p.connect(n, 0, obj, k + 1)
-    p.audio_out(10.0, y + 130.0, [(obj, 0), (obj, 1)], gain='0.1', scope_src=(obj, 0))
+    # Some functions (tan, recip, ident ...) reach values of thousands: a limiter before the gain
+    limi = p.obj(10.0, y + 156.0, 130.0, 'limi~ 2', 2, 2, ['signal', 'signal'])
+    for k in (0, 1):
+        g = p.obj(10.0 + k * 70.0, y + 130.0, 60.0, '*~ 0.5', 2, 1, ['signal'])
+        p.connect(obj, k, g, 0)
+        p.connect(g, 0, limi, k)
+    p.comment(150.0, y + 157.0, 200.0, '<- keeps the level below 1')
+    p.audio_out(10.0, y + 182.0, [(limi, 0), (limi, 1)])
+    scope = p.scope(170.0, y + 212.0, range=[-1.0, 1.0], calccount=16, bufsize=128)
+    p.connect(limi, 0, scope, 0)
 
     yy = p.heading(COL2, y, 'Messages (left inlet):')
-    yy = p.msgs(COL2, yy, [('bang', 'new random parameters, restart'),
+    yy = p.msgs(COL2, yy, [('bang', 'restart (random if not set)'),
                            ('reset', 'restart at x0 y0'),
                            ('0.1 0.1', 'list: set x0 y0'),
                            ('sin', 'function for A, B, C and D'),
                            ('cos', ''),
                            ('sinpi', 'sin(π·x)'),
                            ('tanh', ''),
+                           ('exp', 'runs away and restarts: a tone'),
+                           ('sinh', 'the same'),
+                           ('tan', 'very large values: hear the limiter'),
                            ('tattle', 'print the state')], obj, mw=100.0)
-    y = max(y + 290.0, yy) + 10.0
+    yy = p.base_freq(COL2, yy + 8.0, obj, scope)
+    y = max(y + 340.0, yy) + 10.0
     y = p.info(y, [
         ('Arguments', 'As for lp.lana: up to four function names, then up to six numbers '
                       '(one: a, b, c and d; two: b and d; three: c; four: d; five: x0 and y0; '
-                      'six: y0). Without numbers the parameters and the start are random.'),
+                      'six: y0). Without numbers the parameters and the start are random. '
+                      'Since 2026 a seventh number is the base frequency in Hz (default 0 = one '
+                      'step per sample) and an eighth the interpolation (0 or 1, default 1).'),
         ('Inlets', 'Left: messages, and a float sets a, b, c and d together. Inlets 2 to 5: '
                    'a, b, c and d (floats). Function names work as in lp.lana: left inlet = all '
                    'four functions, inlets 2 to 5 = A, B, C or D.'),
@@ -336,7 +391,11 @@ def fiana():
                       '+/- (1 + |c|) and +/- (1 + |d|); tan, exp, recip and the like can '
                       'produce very large values. When |x| or |y| exceeds 1e6 or is not a '
                       'number, the orbit starts again at x0 y0 (since 2026; before, the signal '
-                      'became inf or NaN or fell silent).'),
+                      'became inf or NaN or fell silent). With exp and sinh this happens after '
+                      'a few steps, so you hear a tone; at one step per sample it is too high to '
+                      'hear. log, sqrt, sqr, zero and one settle on a constant value: silence.'),
+        ('freq, interp', 'freq sets the base frequency in Hz (0 = one step per sample), interp '
+                         'how the values are joined (0 = hold each value, 1 = draw lines).'),
         ('bang', 'Chooses new random values for the parameters and the starting point that '
                  'were never set, then restarts. reset restarts without changing anything.'),
     ])

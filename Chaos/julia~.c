@@ -30,6 +30,7 @@
 
 #include "LitterLib.h"	// Also #includes MaxUtils.h, ext.h
 #include "z_dsp.h"
+#include "LitterBaseFreq.h"
 
 
 #pragma mark Constants
@@ -78,6 +79,7 @@ typedef struct {
 					z0Imag,
 					cReal,			// Offset parameter
 					cImag;
+	tLitterBaseFreq	base;			// Base frequency (2026): steps per second, interpolation
 	} tJulie;
 
 
@@ -97,6 +99,8 @@ void*	NewJulie(Symbol*, short, Atom*);
 	// Object message functions
 static void DoFloat(tJulie*, double);
 static void DoReset(tJulie*);
+static void DoFreq(tJulie*, double);
+static void DoInterp(tJulie*, long);
 static void DoTattle(tJulie*);
 static void	DoAssist(tJulie*, void* , long , long , char*);
 static void	DoInfo(tJulie*);
@@ -105,6 +109,7 @@ static void	DoInfo(tJulie*);
 static void	BuildDSPChain(tJulie*, t_object*, short*, double, long, long);
 static void	PerformJulieDynamic(tJulie*, t_object*, double**, long, double**, long, long, long, void*);
 static void	PerformJulieStatic(tJulie*, t_object*, double**, long, double**, long, long, long, void*);
+static void	PerformJulieBase(tJulie*, double**, double**, long, intptr_t, double);
 
 
 #pragma mark -
@@ -138,6 +143,8 @@ void ext_main(void* r)
 										//						2. Imaginary component of z[0]
 										//						3. Real component of offset param
 										// 						4. Imag. comp. of offset param
+										//						5. Base frequency (2026)
+										//						6. Interpolation 0/1 (2026)
 			0);							// Amazingly, Max cannot handle fourfold A_DEFFLOAT
 										// in an argument list.
 	
@@ -146,6 +153,8 @@ void ext_main(void* r)
 	// Messages
 	class_addmethod(gObjectClass, (method) DoFloat, "float", A_FLOAT, 0);
 	class_addmethod(gObjectClass, (method) DoReset,	"reset",	A_NOTHING);
+	class_addmethod(gObjectClass, (method) DoFreq,	"freq",		A_FLOAT, 0);
+	class_addmethod(gObjectClass, (method) DoInterp,	"interp",	A_LONG, 0);
 	
 	class_addmethod(gObjectClass, (method) DoTattle,	"dblclick",	A_CANT, 0);
 	class_addmethod(gObjectClass, (method) DoTattle,	"tattle",	A_NOTHING);
@@ -182,13 +191,23 @@ NewJulie(
 	double	z0Real	= 0.0, 
 			z0Imag	= 0.0, 
 			cReal	= 0.0, 
-			cImag	= 0.0;
+			cImag	= 0.0,
+			freq	= 0.0,
+			interp	= 1.0;
 	
 	// Take all initialization arguments as passed to us.
 	// This is a little dull for the Julia set, but there is no "natural" alternative
 	switch (iArgC) {
 		default:
 			error("%s: ignoring spurious arguments", kClassName);
+			// fall into next case...
+		case 6:
+			if ( ParseAtom(iArgV + 5, false, true, 0, NIL, kClassName) )
+				interp = iArgV[5].a_w.w_float;
+			// fall into next case...
+		case 5:
+			if ( ParseAtom(iArgV + 4, false, true, 0, NIL, kClassName) )
+				freq = iArgV[4].a_w.w_float;
 			// fall into next case...
 		case 4:
 			if ( ParseAtom(iArgV + 3, false, true, 0, NIL, kClassName) )
@@ -228,6 +247,9 @@ NewJulie(
 					= z0Imag;
 	me->cReal		= cReal;
 	me->cImag		= cImag;
+	BaseFreqInit(&me->base, z0Real, z0Imag);
+	DoFreq(me, freq);
+	DoInterp(me, interp != 0.0);
 	
 	//
 	// All done
@@ -303,6 +325,23 @@ DoReset(
 
 /******************************************************************************************
  *
+ *	DoFreq(me, iFreq)
+ *	DoInterp(me, iInterp)
+ *
+ *	Base frequency in Hz (0 = one step per sample, the default) and interpolation between
+ *	the steps (0 = none, 1 = linear). Added in 2026.
+ *
+ ******************************************************************************************/
+
+void DoFreq(tJulie* me, double iFreq)
+	{ BaseFreqSet(&me->base, iFreq); }
+
+void DoInterp(tJulie* me, long iInterp)
+	{ me->base.interp = (iInterp != 0); }
+
+
+/******************************************************************************************
+ *
  *	DoTattle(me)
  *
  *	Post state information
@@ -322,6 +361,10 @@ DoTattle(
 			me->cReal, me->cImag);
 	post("  Current point is: (%lf, %lf)",
 			me->zReal, me->zImag);
+	if (me->base.freq > 0.0)
+		post("  Base frequency is: %lf Hz, %s interpolation",
+				me->base.freq, me->base.interp ? "linear" : "no");
+	else post("  Base frequency is: 0 (one step per sample)");
 	}
 
 
@@ -364,7 +407,9 @@ BuildDSPChain(
 	long		iFlags)
 	
 	{
-	#pragma unused(iSampleRate, iMaxVectorSize, iFlags)
+	#pragma unused(iMaxVectorSize, iFlags)
+	
+	me->base.sampleRate = iSampleRate;
 	
 	if ( iConnectCounts[inletZ0Real] || iConnectCounts[inletZ0Imag]
 			|| iConnectCounts[inletCReal] || iConnectCounts[inletCImag] ) {
@@ -383,6 +428,64 @@ BuildDSPChain(
 	
 	}
 	
+
+/******************************************************************************************
+ *
+ *	PerformJulieBase(me, iIns, iOuts, iVecSize, iConnected, iIncr)
+ *
+ *	Both versions below come here when there is a base frequency: one step of the map per
+ *	iIncr samples instead of one per sample, interpolated. Signals at the inlets are read
+ *	at the samples where a step is due.
+ *
+ ******************************************************************************************/
+
+void
+PerformJulieBase(
+	tJulie*		me,
+	double**	iIns,
+	double**	iOuts,
+	long		iVecSize,
+	intptr_t	iConnected,
+	double		iIncr)
+	
+	{
+	tLitterBaseFreq	base	= me->base;				// Work on a copy, store the state below
+	const long		interp	= LitterReadOnce(long, me->base.interp);
+	double			zReal	= me->zReal,
+					zImag	= me->zImag;
+	long			k;
+	
+	for (k = 0; k < iVecSize; k += 1) {
+		if (BaseFreqDue(&base)) {
+			double	r	= (iConnected & (1 << inletZ0Real)) ? iIns[inletZ0Real][k] : zReal,
+					i	= (iConnected & (1 << inletZ0Imag)) ? iIns[inletZ0Imag][k] : zImag,
+					cr	= (iConnected & (1 << inletCReal)) ? iIns[inletCReal][k] : me->cReal,
+					ci	= (iConnected & (1 << inletCImag)) ? iIns[inletCImag][k] : me->cImag;
+			
+			zReal = r * r - i * i + cr;
+			zImag = 2 * r * i + ci;
+			if ( !(zReal * zReal + zImag * zImag <= kEscape) ) {
+				zReal = me->z0Real;
+				zImag = me->z0Imag;
+				}
+			BaseFreqPush(&base, zReal, zImag);
+			}
+		// The inlets and outlets may share memory, so write only after reading
+		iOuts[0][k] = BaseFreqValue(&base, 0, interp);
+		iOuts[1][k] = BaseFreqValue(&base, 1, interp);
+		BaseFreqAdvance(&base, iIncr);
+		}
+	
+	me->zReal		= zReal;
+	me->zImag		= zImag;
+	me->base.phase	= base.phase;
+	for (k = 0; k < 2; k += 1) {
+		me->base.from[k]	= base.from[k];
+		me->base.to[k]		= base.to[k];
+		}
+	
+	}
+
 
 /******************************************************************************************
  *
@@ -408,7 +511,7 @@ PerformJulieStatic(
 	void*		iUserParam)
 	
 	{
-	#pragma unused(iDSP64, iIns, iInCount, iOutCount, iFlags, iUserParam)
+	#pragma unused(iDSP64, iInCount, iOutCount, iFlags, iUserParam)
 	
 	long			vecSize	= iVecSize;
 	tSampleVector	outReal	= iOuts[0],
@@ -417,8 +520,15 @@ PerformJulieStatic(
 					curImag,
 					cReal,
 					cImag;
+	double			incr;
 	
 	if (me->coreObject.z_disabled || vecSize <= 0) return;
+	
+	incr = BaseFreqIncrement(&me->base);
+	if (incr > 0.0) {
+		PerformJulieBase(me, iIns, iOuts, vecSize, 0, incr);
+		return;
+		}
 	
 	// Copy parameters into registers
 	curReal	= me->zReal;
@@ -446,6 +556,7 @@ PerformJulieStatic(
 	// Save last values produced
 	me->zReal = curReal;
 	me->zImag = curImag;
+	BaseFreqRestart(&me->base, curReal, curImag);		// For a later base frequency
 	
 	}
 
@@ -477,8 +588,15 @@ PerformJulieDynamic(
 					zImag,
 					cReal,
 					cImag;
+	double			incr;
 	
 	if (me->coreObject.z_disabled || vecSize <= 0) return;
+	
+	incr = BaseFreqIncrement(&me->base);
+	if (incr > 0.0) {
+		PerformJulieBase(me, iIns, iOuts, vecSize, connected, incr);
+		return;
+		}
 	
 	// Copy parameters into registers
 	zReal	= me->zReal;
@@ -508,5 +626,6 @@ PerformJulieDynamic(
 	// Save last values produced
 	me->zReal = zReal;
 	me->zImag = zImag;
+	BaseFreqRestart(&me->base, zReal, zImag);			// For a later base frequency
 	
 	}

@@ -122,16 +122,17 @@ class Patch:
         return self.box('comment', x, y, w, lines * 17.0 + 4.0, text=text, fontname=FONT,
                         fontsize=size, numinlets=1, numoutlets=0, linecount=lines, **kw)
 
-    def obj(self, x, y, w, text, nin, nout, outtypes):
+    def obj(self, x, y, w, text, nin, nout, outtypes, **kw):
         return self.box('newobj', x, y, w, 22.0, text=text, fontname=FONT, fontsize=12.0,
-                        numinlets=nin, numoutlets=nout, outlettype=outtypes)
+                        numinlets=nin, numoutlets=nout, outlettype=outtypes, **kw)
 
-    def msg(self, x, y, w, text):
+    def msg(self, x, y, w, text, **kw):
         return self.box('message', x, y, w, 22.0, text=text, fontname=FONT, fontsize=12.0,
-                        numinlets=2, numoutlets=1, outlettype=[''])
+                        numinlets=2, numoutlets=1, outlettype=[''], **kw)
 
-    def connect(self, src, outlet, dst, inlet):
-        self.lines.append({'patchline': {'source': [src, outlet], 'destination': [dst, inlet]}})
+    def connect(self, src, outlet, dst, inlet, **kw):
+        self.lines.append({'patchline': dict({'source': [src, outlet],
+                                              'destination': [dst, inlet]}, **kw)})
 
     def header(self, name, title, intro):
         self.comment(10.0, 8.0, 400.0, name, size=24.0, fontface=1)

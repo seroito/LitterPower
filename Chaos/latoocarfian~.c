@@ -34,6 +34,7 @@
 #include "LitterLib.h"
 #include "MiscUtils.h"
 #include "Taus88.h"
+#include "LitterBaseFreq.h"
 
 
 #pragma mark Constants
@@ -130,6 +131,8 @@ typedef struct {
 	
 	Boolean			autoParam,
 					autoSeed;
+	
+	tLitterBaseFreq	base;						// Base frequency (2026)
 	} tfiana;
 
 
@@ -154,6 +157,8 @@ static void DoSeed(tfiana*, Symbol*, short, Atom*);		// List message is specific
 														// new initial coordinate
 static void DoSet(tfiana*, double, double);
 static void DoReset(tfiana*);
+static void DoFreq(tfiana*, double);
+static void DoInterp(tfiana*, long);
 
 	// Set functions (inlet 0 ==> global, else a specific slot
 static void	DoIdent(tfiana*);
@@ -214,6 +219,7 @@ void ext_main(void* r)
 			NIL,						// No menu function
 			A_GIMME,					// Arguments (all optional): 0 to 4 symbols,
 			0);							//	followed 0 to 6 floats (Why do I do this?)
+										//	A 7th and 8th: base frequency, interpolation (2026)
 		
 	class_dspinit(gObjectClass);
 
@@ -224,6 +230,8 @@ void ext_main(void* r)
 	class_addmethod(gObjectClass, (method) DoSeed,	"list",		A_GIMME, 0);
 	class_addmethod(gObjectClass, (method) DoSet,	"set",		A_FLOAT, A_FLOAT, 0);
 	class_addmethod(gObjectClass, (method) DoReset,	"reset",	A_NOTHING);
+	class_addmethod(gObjectClass, (method) DoFreq,	"freq",		A_FLOAT, 0);
+	class_addmethod(gObjectClass, (method) DoInterp,	"interp",	A_LONG, 0);
 	
 	class_addmethod(gObjectClass, (method) DoIdent,	"ident",	A_NOTHING);
 	class_addmethod(gObjectClass, (method) DoZero,	"zero",		A_NOTHING);
@@ -354,6 +362,7 @@ Newfiana(
 	me->fnD			= kDefFunc;
 	me->autoParam	= true;
 	me->autoSeed	= true;
+	BaseFreqInit(&me->base, me->x0, me->y0);
 	
 	//
 	// Parse and store arguments
@@ -422,12 +431,22 @@ Newfiana(
 					// Sixth float sets initial y
 					me->y = me->y0 = curAtom->a_w.w_float;
 					break;
+				case 7:
+					// Seventh float: base frequency (2026)
+					DoFreq(me, curAtom->a_w.w_float);
+					break;
+				case 8:
+					// Eighth float: interpolation (2026)
+					DoInterp(me, curAtom->a_w.w_float != 0.0);
+					break;
 				default:
 					// Any other value here is a user error
 					error("%s: too many numeric arguments", kClassName);
 				}													// END switch
 			}														// END if ... else
 		}															// END while
+	
+	BaseFreqRestart(&me->base, me->x0, me->y0);						// The arguments' start
 
 	//
 	// All done
@@ -520,7 +539,7 @@ static void DoInt(tfiana* me, long iVal)
 static void
 DoSeed(
 	tfiana*	me,
-	Symbol* unused	,					// This is always "list"
+	Symbol* unused	,					// "list" or "set"
 	short	iArgC,
 	Atom*	iArgV)
 	
@@ -534,7 +553,7 @@ DoSeed(
 		
 		}
 	
-	else error("%s: seed message requires two numeric values", kClassName);
+	else error("%s: list and set require two numeric values", kClassName);
 	
 	}
 	
@@ -558,6 +577,23 @@ DoReset(
 	me->y = me->y0;
 	}	
 	
+
+/******************************************************************************************
+ *
+ *	DoFreq(me, iFreq)
+ *	DoInterp(me, iInterp)
+ *
+ *	Base frequency in Hz (0 = one step per sample, the default) and interpolation between
+ *	the steps (0 = none, 1 = linear). Added in 2026.
+ *
+ ******************************************************************************************/
+
+static void DoFreq(tfiana* me, double iFreq)
+	{ BaseFreqSet(&me->base, iFreq); }
+
+static void DoInterp(tfiana* me, long iInterp)
+	{ me->base.interp = (iInterp != 0); }
+
 
 /******************************************************************************************
  *
@@ -637,6 +673,10 @@ DoTattle(
 			kFuncNames[me->fnA], me->a, me->b, kFuncNames[me->fnB], me->a);
 	post("    y' = %s(%lf y) + %lf %s(%lf x)",
 			kFuncNames[me->fnC], me->c, me->d, kFuncNames[me->fnD], me->c);
+	if (me->base.freq > 0.0)
+		post("  Base frequency: %lf Hz, %s interpolation",
+				me->base.freq, me->base.interp ? "linear" : "no");
+	else post("  Base frequency: 0 (one step per sample)");
 	
 	}
 
@@ -680,7 +720,9 @@ DoDSP(
 	long		iFlags)
 	
 	{
-	#pragma unused(iConnectCounts, iSampleRate, iMaxVectorSize, iFlags)
+	#pragma unused(iConnectCounts, iMaxVectorSize, iFlags)
+	
+	me->base.sampleRate = iSampleRate;
 	
 	dsp_add64(iDSP64, (t_object*) me, (t_perfroutine64) Performfiana, 0, NIL);
 	
@@ -737,7 +779,7 @@ Performfiana(
 	long			vecSize	= iVecSize;
 	tSampleVector	outX	= iOuts[0],
 					outY	= iOuts[1];
-	double			a, b, c, d, x, y;
+	double			a, b, c, d, x, y, incr;
 	tLatooFunc		fnA, fnB, fnC, fnD;
 	
 	if (me->coreObject.z_disabled || vecSize <= 0) return;
@@ -755,6 +797,41 @@ Performfiana(
 	fnB		= kFuncPtr[me->fnB];
 	fnC		= kFuncPtr[me->fnC];
 	fnD		= kFuncPtr[me->fnD];
+	
+	incr = BaseFreqIncrement(&me->base);
+	if (incr > 0.0) {
+		// One step of the map per 1/incr samples, interpolated (2026)
+		tLitterBaseFreq	base	= me->base;			// Work on a copy, store the state below
+		const long		interp	= LitterReadOnce(long, me->base.interp);
+		int				k;
+		
+		do {
+			if (BaseFreqDue(&base)) {
+				double xx = fnA(a*y) + c * fnB(a*x);
+				
+				y = fnC(b*x) + d * fnD(b*y);
+				x = xx;
+				if ( !(fabs(x) <= kRunaway && fabs(y) <= kRunaway) ) {
+					x = me->x0;
+					y = me->y0;
+					}
+				BaseFreqPush(&base, x, y);
+				}
+			*outX++ = BaseFreqValue(&base, 0, interp);
+			*outY++ = BaseFreqValue(&base, 1, interp);
+			BaseFreqAdvance(&base, incr);
+			
+			} while (--vecSize > 0);
+		
+		me->x			= x;
+		me->y			= y;
+		me->base.phase	= base.phase;
+		for (k = 0; k < 2; k += 1) {
+			me->base.from[k]	= base.from[k];
+			me->base.to[k]		= base.to[k];
+			}
+		return;
+		}
 	
 	do {
 		double xx = fnA(a*y) + c * fnB(a*x);
@@ -775,6 +852,7 @@ Performfiana(
 	
 	me->x	= x;
 	me->y	= y;
+	BaseFreqRestart(&me->base, x, y);				// For a later base frequency
 	}
 
 
