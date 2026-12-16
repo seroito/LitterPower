@@ -190,7 +190,7 @@ Decisions made by the user:
 | Source port | Done. `python3 tools/check.py` (gcc syntax check on Linux): 0 of 118 units failing |
 | Windows build | Succeeds: 104 externals (`.mxe64`) |
 | macOS build | Succeeds: 104 externals (`.mxo`, universal x86_64 + arm64, ad-hoc signed), last at run 45973710721 (2026-11-27). Only built when started by hand |
-| Package | Latest with macOS: run 45973710721 on `rng-fixes` (commit 74ab344, items 1-27), artifact `LitterPower-package`, Windows and macOS externals (208 files). Push builds make Windows-only packages; latest: 49583566379 (d65f59b, items 1-33) |
+| Package | Latest with macOS: run 45973710721 on `rng-fixes` (commit 74ab344, items 1-27), artifact `LitterPower-package`, Windows and macOS externals (208 files). Push builds make Windows-only packages; latest: 49806205362 (e5e568c, items 1-36) |
 | Help files | Every built object has one (15 new ones written in 2026) |
 | Reference pages | `docs/*.maxref.xml` for all 104 objects |
 | Test in Max 9 | Under way since 2026-11-22 with run 44967061395 (user); results: items 20-22, 30 and the test table |
@@ -1053,6 +1053,19 @@ workflow builds pushes to both branches. One commit per change:
     - tattle printed another formula than the one computed: lp.fiana~ (b and c, x and y swapped), lp.lana (x and y swapped
       in the second line). Fixed; tests read the posted text (`gLPPosted` in tests/maxstubs.c). Other Chaos objects are right.
     - Other projects: JamomaCore's jcom.gang and jcom.dataspace have such faults; to be fixed in that workspace.
+
+## Compiler warnings to tidy up (for later, low priority, 2026-12-16; table: BL-11)
+
+Windows build 49806205362, read in the sources: no effect today, so nothing was changed. Best done together with
+"Method signatures" below, after the merge.
+- C4311, pointer cut to 32 bits (18): the Jitter objects (lbj.abbie, bixmap, expo, norm, penize, pfishie, shhh, stats, tata,
+  titi) keep the result of the matrix `lock` message in a `long`; it is a small lock value, not an address. Clean: `t_ptr_int`
+  (variable and cast). Utils/scampf.c, assist method: `switch ((long) me->split)` picks the hover text by a pointer; clean: compare
+  pointers with if/else.
+- C5286/C5287, one enum type used as another (21): Utils/scampf.c, IChingCore.c, ginger.c. Read before changing: the
+  values must stay the same.
+- C4068 (unknown pragma `mark`) and C4005 (`bool`, `true`, `false` defined twice): noise, about 950.
+- Afterwards make C4311 an error in CMakeLists.txt, as C4700 is, so that a real cut-off pointer cannot slip in.
 
 ## Method signatures (postponed, 2026-11-26)
 

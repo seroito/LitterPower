@@ -11,10 +11,11 @@ Continue the LitterPower port (Peter Castine's Max externals for 64-bit Max 9, W
 the numbered items in CLAUDE.md, never here. At most 12 lines. -->
 State now (2026-12-16):
 - INSTALLED in my Max 9: build 49583566379 (d65f59b, items 1-33). Tests 1 to 3 and 13 cases of test 4 passed.
-- FIXED AND PUSHED, NOT TESTED IN MAX: items 34 to 36 (TU-05, TU-18, T4-09, -11, -12, -15; message types), with checks and tests. Retest cases T6-01 to T6-12 wait for the next build.
-- NEXT: when the newest push build of rng-fixes is green: tools/get_package.py, set T6 to Ready to test, give me the steps.
+- TO INSTALL BY ME: package of build 49806205362 (e5e568c, items 1-36), checked, in my rng-fixes test folder. Then test T6-01 to
+  T6-12 (TU-05, TU-18, T4-09, -11, -12, -15, message types), T5-01 to T5-05 and the rest of T4.
+- NEXT: wait for my results, then read the table and Max.log.
 - NOT HERE: jcom.gang, jcom.dataspace and randdist are in JamomaCore's restart prompt (session in ag.granular.suite-fork).
-- STILL TO TEST BY ME: T4-13 again, T4-16 (help-check script), the rest of T4, T5-01 to T5-05.
+- STILL TO TEST BY ME: T4-13 again, T4-16 (help-check script).
 - AFTER THE TESTS: merge rng-fixes into 64-bit-version (ask me first). Backlog: BL rows of the table.
 <!-- /STATE NOW -->
 
