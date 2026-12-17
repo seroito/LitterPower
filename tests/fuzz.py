@@ -4,6 +4,8 @@ arm64 only, because constructors are called through a generic prototype).
 
     tests/fuzz.py                  all lp.* objects (not the Jitter lbj.* ones)
     tests/fuzz.py lp.expo lp.ksks~ only these
+    options: --deep (modes x pairs of inputs, lists, symbols, hangs), --sanitize (memory and undefined
+    behaviour checks of run_tests.py; a report ends that object's run, so fix it and run again)
 
 For each object a small program is generated that includes the object's source (as the
 tests in this folder do), creates the object with Max's default arguments (0), and then,
@@ -13,9 +15,10 @@ vectors (inputs set to the same number). Outlet values and signal samples that a
 finite are counted. The numbers are moderate extremes (-1e6 .. 1e6, 0, tiny values);
 overflow of the user's own arithmetic (1e300) is not the point. Objects that reach a Max
 function without a stand-in are reported as such. Findings need a look: some infinities
-are mathematically right (lp.lya at r = 2).
+are mathematically right (lp.lya at r = 2); those are listed in KNOWN. Exit status 1 for any other.
 """
 import os, re, subprocess, sys, tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -262,46 +265,57 @@ def inlets(t):
     return refpage_data.OBJ.get(t['name'], {}).get('inlets', n)
 
 
+# Mathematically right, agreed with the user (CLAUDE.md items 24 and 27): object, start of the finding
+KNOWN = {('lp.lya', 'float (inlet 0) 2:'), ('lp.lya', 'float (inlet 1) 2:'),
+         ('lp.vilfrie', 'ft1 (inlet 0) 1e-12:'), ('lp.y', 'ft2 (inlet 0) 1e-12:')}
+
+
+def run_one(t, lib, work, deep):
+    """(number of new findings, text) for one object."""
+    work = tempfile.mkdtemp(dir=work)
+    test = os.path.join(work, 'test_fuzz.c')
+    with open(test, 'w') as f:
+        f.write((DEEP_TEMPLATE if deep else TEMPLATE) % dict(
+            name=t['name'], src=t['srcs'][0], inlets=inlets(t), values=', '.join(repr(v) for v in VALUES)))
+    exe, err = run_tests.build(test, t, lib, work)
+    if exe is None:
+        return 1, 'BUILD FAILED ' + (err.strip().splitlines()[-1][:120] if err.strip() else '')
+    env = dict(os.environ, ASAN_OPTIONS='detect_leaks=0')
+    try:
+        r = subprocess.run([exe], capture_output=True, text=True, errors='replace', timeout=1800 if deep else 300, env=env)
+    except subprocess.TimeoutExpired:
+        return 1, 'TIMEOUT'
+    lines = [l.strip() for l in r.stdout.splitlines() if 'not finite' in l or l.startswith(('HANG', 'CRASH'))]
+    new = [l for l in lines if not any(t['name'] == n and l.startswith(k) for n, k in KNOWN)]
+    out = ['known: ' + l for l in lines if l not in new] + new[:6]
+    if len(new) > 6:
+        out.append('... %d more' % (len(new) - 6))
+    stub = re.search(r'max stub called: (\S+)', r.stderr)
+    if stub:
+        out.append('stopped at Max function ' + stub.group(1))
+    elif r.returncode:
+        out.append('CRASH (exit %d)' % r.returncode)
+        out += re.findall(r'[^\n]*runtime error: [^\n]*|ERROR: AddressSanitizer: [^\n]{0,80}|#[0-3] [^\n]*', r.stderr)[:6]
+    out += [l for l in r.stdout.splitlines() if l.startswith('checked:')]
+    return len(new) + (r.returncode != 0), '\n               '.join(out)
+
+
 def main():
+    opts, want = run_tests.options(__doc__, ['--deep', '--sanitize'])
+    if '--sanitize' in opts:
+        run_tests.sanitize()
     targets, lib = run_tests.check.targets()
-    deep = '--deep' in sys.argv          # modes x pairs of inputs, lists, symbols, hangs
-    want = [a for a in sys.argv[1:] if a != '--deep']
-    todo = [t for t in targets if not t['jitter'] and t['name'].startswith('lp.')
-            and (not want or t['name'] in want)]
-    with tempfile.TemporaryDirectory() as work:
-        for t in todo:
-            src = t['srcs'][0]
-            test = os.path.join(work, 'test_fuzz.c')
-            with open(test, 'w') as f:
-                f.write((DEEP_TEMPLATE if deep else TEMPLATE) % dict(
-                    name=t['name'], src=src, inlets=inlets(t),
-                    values=', '.join(repr(v) for v in VALUES)))
-            exe, err = run_tests.build(test, t, lib, work)
-            if exe is None:
-                print('%-14s BUILD FAILED %s' % (t['name'], err.strip().splitlines()[-1][:120] if err.strip() else ''))
-                continue
-            try:
-                r = subprocess.run([exe], capture_output=True, text=True, timeout=1800 if deep else 120)
-            except subprocess.TimeoutExpired:
-                print('%-14s TIMEOUT' % t['name'])
-                continue
-            lines = [l for l in r.stdout.splitlines()
-                     if 'not finite' in l or l.startswith(('HANG', 'CRASH'))]
-            summary = [l for l in r.stdout.splitlines() if l.startswith('checked:')]
-            stub = re.search(r'max stub called: (\S+)', r.stderr)
-            status = ('stopped at Max function %s' % stub.group(1)) if stub else \
-                     ('CRASH (exit %d)' % r.returncode) if r.returncode else ''
-            if lines or status:
-                print('%-14s %s%s' % (t['name'], status, (' %d finding(s)' % len(lines)) if lines else ''))
-                for l in lines[:6]:
-                    print('               ' + l)
-                if len(lines) > 6:
-                    print('               ... %d more' % (len(lines) - 6))
-            else:
-                print('%-14s ok' % t['name'])
-            if summary:
-                print('               ' + summary[0])
+    todo = [t for t in targets if not t['jitter'] and t['name'].startswith('lp.') and (not want or t['name'] in want)]
+    if len(todo) < max(1, len(want)):
+        sys.exit('no such object: ' + ' '.join(set(want) - {t['name'] for t in todo}))
+    bad = 0
+    with tempfile.TemporaryDirectory() as work, ThreadPoolExecutor(os.cpu_count()) as ex:
+        for t, (n, text) in zip(todo, ex.map(lambda t: run_one(t, lib, work, '--deep' in opts), todo)):
+            bad += n > 0
+            print('%-14s %s%s' % (t['name'], 'FINDINGS ' if n else 'ok ', text), flush=True)
+    print('%d objects, %d with new findings' % (len(todo), bad))
+    return 1 if bad else 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())
