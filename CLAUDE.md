@@ -190,7 +190,7 @@ Decisions made by the user:
 | Source port | Done. `python3 tools/check.py` (gcc syntax check on Linux): 0 of 118 units failing |
 | Windows build | Succeeds: 104 externals (`.mxe64`) |
 | macOS build | Succeeds: 104 externals (`.mxo`, universal x86_64 + arm64, ad-hoc signed), last at run 45973710721 (2026-11-27). Only built when started by hand |
-| Package | Latest with macOS: run 45973710721 on `rng-fixes` (commit 74ab344, items 1-27), artifact `LitterPower-package`, Windows and macOS externals (208 files). Push builds make Windows-only packages; latest: 49806205362 (e5e568c, items 1-36) |
+| Package | Latest with macOS: run 45973710721 on `rng-fixes` (commit 74ab344, items 1-27), artifact `LitterPower-package`, Windows and macOS externals (208 files). Push builds make Windows-only packages; latest: 50035091275 (e836916, items 1-37) |
 | Help files | Every built object has one (15 new ones written in 2026) |
 | Reference pages | `docs/*.maxref.xml` for all 104 objects |
 | Test in Max 9 | Under way since 2026-11-22 with run 44967061395 (user); results: items 20-22, 30 and the test table |
