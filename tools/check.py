@@ -61,10 +61,33 @@ def check(t):
         c, e = compile_one(src, defs)
         rc |= c; err += e
     return t['name'], rc, err
+# Microsoft's compiler takes bit fields of enum and plain integer types as signed, gcc takes enums as unsigned:
+# a 2-bit field holding 2 reads as -2 on Windows only (lp.i, "lines 2" and "trigrams 2", found 2026-12-17).
+BITFIELD = re.compile(r'^[ \t]*(?:enum\s+\w+|e[A-Z]\w*|(?:signed\s+)?(?:int|long|short|char)|t_int\d+|SInt\d+)\s+\w+\s*:\s*\d+\s*[,;]', re.M)
+
+def signed_bitfields(text):
+    code = re.sub(r'/\*.*?\*/', lambda m: '\n' * m.group(0).count('\n'), text, flags=re.S)
+    return [code[:m.end()].count('\n') + 1 for m in BITFIELD.finditer(code)]
+
+def check_bitfields():
+    tests = {'\teLineOpts\tlineOpts\t: 2;': 1, '\tenum A b : 3;': 1, '\tint x : 4,': 1, '\tBoolean a : 1;': 0, '\tunsigned x : 4;': 0,
+             '\tcase A: x;': 0, '\teTriOpts\ttriOpts;': 0}
+    wrong = [t for t, n in tests.items() if len(signed_bitfields(t)) != n]
+    if wrong:
+        print('bit field rule: self-test failed:', wrong); return 1
+    bad = 0
+    for folder in ('Chaos', 'Continuous', 'Discrete', 'Jitter', 'LitterLib', 'Mutators', 'Signals', 'Utils'):
+        for f in sorted(os.listdir(os.path.join(ROOT, folder))):
+            if f.endswith(('.c', '.h')):
+                for n in signed_bitfields(open(os.path.join(ROOT, folder, f), encoding='utf-8', errors='replace').read()):
+                    print('%s/%s:%d: signed bit field on Windows; use a plain field' % (folder, f, n)); bad += 1
+    return bad
+
 
 def main():
     tg, lib = targets()
     want = sys.argv[1:]
+    fields = 0 if want else check_bitfields()
     items = [dict(name='LitterLib/' + os.path.basename(s), strings='abbie', srcs=[s], defs=[], jitter=False) for s in lib] + tg
     if want:
         items = [t for t in items if t['name'] in want or any(w in t['name'] for w in want)]
@@ -79,7 +102,9 @@ def main():
         elif rc or nw:
             print('%-28s %s  errors=%d warnings=%d' % (name, 'FAIL' if rc else 'ok  ', ne, nw))
     print('%d of %d failed' % (bad, len(res)))
-    return 1 if bad else 0
+    return 1 if bad or fields else 0
 
 if __name__ == '__main__':
+    if any(a.startswith('-') for a in sys.argv[1:]):
+        sys.exit('unknown option\n' + __doc__)
     sys.exit(main())

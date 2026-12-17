@@ -654,13 +654,20 @@ OBJ = {
                     msgs={'pi': 'Set the threshold to a multiple of pi: pi [n]',
                           'π': 'Same as pi', 'clear': 'Clear the stored previous samples',
                           'float': 'Set the threshold'}, see=['lp.c2p~', 'lp.p2c~']),
-    'lp.i': dict(cat=UTIL, digest='Print I Ching texts',
-                 desc='lp.i posts the texts of I Ching oracles (for example from lp.ginger) to '
-                      'the Max Console.',
+    'lp.i': dict(cat=UTIL, digest='Send I Ching texts',
+                 desc='lp.i sends the texts of I Ching oracles out its outlet: name, trigrams, rulers, judgement, '
+                      'image and the changing lines. The hexagrams come from outside (for example from lp.ginger), or '
+                      'a bang generates a new oracle. Without a future hexagram no line changes; before the first '
+                      'hexagram the messages below send nothing.',
                  args=[('present', 'int', 'Hexagram (1-64)'), ('future', 'int', 'Future hexagram')],
-                 msgs={'name': 'Print the names (0/1)', 'trigrams': 'Print the trigrams (0/1)',
-                       'judgement': 'Print the judgement', 'image': 'Print the image',
-                       'lines': 'Print the changing lines (0/1)', 'set': 'Set present and future hexagram'},
+                 msgs={'name': 'Send the name. A number chooses its parts from now on: 1 = number, 2 = original '
+                               'name, 4 = translated name, or a sum of these',
+                       'trigrams': 'Send the trigrams. From now on 1 = upper and lower, 2 (or -1) = also the two '
+                                   'middle ones',
+                       'judgement': 'Send the judgement', 'image': 'Send the image',
+                       'lines': 'Send the texts of the lines. From now on 1 = the changing lines, 2 = the governing '
+                                'and constituting rulers, 3 (or -1) = all lines',
+                       'set': 'Set present and future hexagram without sending anything'},
                  see=['lp.ginger', 'lp.kg']),
     'lp.kg': dict(cat=UTIL, digest='Map I Ching values to other ranges',
                   desc='lp.kg maps I Ching results (from lp.ginger) to 2 to 63 different items. '

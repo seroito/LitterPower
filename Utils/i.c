@@ -155,8 +155,11 @@ typedef struct {
 				image			: 1,
 				judgements		: 1;
 	
-	eTriOpts	triOpts			: 2;		// Must match minimum size for enums
-	eLineOpts	lineOpts		: 2;
+	// These were 2-bit fields. Microsoft's compiler takes enum bit fields as signed, so the
+	// value 2 read back as -2 on Windows: "trigrams 2" left out the middle trigrams, and
+	// "lines 2" sent all lines instead of the governing ones (fixed 2026-12-17).
+	eTriOpts	triOpts;
+	eLineOpts	lineOpts;
 	} objIChing;
 
 
@@ -193,6 +196,10 @@ IChingNew(
 	
 	{
 	objIChing*	me			= NIL;
+	
+	// Hexagram numbers outside 1 .. 64 count as "not given"
+	if (iMain < 1 || 64 < iMain)		iMain = 0;
+	if (iFuture < 1 || 64 < iFuture)	iFuture = 0;
 	
 	//
 	// Let Max allocate us, our outlets, and additional inlets
@@ -428,6 +435,7 @@ DoNameNow(
 		hexID = iArgV->a_w.w_long;
 	if (hexID <= 0 || 64 < hexID)			// Check validity
 		hexID = me->mainHex;
+	if (hexID == 0) return;					// No hexagram yet: silence
 	
 	mainInfo	= (tHexInfoPtr) (kHexagramInfo - 1) + hexID;
 //	houseID		= gChingStrResID[mainInfo->house];
@@ -476,7 +484,7 @@ DoTrigramsNow(
 	voidPtr		noProblem,
 				theOutlet	= me->coreObject.o_outlet;
 	
-	if (me->triOpts == tOptsNone)				// Sanity check
+	if (me->triOpts == tOptsNone || me->mainHex == 0)	// Sanity check
 		return;									// ...and quick punt if it fails
 	
 	theLines = kHexagramInfo[me->mainHex - 1].theLines;
@@ -534,7 +542,7 @@ DoRulersNow(
 				curLineBit;
 	voidPtr		noProblem;
 	
-	if ( !me->rulers )						// Sanity check
+	if ( !me->rulers || me->mainHex == 0 )	// Sanity check
 		return;								// ... and a quick punt if it fails
 	
 		// Typecast here to override const qualifier, but treat as if
@@ -627,6 +635,7 @@ DoJudgementNow(
 		hexID = iArgV->a_w.w_long;
 	if (hexID <= 0 || 64 < hexID)			// Check validity
 		hexID = me->mainHex;
+	if (hexID == 0) return;					// No hexagram yet: silence
 	
 					// Typecast here to override const qualifier, but treat as if
 					// const were still in effect
@@ -661,6 +670,8 @@ DoImageNow(
 	short		/*houseID,*/				// Which STR# to use
 				offsetBase;				// Base index into GetStrInd(houseID, xxx);
 	
+	if (me->mainHex == 0) return;			// No hexagram yet: silence
+	
 					// Typecast here to override const qualifier, but treat as if
 					// const were still in effect
 	hexInfo		= (tHexInfoPtr) (kHexagramInfo - 1) + me->mainHex;
@@ -691,17 +702,17 @@ DoLinesNow(
 	{
 	#pragma unused(sym, argc, argv)
 	
-	tHexInfoPtr	mainInfo,
-				futureInfo;
+	tHexInfoPtr	mainInfo;
 	short		/*houseID,*/					// Which STR# to use
 				offsetBase,					// Base index into GetStrInd(houseID, xxx);
 				curLine;
 	eLineBits	linesToDo;
 	
+	if (me->mainHex == 0) return;				// No hexagram yet: silence
+	
 					// Typecast here to override const qualifier, but treat as if
 					// const were still in effect
 	mainInfo	= (tHexInfoPtr) (kHexagramInfo - 1) + me->mainHex;
-	futureInfo	= (tHexInfoPtr) (kHexagramInfo - 1) + me->futureHex;
 	
 //	houseID		= gChingStrResID[mainInfo->house];
 	offsetBase	= (mainInfo->housePos - 1) * offsetsPerHexagram + 1;
@@ -712,7 +723,11 @@ DoLinesNow(
 			break;
 		
 		case lOptsChange:
-			linesToDo = mainInfo->theLines ^ futureInfo->theLines;
+			// No future hexagram (0) means that no line changes. Until 2026-12-17 the entry
+			// before the first one of the table was read here.
+			linesToDo = (me->futureHex == 0)
+							? linesNone
+							: mainInfo->theLines ^ kHexagramInfo[me->futureHex - 1].theLines;
 			break;
 		
 		case lOptsGov:
@@ -721,13 +736,13 @@ DoLinesNow(
 			if (linesToDo) {
 				curLine = 1;
 				do {
-					voidPtr noProblem =
-						LineHeadOut(me->coreObject.o_outlet, mainInfo, curLine, me->rulers);
-					if ( !noProblem ) return;		// Quick punt if the call fails
-					
+					// Until 2026-12-17 the headline was sent for every line below the ruler, too
 					if (linesToDo & 0x01) {
+						voidPtr noProblem =
+							LineHeadOut(me->coreObject.o_outlet, mainInfo, curLine, me->rulers);
+						if ( !noProblem ) return;		// Quick punt if the call fails
+						
 						noProblem = WisdomOut(	me->coreObject.o_outlet,
-//												houseID, offsetBase,
 												mainInfo->house, offsetBase,
 												curLine - 1 + offLineBottom);
 						if ( !noProblem ) return;

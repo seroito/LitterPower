@@ -117,6 +117,24 @@ void* object_alloc(t_class* c)
 	x->o_messlist = ml + 1;
 	return x;
 	}
+	// The class's free method, then the memory. Inlets, outlets and the like are the dummy address 1.
+t_max_err object_free(void* x)
+	{
+	t_messlist* ml;
+	if (x == NULL || x == (void*) 1) return MAX_ERR_NONE;
+	ml = ((t_object*) x)->o_messlist - 1;
+	if (((t_class*) ml[0].m_sym)->c_freefun)
+		((void (*)(void*)) ((t_class*) ml[0].m_sym)->c_freefun)(x);
+	free(ml);
+	free(x);
+	return MAX_ERR_NONE;
+	}
+void freeobject(void* x)	{ object_free(x); }
+	// No patcher around the objects, no files in a search path
+t_max_err object_obex_lookup(void* x, t_symbol* key, t_object** val)
+	{ (void) x; (void) key; *val = NULL; return MAX_ERR_GENERIC; }
+short locatefile_extended(char* name, short* outvol, t_fourcc* outtype, C74_CONST t_fourcc* filetypelist, short numtypes)
+	{ (void) name; (void) outvol; (void) outtype; (void) filetypelist; (void) numtypes; return -1; }
 void* object_method_imp(void* x, void* sym, void* p1, void* p2, void* p3, void* p4, void* p5,
 						void* p6, void* p7, void* p8)
 	{
@@ -139,24 +157,48 @@ void* proxy_new(void* x, long id, long* stuffloc)
 	{ (void) x; (void) id; (void) stuffloc; return (void*) 1; }
 void dsp_setup(t_pxobject* x, long nsignals)		{ (void) x; (void) nsignals; }
 void dsp_free(t_pxobject* x)						{ (void) x; }
-void* outlet_float(void* o, double f)			{ (void) o; LPRecordValue("float", f); return NULL; }
-void* outlet_int(void* o, t_atom_long n)			{ (void) o; (void) n; gLPOutputs += 1; return NULL; }
-void* outlet_bang(void* o)						{ (void) o; return NULL; }
+
+	// Everything sent as a list or message, as text, one line each (a test clears it with gLPSent[0] = 0)
+char gLPSent[65536];
+static void lpSent(t_symbol* s, short ac, t_atom* av)
+	{
+	size_t	n = strlen(gLPSent);
+	int		i;
+	#define LP_ADD(...)																\
+		do { if (n < sizeof gLPSent) n += snprintf(gLPSent + n, sizeof gLPSent - n, __VA_ARGS__); } while (0)
+	LP_ADD("%s", s ? s->s_name : "list");
+	for (i = 0; i < ac; i += 1) switch (av[i].a_type) {
+		case A_LONG:	LP_ADD(" %ld", (long) av[i].a_w.w_long); break;
+		case A_FLOAT:	LP_ADD(" %g", av[i].a_w.w_float); break;
+		case A_SYM:		LP_ADD(" %s", av[i].a_w.w_sym->s_name); break;
+		default:		LP_ADD(" ?"); break;
+		}
+	LP_ADD("\n");
+	#undef LP_ADD
+	}
+
+	// As in Max, an outlet returns NULL only when sending failed. Until 2026-12-17 these returned
+	// NULL, and objects that check it (lp.i) stopped after their first output in every test.
+void* outlet_float(void* o, double f)			{ (void) o; LPRecordValue("float", f); return (void*) 1; }
+void* outlet_int(void* o, t_atom_long n)			{ (void) o; (void) n; gLPOutputs += 1; return (void*) 1; }
+void* outlet_bang(void* o)						{ (void) o; return (void*) 1; }
 void* outlet_list(void* o, t_symbol* s, short ac, t_atom* av)
 	{
 	int i;
-	(void) o; (void) s;
+	(void) o;
+	lpSent(s, ac, av);
 	for (i = 0; i < ac; i += 1)
 		if (av[i].a_type == A_FLOAT) LPRecordValue("list", av[i].a_w.w_float);
-	return NULL;
+	return (void*) 1;
 	}
 void* outlet_anything(void* o, t_symbol* s, short ac, t_atom* av)
 	{
 	int i;
-	(void) o; (void) s;
+	(void) o;
+	lpSent(s, ac, av);
 	for (i = 0; i < ac; i += 1)
 		if (av[i].a_type == A_FLOAT) LPRecordValue("anything", av[i].a_w.w_float);
-	return NULL;
+	return (void*) 1;
 	}
 float sys_getsr(void)							{ return 44100.0f; }
 int sys_getblksize(void)							{ return 64; }
