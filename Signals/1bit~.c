@@ -341,13 +341,14 @@ void FetaPerformSimp64(tOneBit *me, t_object *dsp64, double **ins, long numins, 
     // We rely on vecCounter being a power of 2, which means that either
     // a single 32-bit random value will sort us out or we will use some
     // exact integral multiple of 32-bits
+    // Short vectors: until 2026-12-17 one sample too many was written, past the end of the vector
     if (vecCounter < kRandBitCount) {
         randBits = Taus88(&me->tausData);
         
         do {
             *outNoise++ = (randBits < 0) ? negAmp : amp;
-            randBits <<= 1;
-        } while (vecCounter-- > 0);
+            randBits = (SInt32) ((UInt32) randBits << 1);
+        } while (--vecCounter > 0);
     }
     
     else while (vecCounter > 0) {
@@ -356,7 +357,7 @@ void FetaPerformSimp64(tOneBit *me, t_object *dsp64, double **ins, long numins, 
         randBits = Taus88(&me->tausData);
         do {
             *outNoise++ = (randBits < 0) ? negAmp : amp;
-            randBits <<= 1;
+            randBits = (SInt32) ((UInt32) randBits << 1);
         } while (--i > 0);
         
         vecCounter -= kRandBitCount;
@@ -384,13 +385,14 @@ void FetaPerformMod64(tOneBit *me, t_object *dsp64, double **ins, long numins, d
     // We rely on vecCounter being a power of 2, which means that either
     // a single 32-bit random value will sort us out or we will use some
     // exact integral multiple of 32-bits
+    // Short vectors: until 2026-12-17 one sample too many was written, past the end of the vector
     if (vecCounter < kRandBitCount) {
         randBits = Taus88(&me->tausData);
         
         do {
             *outNoise++ = (randBits < 0) ? -(*inAmp++) : *inAmp++;
-            randBits <<= 1;
-        } while (vecCounter-- > 0);
+            randBits = (SInt32) ((UInt32) randBits << 1);
+        } while (--vecCounter > 0);
     }
     
     else while (vecCounter > 0) {
@@ -399,7 +401,7 @@ void FetaPerformMod64(tOneBit *me, t_object *dsp64, double **ins, long numins, d
         randBits = Taus88(&me->tausData);
         do {
             *outNoise++ = (randBits < 0) ? -(*inAmp++) : *inAmp++;
-            randBits <<= 1;
+            randBits = (SInt32) ((UInt32) randBits << 1);
         } while (--i > 0);
         
         vecCounter -= kRandBitCount;
@@ -465,8 +467,8 @@ FetaPerformMod(
 		
 		do {
 			*outNoise++ = (randBits < 0) ? -(*inAmp++) : *inAmp++;
-			randBits <<= 1;
-			} while (vecCounter-- > 0);
+			randBits = (SInt32) ((UInt32) randBits << 1);
+			} while (--vecCounter > 0);
 		}
 	
 	else while (vecCounter > 0) {
@@ -475,7 +477,7 @@ FetaPerformMod(
 		randBits = Taus88(&me->tausData);
 		do {
 			*outNoise++ = (randBits < 0) ? -(*inAmp++) : *inAmp++;
-			randBits <<= 1;
+			randBits = (SInt32) ((UInt32) randBits << 1);
 			} while (--i > 0);
 		
 		vecCounter -= kRandBitCount;
@@ -525,8 +527,8 @@ FetaPerformSimp(
 		
 		do {
 			*outNoise++ = (randBits < 0) ? negAmp : amp;
-			randBits <<= 1;
-			} while (vecCounter-- > 0);
+			randBits = (SInt32) ((UInt32) randBits << 1);
+			} while (--vecCounter > 0);
 		}
 	
 	else while (vecCounter > 0) {
@@ -535,7 +537,7 @@ FetaPerformSimp(
 		randBits = Taus88(&me->tausData);
 		do {
 			*outNoise++ = (randBits < 0) ? negAmp : amp;
-			randBits <<= 1;
+			randBits = (SInt32) ((UInt32) randBits << 1);
 			} while (--i > 0);
 		
 		vecCounter -= kRandBitCount;

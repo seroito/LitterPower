@@ -470,6 +470,10 @@ ErnieSize(
 		// This could be made faster by checking if (iSize > me->dataSize/2 && me->dataSize != 0).
 		// Maybe someday.
 		// Such an optimization would also entail moving the deallocation around. Pain.
+		// A new object has no counts yet (until 2026-12-17 the total was taken from unset memory;
+		// without effect, ErnieNew() clears everything right afterwards)
+		if (me->dataSize == 0)
+			memset(newMaster, 0, sizeBytes);
 		me->dataSize = iSize;
 		RecalcMasterTotal(me);
 		}

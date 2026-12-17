@@ -356,7 +356,7 @@ void PvvvNN(
 		if (iNN > kMaxNN)
 			iNN = kMaxNN;
 			
-		mask = -1 << iNN;
+		mask = (t_int32) (0xffffffffu << iNN);		// == -1 << iNN, without undefined behaviour
 		
 		me->nn		= (t_int32)iNN;
 		me->mask	= (mask);
