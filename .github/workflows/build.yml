@@ -31,35 +31,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: recursive
-      - name: Syntax check
-        run: python3 tools/check.py
-      - name: Message handlers take what Max sends
-        run: |
-          python3 tools/check_methods.py --self-test
-          python3 tools/check_methods.py
-      - name: Help text tool
-        run: python3 tools/help_text.py --self-test
-      - name: Test programs
-        run: python3 tests/run_tests.py
-      - name: Restart prompt
-        run: |
-          python3 tools/check_restart_prompt.py --self-test
-          python3 tools/check_restart_prompt.py
-      - name: Hidden instructions and planted commands
-        run: |
-          python3 tools/check_injection.py --self-test
-          python3 tools/check_injection.py
-      - name: Workflow mistakes that fail silently
-        run: |
-          python3 tools/check_workflow.py --self-test
-          python3 tools/check_workflow.py .github/workflows/*.yml
-      - name: Dead links, patcher text tool
-        run: |
-          python3 tools/check_links.py --self-test
-          python3 tools/check_links.py "Litter Power Help" "Litter Power Extras" "Litter Power Documentation" docs patchers notes
-          python3 tools/patcher_text.py --self-test
-      - name: Package download script
-        run: python3 tools/get_package.py --self-test
+      - name: All checks and test programs
+        # One command, the same as before every push: sources, help files, tools, test programs,
+        # memory checks (AddressSanitizer), extreme values
+        run: python3 tools/run_checks.py
 
   macos:
     name: macOS (universal)
@@ -145,8 +120,8 @@ jobs:
           if [ -f macos/LitterPower-macos.zip ]; then unzip -q macos/LitterPower-macos.zip -d package; fi
           python3 tools/make_package.py
           ls package/LitterPower/externals | wc -l
-          # static checks: objects, files, menus, help files, reference pages, binaries
-          python3 tools/check_package.py --package package/LitterPower
+          # static checks: objects, files, menus, help files, reference pages, binaries, cords, links
+          python3 tools/run_checks.py package/LitterPower
           # zip here so that file permissions inside the .mxo bundles survive
           cd package && zip -qry ../LitterPower.zip LitterPower
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
