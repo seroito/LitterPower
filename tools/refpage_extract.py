@@ -116,6 +116,8 @@ def all_objects(names=None):
 
 
 if __name__ == '__main__':
+    if any(a.startswith('-') for a in sys.argv[1:]):
+        sys.exit('unknown option\n' + __doc__)
     for o in all_objects(sys.argv[1:] or None):
         print('==', o['name'], o['src'])
         print('   msgs:', ', '.join('%s(%s)' % (k, ' '.join(a for a, _ in v)) for k, v in o['messages'].items()))

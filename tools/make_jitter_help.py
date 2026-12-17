@@ -5,7 +5,7 @@ No original help files of the Litter Bundle for Jitter are available, so these a
 written from the sources in Jitter/. Each help file shows the object driven by a
 qmetro, its result in a jit.pwindow, and message boxes for its attributes.
 """
-import json, os
+import json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HELP = os.path.join(ROOT, 'Litter Power Help')
@@ -238,6 +238,8 @@ def stacey_help():
 
 
 if __name__ == '__main__':
+    if sys.argv[1:]:
+        sys.exit('takes no arguments\n' + __doc__)
     for name, spec in OBJECTS.items():
         generator_help(name, spec)
         print(name)

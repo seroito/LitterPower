@@ -4,6 +4,8 @@ function definitions (legal in C++ and C23, but rejected by the C compilers Max
 externals are built with). Driven by the diagnostics of tools/check.py."""
 import re, subprocess, sys, os, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if sys.argv[1:]:
+    sys.exit('takes no arguments\n' + __doc__)
 out = subprocess.run([sys.executable, os.path.join(ROOT, 'tools/check.py'), 'lp.', 'lbj.', 'LitterLib'],
                      capture_output=True, text=True).stdout
 hits = collections.defaultdict(set)

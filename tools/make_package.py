@@ -10,6 +10,8 @@ package description.
 import json, os, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if len(sys.argv) > 2 or any(a.startswith('-') for a in sys.argv[1:]):
+    sys.exit('unknown option\n' + __doc__)
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'package', 'LitterPower')
 
 def skip(name):

@@ -215,4 +215,6 @@ def main(names):
 
 
 if __name__ == '__main__':
+    if any(a.startswith('-') for a in sys.argv[1:]):
+        sys.exit('unknown option\n' + __doc__)
     main(sys.argv[1:])

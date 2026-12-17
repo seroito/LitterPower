@@ -155,4 +155,6 @@ def main():
             print('%-34s %s' % (rel, ', '.join('%s(%d)' % (n, len(i)) for _, n, i in named)))
 
 if __name__ == '__main__':
+    if sys.argv[1:]:
+        sys.exit('takes no arguments\n' + __doc__)
     main()
