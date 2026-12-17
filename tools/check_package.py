@@ -29,12 +29,12 @@ import argparse, glob, json, os, re, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Files that Max itself provides (its examples and media folders)
-MAX_FILES = {'bball.mov', 'cherokee.aif'}
+MAX_FILES = {'anton.aif', 'bball.mov', 'cherokee.aif'}
 # Fonts on both systems or bundled with Max; Geneva and Sans Serif are mapped by Max without
 # complaint (not in the Windows log of 2026-11-26)
 FONTS = {'Arial', 'Lato', 'Geneva', 'Sans Serif', 'Courier New', 'Times New Roman',
          'Ableton Sans Light', 'Ableton Sans Medium', 'Ableton Sans Bold'}
-MEDIA = r'(?:png|pict|pct|jpg|gif|midi?|aiff?|wav|mov|mp4|txt|js|coll)'
+MEDIA = r'(?:png|pict|pct|jpg|gif|midi?|aiff?|wav|mp3|m4a|flac|ogg|caf|mov|mp4|txt|js|coll)'
 
 
 def externals_from_cmake():

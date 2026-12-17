@@ -3699,7 +3699,7 @@
 							{
 								"box": {
 									"maxclass": "message",
-									"text": "import anton.mp3 0. -1",
+									"text": "import anton.aif 0. -1",
 									"numoutlets": 1,
 									"fontsize": 13.0,
 									"patching_rect": [
