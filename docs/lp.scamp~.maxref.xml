@@ -86,6 +86,10 @@
 			<digest>Reflect out-of-range values back into the range</digest>
 			<description>Reflect out-of-range values back into the range.</description>
 		</method>
+		<method name='signal'>
+			<digest>Function depends on inlet</digest>
+			<description>In the left inlet: Value to scale and offset (or map). In the 2nd inlet: Scale factor (input range low when mapping). In the 3rd inlet: Offset (input range high when mapping). In the 4th inlet: Output range lower bound. In the 5th inlet: Output range upper bound. In the 6th inlet: Curvature.</description>
+		</method>
 		<method name='stet'>
 			<digest>Do not limit the output range</digest>
 			<description>Do not limit the output range.</description>

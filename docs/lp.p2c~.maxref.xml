@@ -17,6 +17,10 @@
 	</objarglist>
 
 	<methodlist>
+		<method name='signal'>
+			<digest>Function depends on inlet</digest>
+			<description>In the left inlet: Amplitude. In the 2nd inlet: Phase.</description>
+		</method>
 		<method name='vers'>
 			<arglist>
 				<arg name='arg1' optional='1' type='int' />

@@ -41,6 +41,10 @@
 			<digest>Set the threshold to a multiple of pi: pi [n]</digest>
 			<description>Set the threshold to a multiple of pi: pi [n].</description>
 		</method>
+		<method name='signal'>
+			<digest>Signal</digest>
+			<description>Signal. Float or π sets maximum step between samples.</description>
+		</method>
 		<method name='vers'>
 			<arglist>
 				<arg name='arg1' optional='1' type='int' />

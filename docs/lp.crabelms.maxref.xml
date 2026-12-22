@@ -14,12 +14,19 @@
 	</metadatalist>
 
 	<objarglist>
-		<objarg name='items' optional='1' type='list'>
-			<digest>Initial list</digest>
+		<objarg name='seed' optional='1' type='int'>
+			<digest>Seed for the random number generator (0, the default, seeds automatically)</digest>
 		</objarg>
 	</objarglist>
 
 	<methodlist>
+		<method name='anything'>
+			<arglist>
+				<arg name='values' optional='0' type='list' />
+			</arglist>
+			<digest>Set a list that begins with a word, then output it in random order</digest>
+			<description>Set a list that begins with a word, then output it in random order.</description>
+		</method>
 		<method name='bang'>
 			<digest>Output the list in a new random order</digest>
 			<description>Output the list in a new random order.</description>

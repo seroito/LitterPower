@@ -681,13 +681,16 @@ OBJ = {
                    desc='lp.ale outputs the items of a list in random order, one at a time, '
                         'without repetition until the list is used up (a replacement for the '
                         'old alea object).',
-                   args=[('items', 'list', 'Initial list')],
-                   msgs={'set': 'Set the list without output', 'list': 'Set the list'},
+                   args=[SEED_ARG],
+                   msgs={'set': 'Set the list without output', 'list': 'Set the list, then output an item chosen at random',
+                         'anything': 'Set a list that begins with a word, then output an item chosen at random'},
                    see=['lp.crabelms', 'lp.ernie']),
     'lp.crabelms': dict(cat=UTIL, digest='Scramble a list',
                         desc='lp.crabelms outputs a list in random order (a replacement for the '
-                             'old scramble object).', args=[('items', 'list', 'Initial list')],
-                        msgs={'set': 'Set the list without output'}, see=['lp.ale']),
+                             'old scramble object).', args=[SEED_ARG],
+                        msgs={'set': 'Set the list without output',
+                              'anything': 'Set a list that begins with a word, then output it in random order'},
+                        see=['lp.ale']),
     'lp.nn~': dict(cat=UTIL, digest='Degrade signal resolution and sample rate',
                    desc='lp.nn~ reduces bit resolution (positive nn), replaces low-order bits '
                         'with dither (negative nn) and can reduce the effective sample rate.',

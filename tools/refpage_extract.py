@@ -14,7 +14,7 @@ from check import BASE, ROOT, targets                     # noqa: E402
 
 PRE = [a for a in BASE if a not in ('-fsyntax-only',) and not a.startswith(('-W', '-Werror'))]
 SKIP = {'assist', 'dsp', 'dsp64', 'dblclick', 'info', 'notify', 'inletinfo', 'loadbang',
-        'jit_matrix', 'anything'}
+        'jit_matrix'}
 ATYPES = {'A_LONG': 'int', 'A_FLOAT': 'float', 'A_SYM': 'symbol', 'A_DEFLONG': 'int',
           'A_DEFFLOAT': 'float', 'A_DEFSYM': 'symbol', 'A_GIMME': 'list', 'A_CANT': 'CANT'}
 OPTIONAL = {'A_DEFLONG', 'A_DEFFLOAT', 'A_DEFSYM'}

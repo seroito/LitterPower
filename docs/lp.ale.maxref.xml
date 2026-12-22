@@ -14,12 +14,19 @@
 	</metadatalist>
 
 	<objarglist>
-		<objarg name='items' optional='1' type='list'>
-			<digest>Initial list</digest>
+		<objarg name='seed' optional='1' type='int'>
+			<digest>Seed for the random number generator (0, the default, seeds automatically)</digest>
 		</objarg>
 	</objarglist>
 
 	<methodlist>
+		<method name='anything'>
+			<arglist>
+				<arg name='values' optional='0' type='list' />
+			</arglist>
+			<digest>Set a list that begins with a word, then output an item chosen at random</digest>
+			<description>Set a list that begins with a word, then output an item chosen at random.</description>
+		</method>
 		<method name='bang'>
 			<digest>Output an item chosen at random</digest>
 			<description>Output an item chosen at random.</description>
@@ -42,8 +49,8 @@
 			<arglist>
 				<arg name='values' optional='0' type='list' />
 			</arglist>
-			<digest>Set the list</digest>
-			<description>Set the list.</description>
+			<digest>Set the list, then output an item chosen at random</digest>
+			<description>Set the list, then output an item chosen at random.</description>
 		</method>
 		<method name='set'>
 			<arglist>

@@ -119,6 +119,13 @@ def methods(obj, data, nin):
         else:
             txt = name
         out[name] = [args, txt]
+    if obj['name'].endswith('~'):                 # as Max's own pages: "signal" only where an inlet takes one
+        own = obj['assist']                       # the object's hover texts say which inlets take a signal
+        sig = ['In the %s inlet: %s.' % ('left' if k == 0 else ORD[k] if k < len(ORD) else '%dth' % (k + 1),
+                                         (lambda w: w[:1].upper() + w[1:])(tidy(a[k]).rstrip('.')))
+               for k in range(min(nin, len(own), len(a))) if 'signal' in own[k].lower()]
+        if sig:
+            out['signal'] = [[], ' '.join(sig) if len(sig) > 1 else sig[0].split(': ', 1)[1]]
     for kind in ('float', 'int'):
         if inlet_text[kind]:
             if kind not in out:

@@ -27,6 +27,10 @@
 			<digest>In the right inlet: mutation index omega (0-1), instead of a signal</digest>
 			<description>In the right inlet: mutation index omega (0-1), instead of a signal.</description>
 		</method>
+		<method name='signal'>
+			<digest>Function depends on inlet</digest>
+			<description>In the left inlet: Source. In the 2nd inlet: Target. In the 3rd inlet: Mutation Index, 0 ≤ µ ≤ 1.</description>
+		</method>
 		<method name='tattle'>
 			<digest>Print the state of the object to the Max Console (double-click does the same)</digest>
 			<description>Print the state of the object to the Max Console (double-click does the same).</description>

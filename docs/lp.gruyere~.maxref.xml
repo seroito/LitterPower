@@ -51,6 +51,10 @@
 			<digest>Use a buffer~ as wavetable: set [name] [offset]; without a name the cosine table</digest>
 			<description>Use a buffer~ as wavetable: set [name] [offset]; without a name the cosine table.</description>
 		</method>
+		<method name='signal'>
+			<digest>Function depends on inlet</digest>
+			<description>In the left inlet: Frequency. In the 2nd inlet: Epsilon: phase shift probability.</description>
+		</method>
 		<method name='tattle'>
 			<digest>Print the state of the object to the Max Console (double-click does the same)</digest>
 			<description>Print the state of the object to the Max Console (double-click does the same).</description>
