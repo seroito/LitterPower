@@ -9,15 +9,15 @@ Continue the LitterPower port (Peter Castine's Max externals for 64-bit Max 9, W
 
 <!-- STATE NOW: the only place for the current state. Rewrite it on "prepare for restart" and "save state"; history goes to
 the numbered items in CLAUDE.md, never here. At most 12 lines. -->
-State now (2026-12-17):
+State now (2026-12-22):
 - INSTALLED in my Max 9: build 49583566379 (items 1-33).
-- TO INSTALL BY ME: build 50035091275 (e836916, items 1-37; later commits are notes only), checked, in build/ci-package/LitterPower (replaces 49806205362, which I need
-  not install any more).
-- TO TEST BY ME: T6-01 to T6-12 (start with T6-04 to T6-06, volume low), T7-01 to T7-03, T5-01 to T5-05, the rest of T4, T4-13
-  again, T4-16.
+- TO INSTALL BY ME: build 50035091275 (e836916, items 1-37), checked, in build/ci-package/LitterPower; or the push build of
+  item 38 (pushed 2026-12-22) once tools/get_package.py has downloaded and checked it (not yet done).
+- TO TEST BY ME: T6-01 to T6-12 (start with T6-04 to T6-06, volume low), T7-01 to T7-03, T5-01 to T5-05, T4-16 to T4-41, the
+  retests of T4-09, T4-11, T4-12, T4-15 and T4-13 again; T8-01 to T8-03 only with the item-38 build.
 - NEXT: wait for my results, read the table and Max.log, tell me the findings first.
 - LATER: merge rng-fixes into 64-bit-version after the tests (ask me first), then BL-04 and BL-11 together.
-- OTHER WORKSPACES: their faults are fixed and tracked only in their own sessions (there: take over check_argc and check_alloc_pairs).
+- OTHER WORKSPACES: their faults are fixed and tracked only in their own sessions.
 <!-- /STATE NOW -->
 
 Paths: `<DATA>`, `<WINDOWS>` and `<user>` are placeholders (no private data in the repository); their real values are in the

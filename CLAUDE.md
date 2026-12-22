@@ -1081,6 +1081,24 @@ workflow builds pushes to both branches. One commit per change:
     - Not useful here: the contrast survey (takes number boxes without textcolor as light; the user's screenshots show
       black) and check_windows (other start position than our 100/80).
 
+38. Checks of the other Max projects, 2026-12-19/20 (user's go-ahead 2026-12-20). Not tested in Max: T8-01 to T8-03.
+    - Taken over: oldbus's newer check_patcher_structure (text behind an opaque panel) and check_media_refs (PICT names),
+      check_method_types (old API) and check_argc (read past the first atom; commit df0dbce); all 0 findings here.
+    - `tools/check_refpages.py` (oldbus, shared: change all copies) compares reference pages with the code;
+      `tools/check_docs.py` feeds it our layout (docs/, CMake targets with defines, Litter's wrappers LitterSetupClass/
+      LitterAddMess..., ftN/inN = float/int "depending on the inlet", Jitter's wrapper messages, "signal" only where an inlet's
+      hover text names a signal, as Max's own pages: cycle~ yes, noise~ no) and finds hover texts that run together.
+      Found: lp.ale and lp.crabelms pages named an "Initial list" argument, the code takes a seed (refpage_data.py written
+      wrongly in 0e077f6); their `anything` (list starting with a word) was left out (refpage_extract skipped it); the 17
+      objects with signal inlets had no `signal` entry (make_refpages.py now writes one); lp.pvvv~ and lp.qvvv~'s string
+      tables joined two hover texts (comma missing in Peter Castine's Mac .r; Max shows the right texts, which come from
+      #defines in the C code). Counter-test: 23 findings on the old state.
+    - `tools/check_fonts.py` + `tools/patcher_design.py` (shared, from oldbus): 66 Geneva boxes in lp.zippie and lp.vilfrie
+      help -> Verdana (one Tahoma, where Verdana would need another line); only the font lines changed (written with our own
+      layout, json.dump with tabs: check_fonts --keep-layout knows only Max's layouts and refuses our files, correctly).
+    - run_checks.py: what_failed() from TapTools-Max (the fault line before the end of the output), `--self-test`.
+    - check_package.py knows Verdana and Tahoma (both on Windows and macOS); it had reported the new fonts.
+
 ## Compiler warnings to tidy up (for later, low priority, 2026-12-16; table: BL-11)
 
 Windows build 49806205362, read in the sources: no effect today, so nothing was changed. Best done together with
