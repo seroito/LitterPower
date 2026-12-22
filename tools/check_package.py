@@ -33,7 +33,8 @@ MAX_FILES = {'anton.aif', 'bball.mov', 'cherokee.aif'}
 # Fonts on both systems or bundled with Max; Geneva and Sans Serif are mapped by Max without
 # complaint (not in the Windows log of 2026-11-26)
 FONTS = {'Arial', 'Lato', 'Geneva', 'Sans Serif', 'Courier New', 'Times New Roman',
-         'Ableton Sans Light', 'Ableton Sans Medium', 'Ableton Sans Bold'}
+         'Ableton Sans Light', 'Ableton Sans Medium', 'Ableton Sans Bold',
+         'Verdana', 'Tahoma'}   # both ship with Windows and macOS (check_fonts.py replaces Geneva by them)
 MEDIA = r'(?:png|pict|pct|jpg|gif|midi?|aiff?|wav|mp3|m4a|flac|ogg|caf|mov|mp4|txt|js|coll)'
 
 

@@ -164,7 +164,7 @@
 										326.444,
 										78.0
 									],
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-1",
 									"numinlets": 1
 								}
@@ -217,7 +217,7 @@
 									"outlettype": [
 										""
 									],
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-4",
 									"numinlets": 2
 								}
@@ -238,7 +238,7 @@
 										"",
 										"int"
 									],
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-5",
 									"numinlets": 1
 								}
@@ -258,7 +258,7 @@
 									"outlettype": [
 										""
 									],
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-6",
 									"numinlets": 1
 								}
@@ -278,7 +278,7 @@
 									"outlettype": [
 										""
 									],
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-7",
 									"numinlets": 1
 								}
@@ -299,7 +299,7 @@
 										"bang",
 										""
 									],
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-8",
 									"numinlets": 1
 								}
@@ -2543,7 +2543,7 @@
 									"outlettype": [
 										""
 									],
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-1",
 									"numinlets": 2
 								}
@@ -2563,7 +2563,7 @@
 									"outlettype": [
 										""
 									],
-									"fontname": "Geneva",
+									"fontname": "Tahoma",
 									"id": "obj-2",
 									"numinlets": 2
 								}
@@ -2581,7 +2581,7 @@
 										214.132,
 										62.593
 									],
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-3",
 									"numinlets": 1,
 									"textcolor": [
@@ -2650,7 +2650,7 @@
 										550.155,
 										46.12
 									],
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-7",
 									"numinlets": 1
 								}
@@ -2686,7 +2686,7 @@
 									"outlettype": [
 										""
 									],
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-9",
 									"numinlets": 2
 								}
@@ -2723,7 +2723,7 @@
 									"outlettype": [
 										""
 									],
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-11",
 									"numinlets": 1
 								}
@@ -2743,7 +2743,7 @@
 									"outlettype": [
 										""
 									],
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-12",
 									"numinlets": 1
 								}
@@ -2796,7 +2796,7 @@
 									"outlettype": [
 										""
 									],
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-15",
 									"numinlets": 2
 								}
@@ -2816,7 +2816,7 @@
 									"outlettype": [
 										"bang"
 									],
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-16",
 									"numinlets": 1
 								}
@@ -2840,7 +2840,7 @@
 										270.137,
 										80.711
 									],
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-17",
 									"numinlets": 1
 								}
@@ -2864,7 +2864,7 @@
 										255.312,
 										46.12
 									],
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-18",
 									"numinlets": 1
 								}

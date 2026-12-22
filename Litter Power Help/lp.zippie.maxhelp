@@ -54,7 +54,7 @@
 						""
 					],
 					"fontsize": 13.0,
-					"fontname": "Geneva",
+					"fontname": "Verdana",
 					"id": "obj-1",
 					"numinlets": 2,
 					"hidden": 1,
@@ -75,7 +75,7 @@
 						"bang"
 					],
 					"fontsize": 13.0,
-					"fontname": "Geneva",
+					"fontname": "Verdana",
 					"id": "obj-2",
 					"numinlets": 1,
 					"hidden": 1,
@@ -99,7 +99,7 @@
 						27.975
 					],
 					"fontsize": 13.0,
-					"fontname": "Geneva",
+					"fontname": "Verdana",
 					"id": "obj-3",
 					"numinlets": 1,
 					"numoutlets": 0
@@ -120,7 +120,7 @@
 						"clearbang"
 					],
 					"fontsize": 13.0,
-					"fontname": "Geneva",
+					"fontname": "Verdana",
 					"id": "obj-4",
 					"numinlets": 1,
 					"hidden": 1,
@@ -141,7 +141,7 @@
 						""
 					],
 					"fontsize": 13.0,
-					"fontname": "Geneva",
+					"fontname": "Verdana",
 					"id": "obj-5",
 					"numinlets": 1,
 					"hidden": 1,
@@ -205,7 +205,7 @@
 										62.532
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-1",
 									"numinlets": 1,
 									"numoutlets": 0
@@ -258,7 +258,7 @@
 										""
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-4",
 									"numinlets": 2,
 									"numoutlets": 1
@@ -279,7 +279,7 @@
 										"int"
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-5",
 									"numinlets": 1,
 									"numoutlets": 2
@@ -299,7 +299,7 @@
 										""
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-6",
 									"numinlets": 1,
 									"numoutlets": 1
@@ -319,7 +319,7 @@
 										""
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-7",
 									"numinlets": 1,
 									"numoutlets": 1
@@ -340,7 +340,7 @@
 										""
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-8",
 									"numinlets": 1,
 									"numoutlets": 2
@@ -507,7 +507,7 @@
 						"Power",
 						"messages"
 					],
-					"fontname": "Geneva",
+					"fontname": "Verdana",
 					"labelclick": 1,
 					"id": "obj-6",
 					"textcolor": [
@@ -558,7 +558,7 @@
 						"bang"
 					],
 					"fontsize": 13.0,
-					"fontname": "Geneva",
+					"fontname": "Verdana",
 					"id": "obj-8",
 					"numinlets": 2,
 					"numoutlets": 2,
@@ -593,7 +593,7 @@
 						"int"
 					],
 					"fontsize": 13.0,
-					"fontname": "Geneva",
+					"fontname": "Verdana",
 					"id": "obj-9",
 					"numinlets": 2,
 					"numoutlets": 1
@@ -615,7 +615,7 @@
 						"int"
 					],
 					"fontsize": 13.0,
-					"fontname": "Geneva",
+					"fontname": "Verdana",
 					"id": "obj-10",
 					"numinlets": 2,
 					"numoutlets": 3
@@ -635,7 +635,7 @@
 						"int"
 					],
 					"fontsize": 13.0,
-					"fontname": "Geneva",
+					"fontname": "Verdana",
 					"id": "obj-11",
 					"numinlets": 2,
 					"numoutlets": 1
@@ -656,7 +656,7 @@
 						"int"
 					],
 					"fontsize": 13.0,
-					"fontname": "Geneva",
+					"fontname": "Verdana",
 					"id": "obj-12",
 					"numinlets": 2,
 					"numoutlets": 2
@@ -676,7 +676,7 @@
 						"bang"
 					],
 					"fontsize": 13.0,
-					"fontname": "Geneva",
+					"fontname": "Verdana",
 					"triscale": 0.9,
 					"id": "obj-13",
 					"numinlets": 1,
@@ -714,7 +714,7 @@
 						115.19
 					],
 					"fontsize": 13.0,
-					"fontname": "Geneva",
+					"fontname": "Verdana",
 					"id": "obj-14",
 					"numinlets": 1,
 					"numoutlets": 0
@@ -738,7 +738,7 @@
 						46.076
 					],
 					"fontsize": 13.0,
-					"fontname": "Geneva",
+					"fontname": "Verdana",
 					"id": "obj-15",
 					"numinlets": 1,
 					"numoutlets": 0
@@ -758,7 +758,7 @@
 						""
 					],
 					"fontsize": 13.0,
-					"fontname": "Geneva",
+					"fontname": "Verdana",
 					"id": "obj-16",
 					"numinlets": 1,
 					"numoutlets": 1,
@@ -821,7 +821,7 @@
 										46.076
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-1",
 									"numinlets": 1,
 									"numoutlets": 0
@@ -844,7 +844,7 @@
 										27.975
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-2",
 									"numinlets": 1,
 									"numoutlets": 0
@@ -864,7 +864,7 @@
 										"bang"
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"triscale": 0.9,
 									"id": "obj-3",
 									"cantchange": 1,
@@ -909,7 +909,7 @@
 										""
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-4",
 									"numinlets": 1,
 									"hidden": 1,
@@ -931,7 +931,7 @@
 										""
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-5",
 									"numinlets": 1,
 									"hidden": 1,
@@ -952,7 +952,7 @@
 										"bang"
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"triscale": 0.9,
 									"id": "obj-6",
 									"cantchange": 1,
@@ -990,7 +990,7 @@
 										27.975
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-7",
 									"numinlets": 1,
 									"numoutlets": 0
@@ -1013,7 +1013,7 @@
 										27.975
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-8",
 									"numinlets": 1,
 									"numoutlets": 0
@@ -1052,7 +1052,7 @@
 										27.975
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-10",
 									"numinlets": 1,
 									"numoutlets": 0
@@ -1072,7 +1072,7 @@
 										"bang"
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"triscale": 0.9,
 									"id": "obj-11",
 									"cantchange": 1,
@@ -1107,7 +1107,7 @@
 										"bang"
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"triscale": 0.9,
 									"id": "obj-12",
 									"cantchange": 1,
@@ -1145,7 +1145,7 @@
 										27.975
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-13",
 									"numinlets": 1,
 									"numoutlets": 0
@@ -1186,7 +1186,7 @@
 										27.975
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-15",
 									"numinlets": 1,
 									"numoutlets": 0
@@ -1206,7 +1206,7 @@
 										"bang"
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"triscale": 0.9,
 									"id": "obj-16",
 									"cantchange": 1,
@@ -1244,7 +1244,7 @@
 										27.975
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-17",
 									"numinlets": 1,
 									"numoutlets": 0
@@ -1267,7 +1267,7 @@
 										27.975
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-18",
 									"numinlets": 1,
 									"numoutlets": 0
@@ -1287,7 +1287,7 @@
 										"bang"
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"triscale": 0.9,
 									"id": "obj-19",
 									"cantchange": 1,
@@ -1322,7 +1322,7 @@
 										"bang"
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"triscale": 0.9,
 									"id": "obj-20",
 									"cantchange": 1,
@@ -1360,7 +1360,7 @@
 										27.975
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-21",
 									"numinlets": 1,
 									"numoutlets": 0
@@ -1386,7 +1386,7 @@
 										"float"
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-22",
 									"numinlets": 1,
 									"numoutlets": 7
@@ -1406,7 +1406,7 @@
 										"bang"
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"triscale": 0.9,
 									"id": "obj-23",
 									"cantchange": 1,
@@ -1444,7 +1444,7 @@
 										27.975
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-24",
 									"numinlets": 1,
 									"numoutlets": 0
@@ -1467,7 +1467,7 @@
 										27.975
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"id": "obj-25",
 									"numinlets": 1,
 									"numoutlets": 0
@@ -1487,7 +1487,7 @@
 										"bang"
 									],
 									"fontsize": 13.0,
-									"fontname": "Geneva",
+									"fontname": "Verdana",
 									"triscale": 0.9,
 									"id": "obj-26",
 									"cantchange": 1,
@@ -1788,7 +1788,7 @@
 						27.975
 					],
 					"fontsize": 13.0,
-					"fontname": "Geneva",
+					"fontname": "Verdana",
 					"id": "obj-17",
 					"numinlets": 1,
 					"numoutlets": 0
@@ -1806,7 +1806,7 @@
 						27.975
 					],
 					"fontsize": 13.0,
-					"fontname": "Geneva",
+					"fontname": "Verdana",
 					"id": "obj-18",
 					"textcolor": [
 						0.870588235294118,
@@ -2393,7 +2393,7 @@
 						""
 					],
 					"fontsize": 13.0,
-					"fontname": "Geneva",
+					"fontname": "Verdana",
 					"id": "obj-21",
 					"numinlets": 1,
 					"hidden": 1,
@@ -2489,7 +2489,7 @@
 						97.088
 					],
 					"fontsize": 13.0,
-					"fontname": "Geneva",
+					"fontname": "Verdana",
 					"id": "obj-26",
 					"numinlets": 1,
 					"numoutlets": 0
