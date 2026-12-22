@@ -42,7 +42,7 @@ memory note `local-paths`. Resolve them yourself; never write the real values in
 
 Rules as always: Windows builds only, macOS when I ask for it; commit and push only when I say so, files staged by name, one
 commit per change; no private data; I install and test in Max myself; commands longer than about a minute run in the
-background; on "prepare for restart" save everything and print this prompt; on "save state" (or when the session gets long)
+background; on "prepare for restart" save everything and put this prompt into your reply text (a code block; tool output is not shown to me); on "save state" (or when the session gets long)
 save everything without printing it.
 
 My test results follow below (if nothing follows, ask me for them).

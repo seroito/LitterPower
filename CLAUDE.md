@@ -43,7 +43,8 @@ continue. Last updated 2026-12-17.
      which survives a reboot, and "State now" names them.
   5. List running CI runs and background tasks (a reboot ends the local ones; start no long
      ones now) and downloads the user still needs. Move what is needed out of the scratchpad.
-  6. Print the content of `notes/restart-prompt.md`, ready to paste.
+  6. Put the whole content of `notes/restart-prompt.md` into the reply text itself, in a fenced code
+     block, ready to paste. Never only through a tool (`cat`, Read): tool output is not shown to the user (the prompt was missed twice, 2026-12-22, TapTools-Max).
 - **"save state"**: steps 1-3 only, nothing printed. Claude also does it on its own when the
   conversation gets long or before a risky step.
 
