@@ -10,10 +10,11 @@ static const char* const sStrings0[] = {
 	/*  5 */ "Litter Power Package 1.8i1 (All Bundles)",
 	/*  6 */ "18008002",
 	/*  7 */ "Float (Hurst factor)",
-	/*  8 */ "Int (NN factor)Signal (Colored noise)",
+	/*  8 */ "Int (NN factor)",
+	/*  9 */ "Signal (Colored noise)",
 	};
 
 const tLitterStrList gLitterStrLists[] = {
-	{ "lp.pvvv~", 8, sStrings0 },
+	{ "lp.pvvv~", 9, sStrings0 },
 	};
 const int gLitterStrListCount = 1;

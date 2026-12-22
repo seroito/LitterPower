@@ -72,7 +72,7 @@
 			LPStdStrings,						// Standard Litter Strings
 			
 			// Assist strings
-			LPAssistIn1, LPAssistIn2			// Inlets
+			LPAssistIn1, LPAssistIn2,			// Inlets (2026: comma was missing, Rez joined the two strings)
 			LPAssistOut1						// Outlets
 		}
 	};
